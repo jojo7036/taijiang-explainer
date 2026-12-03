@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>台灣之門・台江內海</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="台江內海、運河與台南的歷史人文互動說明，內容整理自鄭道聰講座。">
+</head>
+<body>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+
+/* VOICE  occasion: a museum touch kiosk, calm and dignified, for families and students
+   IDEA   a chart table in a harbour office: old sea charts laid on deep-water blue, notes on parchment, vermilion seals
+   PICTURE the historic maps and paintings themselves, shown large and zoomable
+   COLOUR deep sea #0d2230 ground, parchment #f3e8cf panels, ink #2b2015, vermilion seal #b5301c, shallow-water teal #3f8a8c
+   TYPE   Noto Serif TC for titles and poems, Noto Sans TC / JhengHei for text
+   LAYOUT landscape: header bar, slide = image 58% left + parchment note right, chip timeline at bottom; narrow: stacked */
+:root{color-scheme:light;--sea:#0d2230;--sea2:#14354a;--sea3:#1d4a63;--paper:#f3e8cf;--paper2:#e8d8b4;--ink:#2b2015;--ink2:#5a4630;--seal:#b5301c;--teal:#3f8a8c;--gold:#d9b46a;
+--fs:clamp(16px,calc(9px + .72vw),24px);--serif:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--sea);color:var(--paper);font:var(--fs)/1.7 var(--sans);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;overscroll-behavior:none}
+img{-webkit-user-drag:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.view{position:fixed;inset:0;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+
+/* home */
+#home{background:var(--sea)}
+.hbg{position:absolute;inset:0;background-size:cover;background-position:center 60%;animation:drift 60s ease-in-out infinite alternate}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,34,48,.55) 0%,rgba(13,34,48,.25) 30%,rgba(13,34,48,.88) 62%,var(--sea) 100%)}
+@keyframes drift{from{transform:scale(1.04) translateX(-1%)}to{transform:scale(1.12) translateX(1.5%)}}
+@media (prefers-reduced-motion:reduce){.hbg{animation:none}}
+.hin{position:relative;flex:1;display:grid;grid-template-rows:1fr auto auto;padding:clamp(20px,3vw,56px) max(4vw,16px) clamp(16px,2.4vw,40px)}
+.htitle{align-self:center;max-width:60%}
+.seal{display:inline-block;background:var(--seal);color:#fff4e0;font:700 clamp(18px,1.3vw,26px)/1 var(--serif);border-radius:6px;padding:.45em .55em;letter-spacing:.12em;box-shadow:0 0 0 3px rgba(181,48,28,.35)}
+.htitle h1{font:900 clamp(48px,6.2vw,120px)/1.05 var(--serif);margin:.25em 0 .1em;letter-spacing:.04em;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.htitle p{font:500 clamp(20px,1.9vw,38px)/1.4 var(--serif);margin:0;color:var(--paper2)}
+.htitle .by{margin-top:.8em;font:400 clamp(15px,1.05vw,20px)/1.5 var(--sans);color:#cdbf9f}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.1vw,20px);margin-top:1em}
+.tile{position:relative;display:grid;grid-template-columns:clamp(70px,6.5vw,124px) 1fr;align-items:center;gap:.8em;text-align:left;background:rgba(243,232,207,.96);color:var(--ink);border-radius:14px;padding:.55em .9em .55em .55em;min-height:clamp(84px,9vh,128px);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .12s}
+.tile:active{transform:scale(.97);background:#fff6e2}
+.tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
+.tile b{display:block;font:700 1.12em/1.25 var(--serif)}
+.tile span{display:block;font-size:.78em;line-height:1.4;color:var(--ink2);margin-top:.2em}
+.tile i{position:absolute;top:.5em;right:.7em;font:700 .7em/1 var(--serif);font-style:normal;color:var(--seal)}
+.hfoot{display:flex;justify-content:space-between;align-items:center;gap:1em;margin-top:1em;font-size:.78em;color:#bfb293;flex-wrap:wrap}
+.pill{border:2px solid rgba(243,232,207,.5);border-radius:999px;padding:.45em 1.1em;min-height:56px;color:var(--paper)}
+.pill:active{background:rgba(243,232,207,.15)}
+
+/* topic chrome */
+.bar{display:flex;align-items:center;gap:clamp(10px,1.2vw,22px);padding:clamp(8px,1vh,16px) max(2vw,16px);background:var(--sea);border-bottom:1px solid rgba(243,232,207,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:64px;min-width:64px;padding:0 1.1em;border-radius:12px;background:var(--sea3);color:var(--paper);font-weight:700}
+.btn:active{background:var(--teal)}
+.btn svg{width:1.4em;height:1.4em}
+.bar h2{flex:1;font:700 clamp(24px,2vw,40px)/1.2 var(--serif);margin:0;letter-spacing:.04em}
+.bar h2 small{font:400 .55em var(--sans);color:#bfb293;margin-left:.8em;letter-spacing:0}
+.count{font:600 1em var(--serif);color:var(--gold);white-space:nowrap}
+.stagewrap{position:relative;flex:1;min-height:0}
+.track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:clamp(12px,1.4vw,28px);padding:clamp(12px,1.6vh,26px) max(5.2vw,16px)}
+.media{display:flex;flex-direction:column;min-height:0;gap:.5em}
+.mstage{position:relative;flex:1;min-height:0;border-radius:10px;background:#081822;overflow:hidden;display:grid;place-items:center}
+.mstage img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.zoomhint{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:.35em;background:rgba(13,34,48,.82);color:var(--paper);border-radius:999px;padding:.35em .9em;font-size:.8em;pointer-events:none}
+.zoomhint svg{width:1.2em;height:1.2em}
+.mcap{font-size:.85em;color:var(--paper2);line-height:1.45;min-height:1.45em}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs button{width:clamp(64px,5.2vw,96px);height:clamp(64px,5.2vw,96px);border-radius:8px;overflow:hidden;outline:3px solid transparent;outline-offset:-3px;background:#081822;padding:0}
+.thumbs button img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.thumbs button.on{outline-color:var(--gold)}
+.thumbs button.on img{opacity:1}
+.note{background:var(--paper);color:var(--ink);border-radius:12px;padding:clamp(16px,1.6vw,34px) clamp(18px,1.8vw,38px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;box-shadow:inset 0 0 0 1px rgba(90,70,48,.15),0 10px 30px rgba(0,0,0,.25);background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%)}
+.note .yr{display:inline-block;background:var(--seal);color:#fff4e0;font:700 .9em/1 var(--serif);padding:.45em .8em;border-radius:6px;letter-spacing:.06em}
+.note h3{font:900 clamp(26px,2.15vw,44px)/1.2 var(--serif);margin:.4em 0 .5em;letter-spacing:.02em}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:.15em 1em;font-size:.82em;margin:0 0 1em;padding:.7em 0;border-block:1px solid rgba(90,70,48,.25)}
+.meta dt{color:var(--seal);font-weight:700;white-space:nowrap}
+.meta dd{margin:0;overflow-wrap:anywhere}
+.note p{margin:0 0 .8em}
+.note ol,.note ul{margin:0 0 .9em;padding-left:1.4em}
+.note li{margin:.15em 0}
+.note .q{font-family:var(--serif);border-left:4px solid var(--seal);padding:.2em 0 .2em .9em;margin:0 0 1em;color:var(--ink2)}
+.poem{font:600 clamp(22px,1.75vw,36px)/1.9 var(--serif);margin:.2em 0 .8em;letter-spacing:.08em}
+.src{font-size:.8em;color:var(--ink2)}
+.tag{display:inline-block;font-size:.75em;color:var(--teal);font-weight:700;margin-bottom:.3em}
+.tbl{width:100%;border-collapse:collapse;font-size:.85em;margin-bottom:1em}
+.tbl th,.tbl td{border-bottom:1px solid rgba(90,70,48,.25);padding:.4em .5em;text-align:left;vertical-align:top}
+.tbl th{color:var(--seal);white-space:nowrap}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:clamp(56px,4vw,76px);height:clamp(96px,14vh,150px);border-radius:12px;background:rgba(13,34,48,.78);color:var(--paper);display:grid;place-items:center;z-index:3;border:1px solid rgba(243,232,207,.2)}
+.arrow:active{background:var(--teal)}
+.arrow[disabled]{opacity:.2}
+.arrow svg{width:60%;height:60%}
+.prev{left:max(.6vw,4px)}.next{right:max(.6vw,4px)}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:clamp(8px,1.1vh,16px) max(2vw,16px);background:var(--sea);scrollbar-width:none;border-top:1px solid rgba(243,232,207,.12);position:relative}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:60px;padding:.3em 1.1em;border-radius:999px;background:var(--sea2);color:var(--paper2);font:600 .9em/1.2 var(--serif);white-space:nowrap;border:2px solid transparent}
+.chip.on{background:var(--paper);color:var(--ink);border-color:var(--gold)}
+.chips.tl{gap:0;padding-top:28px}
+.chips.tl::before{content:"";position:absolute;left:0;right:0;top:20px;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.chips.tl .chip{position:relative;background:none;border:0;border-radius:10px;margin:0 4px}
+.chips.tl .chip::before{content:"";position:absolute;left:50%;top:-14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--sea);border:3px solid var(--gold)}
+.chips.tl .chip.on{background:var(--paper);color:var(--ink)}
+.chips.tl .chip.on::before{background:var(--seal);border-color:var(--paper)}
+
+/* port buttons */
+.ports{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin:0 0 1em}
+.ports button{min-height:64px;background:var(--paper2);border-radius:10px;padding:.4em .6em;text-align:left;font:700 .9em/1.3 var(--serif);color:var(--ink)}
+.ports button small{display:block;font:400 .82em var(--sans);color:var(--ink2)}
+.ports button.on{background:var(--seal);color:#fff4e0}
+.ports button.on small{color:#ffe3cf}
+.pinfo{background:#fff8e8;border-radius:10px;padding:.8em 1em;min-height:4em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:10px}
+.card{background:#fff8e8;border-radius:10px;padding:.7em .9em;font-size:.85em;line-height:1.5;border-top:4px solid var(--teal)}
+.card b{font:700 1.2em var(--serif);color:var(--ink)}
+.card .k{color:var(--seal);font-weight:700}
+
+/* gallery (street scenes) */
+.gal{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,30fr) minmax(0,70fr);gap:clamp(12px,1.4vw,28px);padding:clamp(12px,1.6vh,26px) max(2vw,16px)}
+.grid{overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,12vw,240px),1fr));gap:12px;align-content:start;touch-action:pan-y;padding-bottom:12px}
+.gi{position:relative;display:block;width:100%;height:0;padding:0 0 100%;border-radius:10px;overflow:hidden;background:#d9c69c}
+.gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gi span{position:absolute;left:0;right:0;bottom:0;padding:1.6em .6em .5em;background:linear-gradient(transparent,rgba(13,34,48,.92));color:#fff4e0;font:700 .9em/1.3 var(--serif);text-align:left}
+.gi:active{transform:scale(.97)}
+
+/* flip cards */
+.flips{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(200px,1fr);gap:clamp(12px,1.2vw,22px);padding:clamp(14px,2vh,30px) max(2vw,16px);align-content:start;touch-action:pan-y}
+.flip{perspective:1600px;min-height:200px;padding:0;text-align:left}
+.fin{position:relative;width:100%;height:100%;min-height:inherit;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .fin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;padding:1.1em 1.3em;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.front{background:var(--paper);color:var(--ink);justify-content:center;border:2px solid var(--paper2)}
+.front .s{font:900 clamp(24px,1.9vw,38px)/1.45 var(--serif);letter-spacing:.04em}
+.front .h{margin-top:auto;font-size:.75em;color:var(--teal);font-weight:700;display:flex;align-items:center;gap:.4em}
+.back{background:var(--sea3);color:var(--paper);transform:rotateY(180deg);overflow-y:auto;font-size:.85em;line-height:1.6}
+.back b{font:700 1.1em var(--serif);color:var(--gold);margin-bottom:.3em}
+.back ul{margin:0;padding-left:1.2em}
+@media (prefers-reduced-motion:reduce){.fin{transition:none}}
+
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(4,12,18,.97);z-index:20;display:flex;flex-direction:column}
+#lb[hidden]{display:none!important}
+.lbv{position:relative;flex:1;overflow:hidden;touch-action:none}
+.lbv img{position:absolute;left:50%;top:50%;max-width:none;transform-origin:0 0;will-change:transform}
+.lbbar{display:flex;align-items:center;gap:12px;padding:10px max(2vw,16px);background:var(--sea)}
+.lbbar .cap{flex:1;font-size:.9em;color:var(--paper2);line-height:1.45}
+.lbx{position:absolute;top:14px;right:14px;z-index:2;width:76px;height:76px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.lbx svg{width:40%;height:40%}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:72px;height:120px;border-radius:12px;background:rgba(13,34,48,.75);display:grid;place-items:center}
+.lbn svg{width:55%;height:55%}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:30;background:rgba(4,12,18,.86);display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none!important}
+.ovc{background:var(--paper);color:var(--ink);border-radius:16px;padding:clamp(20px,2.4vw,48px);max-width:min(900px,92vw);max-height:86vh;overflow-y:auto;text-align:center}
+.ovc h3{font:900 clamp(26px,2.2vw,44px)/1.3 var(--serif);margin:0 0 .4em}
+.ovc .n{font:900 clamp(60px,6vw,110px)/1 var(--serif);color:var(--seal)}
+.ovc .btn{background:var(--seal);color:#fff4e0;margin:.6em .3em 0}
+.ovc.about{text-align:left}
+.ovc.about li{margin:.3em 0}
+
+@media (max-width:900px),(orientation:portrait){
+ body{overflow:auto}
+ .htitle{max-width:100%}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .slide{grid-template-columns:1fr;grid-template-rows:minmax(260px,48%) minmax(0,1fr);padding-inline:16px}
+ .arrow{display:none}
+ .gal{display:block;overflow-y:auto;touch-action:pan-y}
+ .gal>.note{margin-bottom:12px;overflow:visible}
+ .grid{overflow:visible;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .flips{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));grid-auto-rows:minmax(220px,auto)}
+ .bar h2 small{display:none}
+ .meta{grid-template-columns:1fr}
+}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}.tile{min-height:76px}}
+</style>
+
+<div id="home" class="view">
+  <div class="hbg" id="hbg"></div>
+  <div class="hin">
+    <div class="htitle">
+      <span class="seal">台江</span>
+      <h1>台灣之門</h1>
+      <p>台江內海、運河與台南的歷史人文</p>
+      <div class="by">內容整理自 鄭道聰 先生講座簡報</div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="hfoot">
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 輕觸圖片可放大</span>
+      <span style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="pill" id="aboutBtn">關於本展</button>
+        <button class="pill" id="fsBtn">全螢幕</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<div id="topic" class="view" hidden>
+  <div class="bar">
+    <button class="btn" id="homeBtn" aria-label="回首頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</button>
+    <h2 id="tTitle"></h2>
+    <span class="count" id="tCount"></span>
+  </div>
+  <div class="stagewrap" id="tBody"></div>
+  <div class="chips" id="tChips"></div>
+</div>
+
+<div id="lb" hidden>
+  <div class="lbv" id="lbv"><img id="lbimg" alt=""></div>
+  <button class="lbx" id="lbx" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="lbn" id="lbp" style="left:14px" aria-label="上一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="lbn" id="lbn" style="right:14px" aria-label="下一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button>
+  <div class="lbbar">
+    <div class="cap" id="lbcap"></div>
+    <button class="btn" id="zout" aria-label="縮小">－</button>
+    <button class="btn" id="zin" aria-label="放大">＋</button>
+  </div>
+</div>
+
+<div class="ov" id="idle" hidden><div class="ovc"><h3>還在瀏覽嗎？</h3><div class="n" id="idleN">15</div><p>若無操作，將自動回到首頁</p><button class="btn" id="idleGo">繼續瀏覽</button></div></div>
+<div class="ov" id="about" hidden><div class="ovc about">
+  <h3>關於本展</h3>
+  <p>本互動說明內容整理自鄭道聰先生兩場講座之簡報：</p>
+  <ul><li>〈台灣之門──談台江內海的歷史人文〉（2026年5月6日）</li><li>〈台江內海、運河與台南〉（2026年9月8日）</li></ul>
+  <p>文字以講座原文為本，略作分段整理；圖像館藏與來源依簡報所載標示，未標示者為講座使用圖片。</p>
+  <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
+</div></div>
+
+<script>const IMT=k=>"img/t/"+k+".webp",IMM=k=>"img/m/"+k+".webp",IML=k=>"img/l/"+k+".webp";</script>
+<script>
+{
+const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
+const SVG_R='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>';
+const SVG_Z='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+const P=s=>s.split('\n').filter(Boolean).map(x=>'<p>'+x+'</p>').join('');
+const meta=a=>'<dl class="meta">'+a.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>';
+const poem=(t,lines,src,note)=>({poemT:t,lines,src,note});
+
+const MAPS={name:'古地圖裡的台江',sub:'沙洲環抱的內海',cover:'m1636',kind:'deck',timeline:true,slides:[
+{nav:'1625',yr:'1625',t:'北港圖',imgs:[{k:'m1625',c:'北港圖，1625年，荷蘭海牙國家檔案館藏'}],
+ meta:[['繪製者','Jacob Jsbrantsz. Noordeloos'],['原尺寸','53×73 cm'],['原館藏地','荷蘭海牙國家檔案館（Algemeen Rijksarchief, Den Haag）']],
+ body:P(`本幅圖是荷蘭人所實測最早的台灣全島圖。
+圖下方（西部）繪有五、六個沿海沙洲合抱成一內海，就是「台江」，圖中文字註明 Tayowan（台灣）；稍右（即南邊）的點狀海灣，就是今天的高雄港一帶。
+左方即北部淡水一帶，亦繪有小海灣，文字註記 de hoeck met vlecken（有小鎮的灣岬），可見淡水河口在早期也是交易地點之一。`)+'<p class="q">看圖小提示：這張圖的下方是西邊。</p>'},
+{nav:'1626',yr:'1626',t:'荷蘭人大員港口圖',imgs:[{k:'m1626',c:'1626年荷蘭人大員港口圖（18世紀西班牙重繪）'}],
+ meta:[['繪製','1626年馬尼拉西班牙人 Pedro de Vera 依情報繪製，18世紀西班牙人重繪']],
+ body:P(`原圖係荷蘭東印度公司所擄獲、葡萄牙控制的澳門漢人混血兒迪亞斯，後來逃回澳門，將其見聞呈報葡萄牙澳門當局，再轉傳給馬尼拉當局，由西班牙人依此情報繪製。
+北方位於圖面左側。圖面下方城堡為熱蘭遮城（今安平古堡），熱蘭遮城西北方小島為北線尾島，相隔水道有日本人聚落；圖面南側森林獵場有荷人正追捕梅花鹿。
+所圍海面為臺江內海（今臺南市南區、西區、安南區）。東邊街市房屋旁有座小城堡，上面放4座砲台做為防衛；1650年建普羅民遮城。`)},
+{nav:'1629',yr:'1629',t:'荷蘭人所測繪大員一帶海圖',imgs:[{k:'m1629',c:'大員一帶海圖，1629年，J. G. Black 測繪'}],
+ meta:[['繪製者','Jan Gerbrantsz. Black'],['原尺寸','50×72 cm'],['原館藏地','荷蘭海牙市國立圖書館'],['資料來源','高賢治先生提供，引自《台北文獻》〈歐洲古地圖上之台灣〉']],
+ body:'<p>圖右邊的標示，中譯如下：</p><ul style="columns:2;column-gap:1.5em"><li>A 熱蘭遮城</li><li>B 碉堡（海堡）</li><li>C 普羅民遮市鎮</li><li>D （台灣港）入口</li><li>E 商館</li><li>F （北線尾）舊商館</li><li>G 北線尾島</li><li>H 北方水道</li><li>I 新港溪</li><li>K 蕭壠溪</li></ul>'+P(`此時一鯤鯓島和台灣本島尚未相接，鹿耳門當時還是一片荒沙地。從此圖沿海沙洲所環抱的俗稱「內海仔」，就是中文所說的「台江」。`)},
+{nav:'1636',yr:'1636',t:'福爾摩沙島和澎湖群島地圖',imgs:[{k:'m1636',c:'福爾摩沙島和澎湖群島地圖，1636年，Johannes Vingboons'}],
+ meta:[['繪製者','Johannes Vingboons'],['原尺寸','44×56 cm'],['原館藏地','荷蘭海牙國家檔案館'],['資料來源','高賢治先生提供']],
+ body:P(`本圖收錄於1726年 F. Valentijn 的《新舊東印度誌》，內容應根據荷蘭東印度公司治台期間所測繪之圖，尤其以 J. Vingboons 於1636年繪製的「福爾摩沙島與澎湖島圖」為藍本。
+圖中台江部分，可以發現笨港水道（'t Canaal voor Ponkan）到四草北線尾海堡（Zeeburg）的沙汕中，有海翁窟（'t walvis been）、大線頭（Toasumpans）等；其中還有今曾文溪（Riv. Soulang）與將軍溪（Verraders R.）。
+荷治時期遺存的眾多台灣地圖中，這幅圖除枋寮至恆春略短、蘇澳灣附近海岸線稍有不同外，已很近似現在的地圖。`)},
+{nav:'1644',yr:'1644',t:'福爾摩沙島大員港鳥瞰圖',imgs:[{k:'m1644',c:'福爾摩沙島大員港鳥瞰圖，1644年，奧地利國家圖書館藏'}],
+ meta:[['繪製者','Johannes Vingboons'],['原尺寸','39.6×34.8 cm'],['原館藏地','奧地利國家圖書館，維也納'],['資料來源','高賢治先生提供']],
+ body:'<p>圖中編號說明：</p><ol style="columns:2;column-gap:1.5em"><li>漢人市街（台灣街）</li><li>刑場</li><li>市場</li><li>鐵匠器物所</li><li>熱蘭遮城</li><li>長官官邸</li><li>外城</li><li>Utrecht 堡</li><li>台灣本島高地</li><li>北線尾</li></ol>'},
+{nav:'1644 彩繪',yr:'1644',t:'大員港鳥瞰圖（彩色摹本）',imgs:[{k:'m1644c',c:'福爾摩沙島大員港鳥瞰圖（彩色），國立台灣博物館藏'}],
+ meta:[['原尺寸','105×95 cm'],['資料來源','國立台灣博物館藏']],
+ body:P(`本圖右邊的建物是荷蘭人的軍事行政區，左邊的建物是漢人的市鎮。圖下是北線尾，有漁人與商人在交易物品。
+本圖是1936年由日人聘請西洋水彩畫家，照奧地利國家圖書館館藏原寸摹本繪製。原件是黑白照片印製，附有中譯說明。`)},
+{nav:'1672',yr:'1672',t:'英國水手繪製的臺澎示意圖',imgs:[{k:'m1672',c:'1672年英國水手隨英國東印度公司前來臺灣時所繪製的臺澎示意圖'}],
+ body:P(`一六七二年，英國水手隨英國東印度公司前來臺灣時，所繪製的臺灣與澎湖示意圖。圖中可見往來海上的西式帆船與中式帆船。`)},
+{nav:'康熙四十年代',yr:'1700年代',t:'康熙四十年代地圖',imgs:[{k:'m1700',c:'康熙四十年代地圖，美國國會圖書館藏'},{k:'kx40a',c:'康熙四十年代地圖（局部）'},{k:'kx40b',c:'康熙四十年代地圖（局部）'},{k:'kx40c',c:'康熙四十年代地圖（局部）'}],
+ meta:[['原尺寸','105×283 cm'],['原館藏地','美國國會圖書館'],['資料來源','高賢治先生提供']],
+ body:P(`17世紀末，台灣南北周圍綿亙將近二千華里，但本圖以台灣府及澎湖為中心，佔全台篇幅的一半。圖中對台灣府的官方建築、軍事防務的汛塘及戰備船隻等，都有特別的呈現。
+此時台江內海尚未淤積，熱蘭遮城和紅毛樓猶存荷蘭建築的風貌，但已新增加了許多官制建物。
+市集、寺廟、景物，甚至牛車在淺灘接駁船貨等人文活動，在圖中生動活潑地表現出來，值得玩味。`)},
+{nav:'康熙台灣輿圖',yr:'1700年代',t:'康熙台灣輿圖（台灣縣部分）',imgs:[{k:'m1700b',c:'康熙台灣輿圖—台灣縣部分，國立台灣博物館藏'},{k:'kx1700a',c:'康熙台灣輿圖（局部）'},{k:'kx1700b',c:'康熙台灣輿圖（局部）'}],
+ meta:[['原尺寸','66×536 cm'],['資料來源','國立台灣博物館藏']],
+ body:P(`康熙二十三年（1684）清領有台灣之後，置一府三縣。台灣縣境倚附府廓，東至羅漢門，西至鹿耳門，南至二贊行溪、鳳山縣界，北至新港、諸羅縣界。
+本圖對於清初台灣西部平埔族群分布，及一般民番庄社的生活，很完整地用中國傳統式的彩繪山水表現出來。圖中記載偏重於人文風俗，圖內原住民聚落有一百十九「社」，漢人聚落有一百零五「庄」。
+本圖未有府縣城圖，諸羅縣治亦尚在佳里興。`)},
+{nav:'1727 雍正',yr:'1727',t:'雍正朝台灣附澎湖群島輿圖',imgs:[{k:'m1727d',c:'雍正朝台灣輿圖（局部）：鹿耳門港兩側旗幟、北線尾島上的砲與汛'},{k:'m1727',c:'雍正朝台灣附澎湖群島輿圖—台灣縣部份，國立故宮博物院藏'}],
+ meta:[['原尺寸','63×772 cm'],['資料來源','國立故宮博物院藏']],
+ body:P(`全圖是傳統紙本彩繪，內載原住民部落之「番社」一百八十多社，漢人聚落的「庄」遽增至一百七十餘個。
+安平城與紅毛樓（亦稱赤崁樓）尚明顯地為歐式建物。鹿耳門港左右各繪有旗幟兩隻，注曰：「港道紆迴，下皆鐵板沙。兩旗為標，南礁白旗，北礁黑旗」。
+北線尾島上駐有砲十五架，及文汛掛驗、武汛掛驗，顯示出鹿耳門大港是官方正統的驗關港口，俗稱「正港」。此語的威權性，至今尚為島民沿用。`)},
+{nav:'日治',yr:'日治時期',t:'臺南市鳥瞰圖',imgs:[{k:'tainanbird',c:'臺南市鳥瞰圖'},{k:'sea',c:'台江內海'}],
+ body:P(`到了日治時期，昔日沙洲環抱的台江內海已成為陸地，台南運河由府城向西直通安平。
+圖中可見台南運河、舊運河、安平市街與船溜。從荷蘭人的「內海仔」到運河時代，台江的地貌在三百年間徹底改變。`)}
+]};
+
+const DUTCH={name:'大員：大航海時代',sub:'熱蘭遮城與東亞貿易',cover:'m1630',kind:'deck',slides:[
+{nav:'熱蘭遮城圖',yr:'約1630',t:'熱蘭遮城圖',imgs:[{k:'m1630',c:'熱蘭遮城（臺灣城）圖 Fort de Zeelande ou de Taiovang'}],
+ meta:[['原收錄','Isaac Commelin《荷蘭聯合東印度公司的起源與發展》（約1644）'],['本圖版本','René Augustin de Renneville 法文版，1725年出版，卷九頁202']],
+ body:P(`本圖為書籍插畫，原圖為黑白，經手工著色為彩色。內容描繪熱蘭遮城（臺灣城）初建之時的景象（約1630年）：城建在一鯤身的沙丘上，外面用木柵圍住，旁邊的房子分別為公司商館、倉庫，尚無外城。
+圖左側為漢人生意人的住宅與店鋪，似城下町。前方則為舊安平港口：前排船桅懸掛紅白藍三色旗者，是荷蘭船隻；後排懸掛紅色旗幟者，為中國帆船。圖面上方指向東方。`)},
+{nav:'1635 鳥瞰',yr:'1635',t:'熱蘭遮城與荷蘭長官官邸鳥瞰圖',imgs:[{k:'m1635',c:'熱蘭遮城與荷蘭長官官邸鳥瞰圖，1635年，Johannes Vingboons'}],
+ meta:[['繪製者','Johannes Vingboons'],['原尺寸','73×103 cm'],['原館藏地','荷蘭海牙國家檔案館'],['資料來源','高賢治先生提供，引自《福爾摩沙：十七世紀的台灣、荷蘭與東亞》']],
+ body:P(`由此圖可見1635年左右，熱蘭遮城仍在興建中。
+上面的四方稜堡，後來稱為「上城」或「內城」；下面為長官官邸與商館、倉庫，後來稱為「下城」或「外城」。此時，下城的城牆尚未興建。`)},
+{nav:'東印度輿圖',yr:'約1680',t:'東印度及其附近島嶼新輿圖',imgs:[{k:'m1680',c:'東印度及其附近島嶼新輿圖，約1680年，Nicolaas Visscher'}],
+ meta:[['製作者','荷蘭 Visscher 製圖家族的 Nicolaas Visscher']],
+ body:P(`圖中包括印度、印尼、菲律賓、中國（含台灣）、日本南端、新幾內亞與澳洲北部等地區，標示出一些當時這個地區其他地圖上所沒有的地名。圖名開光花裝飾精美，搭配東印度地區的風物特產與人物，極富異國情調；手繪上彩並配上金色，全圖效果動人。
+大航海時代，葡萄牙人、西班牙人以及荷蘭人均經由印度洋，穿越馬六甲海峽，抵達中國東南沿海，因此南洋諸國成了東西交會的重要地帶。`)},
+{nav:'畫中的荷蘭人',t:'日本繪畫中的荷蘭人',imgs:[{k:'dutchart0',c:'畫中題為「阿蘭陀人」'},{k:'dutchart1',c:'日本繪畫中的荷蘭人'},{k:'dutchart2',c:'日本繪畫中的荷蘭人'},{k:'dutchart3',c:'日本繪畫中的荷蘭人'},{k:'dutchart4',c:'日本繪畫中的荷蘭人'},{k:'dutchart5',c:'日本繪畫中的荷蘭人'},{k:'dutchart6',c:'HOLLANDER'}],
+ body:P(`講座中展示的日本繪畫，描繪了畫中題為「阿蘭陀人」（荷蘭人）、HOLLANDER 的衣著、飲宴與遊樂樣貌。
+透過日本畫師的眼睛，可以看到大航海時代東亞人對遠道而來的歐洲人的印象。`)+'<p class="q">輕觸下方小圖切換，輕觸大圖可放大。</p>'},
+{nav:'銀幣與銅錢',t:'海上貿易的貨幣',imgs:[{k:'coin2',c:'1768年西班牙雷亞爾（Potosi Real）／1790年西班牙8里爾銀幣'},{k:'coin1',c:'西班牙銀幣'},{k:'coin3',c:'日本應鄭氏之請所鑄「永曆通寶」銅錢'},{k:'coin5',c:'漳州軍餉銀元，南明永曆三年至六年（1649–1652）鑄造'},{k:'coin4',c:'永曆通寶'}],
+ body:'<p class="tag">西班牙銀幣</p>'+P(`1768年西班牙雷亞爾 Potosi Real、1790年西班牙8里爾銀幣。`)+
+ '<p class="tag">永曆通寶</p>'+P(`鄭氏父子共有六次向日本請求軍援，「永曆通寶」銅錢即日本應鄭氏之請所鑄。永曆通寶是永曆帝在西南方所開鑄，亦為鄭成功貿易的主要貨幣。至鄭經在台灣即位，分別於1666年（永曆二十年）、1674年兩度委託日本長崎鑄造，其錢文有篆書、行書、行楷及草書四類型。
+永曆錢為南明桂王朱由榔在廣東肇慶稱帝時鑄，版式多種。永曆五年（1651）鄭成功曾派遣特使往日本長崎，請求代鑄永曆錢相助。永曆帝雖在位16年，臺灣永曆錢流通時間甚至達37年之久。`)+
+ '<p class="tag">漳州軍餉</p>'+P(`漳州軍餉銀元，南明永曆三年至六年（1649–1652年）鑄造，主要用於鄭成功進行抗清活動。`)},
+{nav:'平戶商館',t:'日本平戶荷蘭商館',imgs:[{k:'hirado',c:'日本平戶荷蘭商館繪圖'},{k:'hirado2',c:'日本復原平戶荷蘭商館，1629年建築式樣'}],
+ body:P(`荷蘭東印度公司在東亞的貿易網絡中，日本平戶設有荷蘭商館。
+今日日本已依1629年的建築式樣，復原平戶荷蘭商館。`)}
+]};
+
+const KOXINGA={name:'鄭成功與鄭荷之戰',sub:'1661 鹿耳門到熱蘭遮城',cover:'battle',kind:'deck',timeline:true,slides:[
+{nav:'國姓爺',t:'鄭成功',imgs:[{k:'kx1',c:'鄭成功圖像'},{k:'kxcal',c:'鄭成功書法'},{k:'kx2',c:'鄭成功圖像（赤崁樓、開元寺）'},{k:'kx3',c:'鄭成功圖像（赤崁樓、開元寺）'},{k:'kx4',c:'鄭成功圖像；1911年《臺灣志》鄭成功之肖像，伊能嘉矩繪'},{k:'kx5',c:'鄭成功圖像；1911年《臺灣志》鄭成功之肖像，伊能嘉矩繪'}],
+ body:'<p class="tag">鄭成功書法</p><div class="poem">禮樂衣冠第　文章孔孟家<br>南山開壽域　東海釀流霞</div>'+P(`鄭成功的圖像流傳各地，赤崁樓、開元寺皆有其畫像；1911年《臺灣志》中亦有伊能嘉矩所繪的鄭成功肖像。`)},
+{nav:'戰船',t:'鄭軍戰船與唐船',imgs:[{k:'ship2',c:'泉州海外交通史博物館船模：鄭成功中軍船'},{k:'ship1',c:'船舶圖'},{k:'ship3',c:'唐船'}],
+ body:P(`泉州海外交通史博物館的船模，重現鄭成功的中軍船。
+往來於東亞海域的中式帆船，日本人稱為「唐船」。`)},
+{nav:'鄭軍兵器',t:'鄭軍兵器',imgs:[{k:'w1',c:'鄭軍銅銃'},{k:'w2',c:'鐵銃（水、陸兩用的戰鬥火器）'},{k:'w3',c:'鐵銃（水、陸兩用的戰鬥火器）'},{k:'w4',c:'彈丸'},{k:'w5',c:'國姓瓶（國姓軍隊使用的擲火器）'},{k:'w6',c:'斬馬刀'}],
+ body:P(`二○○○年，福建東山縣冬古海域水下發現鄭成功古戰船沈船遺址，打撈出銅銃、鐵炮、戰丸和瓷器等文物。`)+
+ '<ul><li><b>鄭軍銅銃</b></li><li><b>鐵銃</b>：水、陸兩用的戰鬥火器</li><li><b>彈丸</b></li><li><b>國姓瓶</b>：國姓軍隊使用的擲火器</li><li><b>斬馬刀</b></li></ul>'},
+{nav:'荷西兵器',t:'荷蘭與西班牙兵器',imgs:[{k:'dship',c:'海上的荷蘭船'},{k:'e1',c:'西班牙花式劍柄細劍'},{k:'e2',c:'西班牙杯狀護手細劍'},{k:'e3',c:'荷蘭劍'},{k:'e4',c:'西班牙左手短劍'},{k:'e5',c:'荷蘭火繩槍'},{k:'e6',c:'西班牙火藥盒'},{k:'e7',c:'十七世紀荷蘭古砲'},{k:'e8',c:'荷蘭龍蝦尾頭盔'},{k:'e9',c:'德國長戟'},{k:'e10',c:'德國、荷蘭長矛'}],
+ body:P(`十七世紀歐洲人在東亞海域使用的兵器：`)+'<ul><li>西班牙花式劍柄細劍、杯狀護手細劍</li><li>荷蘭劍、西班牙左手短劍</li><li>荷蘭火繩槍、西班牙火藥盒</li><li>十七世紀荷蘭古砲、荷蘭龍蝦尾頭盔</li><li>德國長戟；德國、荷蘭長矛</li></ul><p class="q">輕觸小圖切換文物。</p>'},
+{nav:'1661.4.30',yr:'1661年4月30日',t:'鄭軍自鹿耳門進入台江內海',imgs:[{k:'battle',c:'鄭荷海戰圖'},{k:'battle2',c:'鄭荷之戰版畫（局部）'}],
+ body:P(`公元一六六一年四月三十日，鄭成功率船艦從鹿耳門進入台江內海，分軍攻擊荷蘭人。`)},
+{nav:'1661.5.1',yr:'1661年5月1日',t:'北汕尾之戰',imgs:[{k:'battle2',c:'鄭荷之戰版畫（局部）'}],
+ body:P(`五月一日，鄭成功派陳澤率兵四千人登陸北汕尾島，從陸路向南方推進，欲從北面控制荷蘭船艦出入之大港。
+荷蘭總督揆一（Frederick Coyett）派出皮特爾（Thomas Pedel）率二百四十人從熱蘭遮城坐船登陸北汕尾應戰。兩軍會戰後，荷軍潰敗，僅存數十人撤回城堡。
+鄭成功軍隊取得勝利，控制熱蘭遮城北方，將荷蘭人困守於城內。`),src:'據〈鄭成功開台古戰場碑記〉'},
+{nav:'1661.5.3',yr:'1661年5月3日',t:'荷蘭使者與國姓爺會談',imgs:[{k:'meet',c:'1661年5月3日荷蘭使者與國姓爺會談圖'},{k:'meet2',c:'1661年5月3日荷蘭使者與國姓爺會談'}],
+ body:P(`1661年5月3日，荷蘭使者前往與國姓爺會談。`)},
+{nav:'1661.5.25',yr:'1661年5月25日',t:'傳教士漢布洛克離開城堡',imgs:[{k:'hamb',c:'1661年5月25日傳教士漢布洛克離開城堡圖'},{k:'hamb2',c:'1661年5月25日傳教士漢布洛克離開城堡圖'}],
+ body:P(`1661年5月25日，傳教士漢布洛克離開城堡。後世畫家以此場景繪成多幅畫作。`)},
+{nav:'1662.2.9',yr:'1662年2月9日',t:'荷蘭人撤出台灣',imgs:[{k:'m1644c',c:'大員港鳥瞰圖（彩色摹本），國立台灣博物館藏'}],
+ body:P(`荷蘭人被困守城內九個月後，因外援斷絕、糧盡水缺，無法久撐，終於一六六二年二月九日撤出台灣。`),src:'據〈鄭成功開台古戰場碑記〉'},
+{nav:'2008 古戰場碑',yr:'2007–2008',t:'鄭成功開台古戰場碑記',imgs:[{k:'stele4',c:'鄭成功開台古戰場紀念碑'},{k:'stele1',c:'二○○七年勘定鄭荷古戰場紀念碑'},{k:'stele2',c:'二○○七年丁亥年七月十五日定址典禮'},{k:'stele3',c:'二○○八年五月一日揭碑'}],
+ lines:['萬捲旌旗如潮來，北汕四野盡漢兵，','風蕭鼓聲氣勢駭，刀刃交鋒敵全傾。','定休莫論成與敗，明月曾照烽火營，','霸圖興亡山河在，勝地永留英雄名。'],
+ body:P(`此地為鄭氏開台古戰場，昔時兩軍對陣，催兵勁鬥，刀鋒無情，征戰雖有勝負，然兩軍將士戰歿沙場，夢斷異鄉共埋於此。北汕尾古地今尚留合塚、殘壘見證此一歷史戰役，四草大眾廟眾執事特立碑敘之，永為後人緬懷前人事蹟。`),
+ src:'二○○七年勘定、二○○八年五月一日揭碑。台南市長許添財、四草大眾廟第十屆管理委員會敬立。'}
+]};
+
+const STREET={name:'清代府城街景',sub:'古地圖裡的市井生活',cover:'sc5',kind:'gallery',
+ intro:{t:'走進三百年前的府城',body:P(`康熙年間的古地圖，不只畫出官署與砲台，也畫下了府城街頭的人：渡海來臺登記住處的人、渡頭挑貨的販夫、十字大街上的鞋舖帽舖、媽祖廟前的僧人與官爺，還有挑柴、挑酒進城的原住民。
+此時台江逐漸浮覆，航行到岸的帆船要轉換牛車，才能將人、貨送上岸。`)+'<p class="q" style="font-family:var(--serif)">雪浪排空小艇橫，紅毛城勢獨崢嶸。<br>渡頭更上牛車坐，日暮還過赤嵌城。<br><small>郁永河〈臺灣竹枝詞〉之二</small></p><p>輕觸右方任一場景，放大觀看。</p>',
+ maps:[{k:'m1700',c:'康熙四十年代地圖，美國國會圖書館藏'},{k:'m1700b',c:'康熙台灣輿圖—台灣縣部分，國立台灣博物館藏'},{k:'kx40b',c:'康熙四十年代地圖（局部）'}]},
+ items:[
+ {k:'sc1',t:'登記里坊住處',c:'獲准渡海來臺的人，到簽首的地方登記在府城里坊的居住地。'},
+ {k:'sc0',t:'販夫走卒',c:'在渡頭邊挑貨的販夫走卒，右為原住民的挑夫。'},
+ {k:'sc3',t:'賣貨郎',c:'在十字大街上的服裝店與路邊叫賣的貨郎。'},
+ {k:'sc2',t:'鞋舖',c:'十字大街有鞋街、帽街、草花街、竹子街等街道，這是在鞋舖買鞋的人在試鞋。'},
+ {k:'sc4',t:'箭舖',c:'在鎮北坊臺灣道署往十字大街有弓箭街，這是街上的箭舖及買弓的總爺。'},
+ {k:'sc6',t:'帽舖',c:'在十字大街的帽舖及買帽子的人。'},
+ {k:'sc5',t:'臺灣總鎮署',c:'在臺灣總鎮署衙門前的官爺及要進門的總爺。'},
+ {k:'sc7',t:'街上寒暄',c:'在街上巧遇的兩位官爺在寒暄。'},
+ {k:'sc9',t:'臺廈道署',c:'臺廈道署衙門前的門房官爺。'},
+ {k:'sc8',t:'糖間',c:'將城外製作的粗糖運至城內的糖間，經過再熬製成細糖。左側布袋是粗糖，右側是糖熬煮後經過糖漏過濾雜質。'},
+ {k:'sc11',t:'官爺巡防',c:'臺灣總鎮署左營的官爺巡防後，牽著馬將走進營房。'},
+ {k:'sc10',t:'紅毛城',c:'福建臺灣水師駐守在安平紅毛城。'},
+ {k:'sc12',t:'紅毛城哨船',c:'安平紅毛城駐守水師派到各地駐防，在城邊的哨船及舢舨。'},
+ {k:'sc13',t:'渡頭牛車',c:'由於臺江逐漸浮覆，航行到岸的帆船要轉換牛車將人、貨送上岸。'},
+ {k:'sc14',t:'貨物過磅',c:'從唐山過來的貨物，要過磅驗單才能買賣。'},
+ {k:'sc15',t:'搭船赴汛',c:'水師的總爺等待搭哨船要去汛地。'},
+ {k:'sc17',t:'媽祖廟',c:'媽祖廟的主持僧人和官爺，以及千里眼塑像，其後建築為關帝廟。'},
+ {k:'sc16',t:'大井頭',c:'大井頭旁的舖戶，一邊官爺在商談事情，另一邊官爺正在用布袋裝米。'},
+ {k:'sc19',t:'鹿肉舖',c:'頭上紮著鹿尾花環的原住民背著打獵到的梅花鹿，到鹿肉舖買賣。'},
+ {k:'sc18',t:'打柴進城',c:'原住民到郊外打柴，挑到城裡販賣。'},
+ {k:'sc20',t:'挑酒進城',c:'原住民釀造小米酒或燒酒裝甕，挑到府城販賣。'}
+]};
+
+const TEMPLES=[['硓古石港','集福宮','乾隆元年（1736）','黃','泉州晉江縣石獅鎮桃園塘後鄉','玄天上帝'],['硓古石港','代天府','道光五年（1825）','陳','泉州晉江縣南門外十九都圩頭鄉','溫、陳、吳府千歲'],['南河港','南沙宮','乾隆十一年（1746）','盧','泉州晉江縣南門外','黃府千歲'],['佛頭港','崇福宮','道光五年（1825）','蔡','泉州晉江縣石獅鎮大崙村','玄天上帝'],['北勢港','金華府','道光十年（1830）','許','泉州晉江縣石獅鎮玉珠巷','關聖帝君'],['南河港','西羅殿','道光十年（1830）','郭','泉州南安縣詩山鎮','廣澤尊王'],['南河港','慈聖殿','道光十八年（1838）','施','泉州','蕭大帝'],['蕃薯港','六姓府','咸豐八年（1858）','施','泉州晉江縣南沙崗','順王爺'],['佛頭港','聚福宮','光緒八年（1882）','蔡','泉州晉江縣安海鎮前埔村','玄天上帝']];
+
+const PORTDEF=[['廣安宮','王宮港—新港墘',[]],['大天后宮','媽祖港—佛頭港',['佛頭港']],['開基武廟','關帝港—北勢港',['北勢港']],['開山宮','帆寮港—南河港',['南河港']],['沙淘宮','太子爺港—安海港',[]]];
+const PORTINFO=PORTDEF.map(([n,p,ks])=>{const ts=TEMPLES.filter(r=>ks.includes(r[0]));return '<b style="font-family:var(--serif);font-size:1.15em">'+n+'</b>　守護港道：'+p+(ts.length?'<br><span style="font-size:.88em">同港渡頭的守護廟：'+ts.map(r=>r[1]+'（'+r[2]+'，'+r[3]+'姓，奉祀'+r[5]+'）').join('、')+'</span>':'')});
+const PORTS={name:'五條港與運河',sub:'填海為宅，港街興起',cover:'fucheng',kind:'deck',slides:[
+{nav:'五馬朝江',t:'五馬朝江一回首',imgs:[{k:'fucheng',c:'府城街道與港道圖'}],
+ body:P(`府城台江內海浮覆，先民填海為宅，建立街市。
+明代海岸線上五間廟宇的港道向西對接五條港，中心街道至北勢港藥王廟向東，這是港區的範圍。`)+'<p class="tag">輕觸廟宇，看它守護的港道</p><div class="ports">'+['廣安宮','大天后宮','開基武廟','開山宮','沙淘宮'].map((n,i)=>'<button data-port="'+i+'" class="'+(i?'':'on')+'">'+n+'<small>'+PORTDEF[i][1]+'</small></button>').join('')+'</div><div class="pinfo">'+PORTINFO[0]+'</div>'},
+{nav:'港口守護廟',t:'各港渡頭信仰與原鄉的關係',
+ body:'<p>港區各渡頭的守護廟，多由同姓、同鄉的人群建立，奉祀原鄉的神明。</p><div class="cards">'+TEMPLES.map(r=>'<div class="card"><span class="k">'+r[0]+'</span><br><b>'+r[1]+'</b>　'+r[5]+'<br>'+r[2]+'<br>'+r[3]+'姓　原鄉：'+r[4]+'</div>').join('')+'</div>'},
+{nav:'蔡拚蔡',t:'蔡拚蔡，神主摃摃破',imgs:[{k:'rub1',c:'重建景福祠碑記，嘉慶拾陸年桂月：「大崙蔡捐銀拾壹大員……」'},{k:'rub2',c:'普濟殿重興碑記，嘉慶貳拾肆年臘月：「……前埔蔡妥司捐艮十六元……」'}],
+ body:P(`清代府城以祖籍地、行業緣、信仰圈或居住地建立人群識別。
+二蔡姓相拚，可見民風強悍：即使有共同祖籍地、信仰圈、相同口音識別，仍因爭利而發生社群械鬥。
+碑記中的「大崙蔡」「前埔蔡」，正是來自泉州晉江不同鄉里的蔡姓人群。`)},
+{nav:'帆船與船員',t:'清代台灣船舶人員組織',imgs:[{k:'junkpc',c:'中式帆船'}],
+ body:'<table class="tbl"><tr><th>職稱</th><th>職責</th></tr><tr><th>出海</th><td>負責雇用舵工、舵水人，購買糧食，辦理進出港手續，備妥船照與厘金稅單</td></tr><tr><th>財副</th><td>專門負責金錢出納與帳簿登記，帳簿包括日清簿、貨清簿、艙口總簿等</td></tr><tr><th>舵工</th><td>航行職務的指揮者，監督舵水人的工作狀況</td></tr><tr><th colspan="2" style="padding-top:.8em">舵水人</th></tr><tr><th>大繚</th><td>負責操舵、調整帆篷</td></tr><tr><th>亞班</th><td>負責桅索、滑車</td></tr><tr><th>頭碇</th><td>負責投碇、收碇與保管</td></tr><tr><th>押工</th><td>負責舢舨船的保管與維修</td></tr><tr><th>艙口</th><td>負責監理貨物裝卸</td></tr><tr><th>總舖</th><td>負責炊事</td></tr><tr><th>水手</th><td>各類雜役</td></tr></table>'},
+{nav:'大井頭',t:'大井頭：府城最初的渡口',imgs:[{k:'well2',c:'今日大井頭'},{k:'well1',c:'古蹟大井頭舊照'}],
+ body:'<p class="q">「大井，在西定坊。來台之人，在此登岸，名曰大井頭是也。」<br><small>《臺灣縣志》</small></p>'+P(`大井頭是府城最初的渡口。後來渡口延伸至水仙宮前、衫行街、看西街松仔腳，再延伸至鎮渡頭。`)+
+ '<p class="tag">井亭夜市　章甫《半崧集簡編》</p><div class="poem" style="font-size:1.1em">井亭夜景鬧如何？交易然燈幾度過，<br>不是日中違古制，海關蜃市晚來多。</div>'},
+{nav:'接官亭',t:'接官亭與石坊',imgs:[{k:'arch',c:'接官亭石坊'},{k:'jg3',c:'接官亭一帶圖'},{k:'jg1',c:'接官亭古圖'},{k:'jg2',c:'接官亭石坊圖'}],
+ body:P(`乾隆四年（1739），台灣道鄂善於鎮渡頭建接官亭。
+乾隆四十一年（1777），臺灣知府蔣元樞重修接官亭，建石坊、鐘鼓樓、峴山亭、官廳、公館、風神位、大士殿。
+在接官亭左側即是大西門，左前方是安瀾橋，跨南河港。`)},
+{nav:'安瀾橋',yr:'1774',t:'重建安瀾橋碑記',imgs:[{k:'anlan',c:'重建安瀾橋碑記'}],
+ body:'<p class="q">是橋也，亘古造創，行人接踵，船艇出入，送往迎來，必由孔道；而不知更易者幾何？乾隆甲戌春，經久圮頹。董事侯宗興等募南濠、南勢行眾，從新再造。迄今二十餘載，堅木復見成灰，所以爰集同人重建。立碑錄前人造作之功，啟後者繼美之心焉。是為序。</p>'+P(`乾隆甲午仲春穀旦，北郊蘇萬利立石。（乾隆三十九年，1774）`)},
+{nav:'大西門',t:'大西門（鎮海門）',imgs:[{k:'westgate',c:'大西門舊照'}],
+ body:P(`大西門位在現今民權路和西門路口，又名「鎮海門」，原位在現今西羅殿的位置。林爽文事件後，往東邊移至宮後街。1904年日人為改善交通，拓寬道路，拆除西門城垣以及大西門。`)+
+ '<p class="tag">俗語</p><p class="q">有看針鼻，沒看到大西門。<br>有看大西門，沒看到針鼻。</p>'+P(`比喻人看事情見小不見大，或見大不見小。針鼻是台江內海邊緣北方的沙洲島；大西門是台江內海西邊高出的建築物。從鹿耳門向東航行，以大西門城為指標；從大西門出航至鹿耳門，以針鼻為指標。這句俗語的年代約在乾隆五十三年（1788）之前。`)},
+{nav:'安平第一橋',yr:'1874',t:'安平第一橋',imgs:[{k:'bridge1874',c:'安平第一橋碑，大清同治十三年十二月除夕日吉立'}],
+ body:P(`由郡城大西門至安平鎮，路經北勢街尾有港。郭氏以筏渡人，每人索錢三，遂專其利。春夏之交，商人、舟子、漁戶、農民赴城市購食物者，日且千數百人；筏限以一，每次載六七人，兩岸候而爭渡者相釁，民大不便。
+於是購木建橋，鳩工庇材，不十日而成。橋長七丈八尺二寸，廣一丈四尺三寸，費白金百八十兩。`),src:'摘譯自碑文：臺灣府知府周懋琦記并書，同治十三年（1874）'},
+{nav:'1926 運河開通',yr:'1926',t:'台南運河開通',imgs:[{k:'open1926',c:'1926年運河開通式場，以綠色植栽做拱門，地點在今中西區河中街'},{k:'dragon',c:'運河開通划龍船'}],
+ body:P(`1926年台南運河開通，開通式場以綠色植栽做拱門，地點在今中西區河中街。開通之時，運河上也有划龍船。
+運河開通之後，各廟送王即巡至運河邊燒王船；新運河也成為機動漁船的避風港。`)},
+{nav:'運河舊影',t:'日治時期運河與港區',imgs:[{k:'j11',c:'安平船溜的舶艟和搬運船'},{k:'j12',c:'台江內海邊緣停泊的帆船'},{k:'j13',c:'昭和十四年（1939）七月中，於新築完工的防波堤上，等待看「南華丸」入港，時值戎克帆船（JUNK）滿載貨物張帆欲離'},{k:'j1',c:'日治時期舊照'},{k:'j2',c:'日治時期舊照'},{k:'j4',c:'日治時期舊照'},{k:'j3',c:'日治時期舊照'},{k:'j6',c:'日治時期舊照'},{k:'j7',c:'日治時期舊照'},{k:'j8',c:'日治時期舊照'},{k:'j9',c:'日治時期舊照'},{k:'j10',c:'日治時期明信片'}],
+ body:P(`日治時期的照片與明信片，留下運河兩岸與安平港區的船隻與人們。
+昭和十四年（1939）七月，人們站在新築完工的防波堤上，等待看「南華丸」入港，戎克帆船（JUNK）正滿載貨物張帆欲離。`)+'<p class="q">輕觸小圖切換照片。</p>'}
+]};
+
+const SAYINGS={name:'府城俗語',sub:'翻翻看，猜猜意思',cover:'westgate',kind:'flip',items:[
+{s:'有看針鼻，<br>沒看到大西門',m:['比喻人看事情見小不見大，或見大不見小。','針鼻是台江內海邊緣北方的沙洲島；大西門是台江內海西邊高出的建築物。','從鹿耳門向東航行以大西門為指標；從大西門出航至鹿耳門以針鼻為指標。','年代約在乾隆五十三年（1788）之前。']},
+{s:'正月查某，<br>二月鯽肚，<br>三月迎媽祖',m:['形容節令、物產、民俗。','正月查某：新春開正至元宵，女人粧扮。','二月鯽肚：鯽魚產在台南海岸鹹淡水之間，二月魚卵飽滿，以肉質甜美著稱。','三月迎媽祖：海舶商人崇敬媽祖，各行商會皆以媽祖聖誕為祭祀日，每逢三月府城尤為熱鬧，港區為盛。']},
+{s:'外媽粿，<br>四界挨',m:['府城民俗「七娘媽生，做十六歲」，由外家製作紅龜粿交由夫家贈送親友，因數量過多遂四處饋贈。','商家貨物滯銷時，業務員降價推銷，也會藉這句話戲稱貨物過盛，拜託下盤湊銷。','相同的俗語有「外媽龜，四界兜」，都是府城特有、有人情味的俗語。']},
+{s:'上帝廟埁墘，<br>水仙宮泥錢',m:['藉由府城二間廟的位置，說明地理形勢高低。','上帝廟是城內街道的中心，水仙宮是港區的中心；商業街道從城內大街延伸到城外港邊。','大井頭是府城最初的渡口，後來延伸至水仙宮前、衫行街、看西街松仔腳，再延伸至鎮渡頭。']},
+{s:'烏魚出，<br>看到王城肥肭肭',m:['烏魚稱信魚，每年冬至前後五日游至安平。','各方魚船此時皆到澎湖海域捕撈，以鹽醃魚。','各地魚船以安平為補給港，漁民上岸祈求神明庇佑。','台南新運河開通後，成為機動漁船的避風港。']},
+{s:'小西門外女當家，<br>大西門外女賣花',m:['小西門外即南廠，男人外出工作，女人當家。','大西門外即港區，港區街廟交陪往來，神明聖誕多供花以慶，商家行號祭祀神明、祖先亦以花供。','每至年底，三郊盤商以水仙花頭饋贈客戶，因此年節元宵有水仙花會。']},
+{s:'惹熊惹虎，<br>惹到郭大虎',m:['港街各廟會館聚合會眾人群，各據一街營生。','郊商船舶運輸，行號貨物批發零售，百工技藝生產。','以節令民俗團結鄉黨，如扒龍船、做十六歲、普渡；也配合官府建設、救濟、城防等事業。','但也有人包娼包賭、放高利貸，或勾結衙役營卒，藉勢把持。']},
+{s:'蔡拚蔡，<br>神主摃摃破',m:['以祖籍地、行業緣、信仰圈或居住地建立人群識別。','二蔡姓相拚，可見民風強悍：即使共同祖籍地、信仰圈、相同口音，仍因爭利而發生社群械鬥。']},
+{s:'食薰無彩喙，<br>食檳榔硞落呸',m:['煙草是貿易品，有洋煙及土煙，是饋贈的禮物。','食檳榔是府城商人習俗，台俗以檳榔為禮。']}
+]};
+
+const POEMS={name:'詩詞裡的台江',sub:'竹枝詞與海音詩',cover:'sea',kind:'deck',slides:[
+{nav:'鐵板沙',t:'臺灣竹枝詞十二首之一',lines:['鐵板沙連到七鯤，','鯤身激浪海天昏。','任教巨舶難輕犯，','天險生成鹿耳門。'],imgs:[{k:'m1727d',c:'雍正朝台灣輿圖（局部）：鹿耳門與北線尾'}],
+ body:P(`註：安平城旁，自一鯤身至七鯤身，皆沙崗也。鐵板沙性重，得水則堅如石，舟泊沙上，風浪掀擲，舟底立碎矣。牛車千百，日行水中，曾無軌跡，其堅可知。`),src:'郁永河，康熙三十五年（1696）來臺，三十六年離台，三十七年著《裨海紀遊》。'},
+{nav:'牛車渡頭',t:'臺灣竹枝詞十二首之二',lines:['雪浪排空小艇橫，','紅毛城勢獨崢嶸。','渡頭更上牛車坐，','日暮還過赤嵌城。'],imgs:[{k:'sc13',c:'渡頭牛車（康熙年間古地圖局部）'}],src:'郁永河《裨海紀遊》'},
+{nav:'媽祖宮前',t:'臺灣竹枝詞十二首之十一',lines:['肩披鬢髮耳垂璫，','粉面紅唇似女郎。','馬祖宮前鑼鼓鬧，','侏離唱出下南腔。'],imgs:[{k:'sc17',c:'媽祖廟（康熙年間古地圖局部）'}],
+ body:P(`註：梨園子弟垂髻穴耳，儼然女子。土人稱天妃神曰馬祖，稱廟曰宮。天妃廟近赤崁城，海舶多於此演戲酬願。閩以漳泉二郡為下南，下南腔亦閩中聲律之一種也。`),src:'郁永河《裨海紀遊》'},
+{nav:'檳榔待客',t:'臺灣吟六首之二',lines:['相逢坐定問來航，','禮意殷勤話一場。','急喚侍兒街上去，','捧盤款客買檳榔。'],
+ body:P(`王禮，康熙五十八年（1719）任臺灣海防同知，兼任臺灣縣知縣，任中聘陳文達修《臺灣縣志》、《鳳山縣志》。`),src:'王禮《臺灣縣志》〈藝文〉'},
+{nav:'夜行牛車',t:'臺灣吟六首之四',lines:['短靷方箱縛始成，','車中綑載策牛行。','輾來不盡粼粼響，','夜靜如聞畫角聲。'],body:P(`註：「臺多夜行車。」`),src:'王禮《臺灣縣志》〈藝文〉'},
+{nav:'唐人渡海',t:'臺灣吟六首之五',lines:['唐人鼓檝涉風潮，','坊里雜居欣共招。','雖是姓名編戶籍，','算來土著正寥寥。'],imgs:[{k:'sc1',c:'登記里坊住處（康熙年間古地圖局部）'}],body:P(`註：「臺呼內地為唐人。」`),src:'王禮《臺灣縣志》〈藝文〉'},
+{nav:'水仙宮',t:'赤嵌竹枝詞十五首之六',lines:['東溟西嶼海潮通，','萬斛泉源一葉風。','日暮數聲欸乃起，','水船都泊水仙宮。'],imgs:[{k:'shuixian',c:'日本時代明信片：水仙宮'}],body:P(`東溟：指黑潮、黑水溝。<br>日暮：午後漲潮才得進港。`)},
+{nav:'安平晚渡',t:'赤嵌竹枝詞十五首之五',lines:['水淺蓬萊海又乾，','安平晚渡踏成阡。','鴻泥回首滄桑改，','只閱春光十二年。'],body:P(`陳肇興（1831–1866），臺灣府彰化縣治（今彰化市）人。咸豐三年（1853）入邑庠，咸豐九年（1859）中舉。此詩收於《陶村詩稿》卷四，己未年（1859）作品。`)},
+{nav:'舊蹟大井頭',t:'海音詩百首之五',lines:['舊蹟空餘大井頭，','敗篷斷纜可曾留。','滄桑變幻真彈指，','徒步同登赤嵌樓。'],imgs:[{k:'well1',c:'大井頭舊照'}],
+ body:P(`詩序：大井頭，在西定坊，昔年泊舟上渡處。今去海岸一里許。赤嵌城在安平鎮。自郡至鎮，舟行常患風濤。今則由陸路可達矣。天險漸失，防守者所宜知也。`),src:'劉家謀《海音詩》，完成於咸豐二年（1852），咸豐五年（1855）由一經堂刊刻。'},
+{nav:'烏魚',t:'海音詩百首之十七',lines:['浩浩飛颱競捲沙，','秋棚何處覓新瓜。','烏魚歲晚無消息，','累得鹽官仰屋嗟。'],
+ body:P(`詩序：醃瓜，四時皆有，和醬食尤佳。烏魚，至冬方盛，家家醃而藏之。二者皆課鹽所賴以銷者也。`),src:'劉家謀《海音詩》'},
+{nav:'鷹爪花',t:'海音詩百首之三三',lines:['煙草檳榔遍幾家，','金錢不惜擲泥沙。','夕陽門巷香風送，','揀得一籃鷹爪花。'],
+ body:P(`詩序：婦女吸生煙、喫檳榔，日夜不斷。若夫夕陽已西、初月欲上，賣花者盈門闌焉。茉莉四時常開，佛桑、含笑、睡香、月桂、鷹爪蘭之類，流香送馥，簇擁烏雲，不惜青蚨一擲也。`),src:'劉家謀《海音詩》'},
+{nav:'送王爺',t:'海音詩百首之三七',lines:['競送王爺上海坡，','烏油小轎水邊多。','短幨三尺風吹起，','斜日分明露翠蛾。'],imgs:[{k:'wangchuan',c:'西港慶安宮王船'}],
+ body:P(`詩序：鯤身王，俗謂之「王爺」。以五月來，六、七月歸。歸時，郡中婦女皆送至海波上。`),src:'劉家謀《海音詩》'},
+{nav:'五大姓',t:'海音詩百首之五八',lines:['蔡郭黃盧大姓分，','豪強往往虐榆枌。','那知拔戟能成隊，','五色旌旗照海濱。'],
+ body:P(`詩序：大西門外五大姓，蔡姓最多，郭姓次之，黃、許、盧三姓又次之；并強悍不馴，各據一街，自為雄長。然乾隆五十一年（1786）林爽文之亂，五大姓皆充義民；爾後郡城守禦，亦屢資其力。`),src:'劉家謀《海音詩》'},
+{nav:'佛頭港龍舟',t:'臺灣竹枝詞十首之四',lines:['佛頭港裡鬥龍舟，','擠擁行人到岸頭。','曾記昔年逢驟雨，','倉皇紅粉跌中流。'],imgs:[{k:'dragon',c:'運河開通划龍船'}],
+ body:P(`許南英〈臺灣竹枝詞〉寫於光緒十三年（1887）。《窺園留草》初版發行於1933年，由其子許地山協助，委託北平和濟印書局印製500部，存詩一千零三十九首、詞五十九闋。`),src:'許南英《窺園留草》'},
+{nav:'避債戲',t:'臺灣竹枝詞十首之十',lines:['本來國寶自流通，','每到年終妙手空；','海外無臺堪避債，','大家看劇水仙宮。'],imgs:[{k:'shuixian',c:'日本時代明信片：水仙宮'}],
+ body:P(`福州避債戲：在上下杭碼頭文龍廟內。<br>泉州避債戲：在布政司衙門前。`),src:'許南英《窺園留草》'}
+]};
+
+const FOLK={name:'港區民俗信仰',sub:'七娘媽、王船、水仙花',cover:'qi1',kind:'deck',slides:[
+{nav:'做十六歲',t:'七娘媽生，做十六歲',imgs:[{k:'qi1',c:'台南七娘媽亭'},{k:'qi2',c:'石井七娘媽亭'},{k:'qi3',c:'安海七娘媽燈'},{k:'qi4',c:'泉州七娘媽亭、七娘媽轎'},{k:'qi5',c:'泉州七娘媽亭、七娘媽轎'}],
+ body:'<p class="tag">俗語</p><p class="q">外媽粿，四界挨</p>'+P(`府城民俗「七娘媽生，做十六歲」，由外家製作紅龜粿交由夫家贈送親友，因數量過多遂四處饋贈。相同的俗語有「外媽龜，四界兜」，都是府城特有、有人情味的俗語。
+從台南、石井、安海到泉州，七娘媽亭與七娘媽燈，可見兩岸港市共同的民俗。`)},
+{nav:'迎媽祖',t:'三月迎媽祖',imgs:[{k:'mazu',c:'林園鳳芸宮媽祖海巡'}],
+ body:'<p class="q">正月查某，二月鯽肚，三月迎媽祖</p>'+P(`海舶商人崇敬媽祖，各行商會皆以媽祖聖誕為祭祀日，並推爐主頭家主持。每逢三月府城尤為熱鬧，港區為盛。`)},
+{nav:'送王船',t:'王船與水手爺',imgs:[{k:'wangchuan',c:'西港慶安宮王船'},{k:'shuishou',c:'東港東隆宮王船上的水手爺'}],
+ body:P(`鯤身王即代天府，每年五月南巡。
+府城境內有燒王船，皆至台江內海邊送王；運河開通之後，各廟送王即巡至運河邊燒王船。
+王船上以紙糊的水手，稱為「水手爺」。`)+'<p class="q">競送王爺上海坡，烏油小轎水邊多。<br><small>劉家謀《海音詩》之三七</small></p>'},
+{nav:'水仙花',t:'水仙花會',imgs:[{k:'nar1',c:'水仙花'},{k:'nar2',c:'水仙花藝作品'},{k:'nar3',c:'水仙花藝作品'},{k:'nar4',c:'水仙花'}],
+ body:'<p class="q">小西門外女當家，大西門外女賣花</p>'+P(`港區街廟交陪往來，神明聖誕多供花以慶；港區商家行號祭祀神明、祖先，亦以花供。
+每至年底，三郊盤商以水仙花頭饋贈客戶，因此年節元宵有水仙花會。講座中並以「丹鳳朝陽」「金魚戲水」介紹水仙花藝作品。`)},
+{nav:'扒龍船',t:'扒龍船',imgs:[{k:'dragon',c:'運河開通划龍船'}],
+ lines:['佛頭港裡鬥龍舟，','擠擁行人到岸頭。'],
+ body:P(`扒龍船是港區團結鄉黨的節令民俗之一。清代在佛頭港鬥龍舟；1926年台南運河開通，運河上也划起龍船。`),src:'許南英〈臺灣竹枝詞〉之四'},
+{nav:'水仙宮',t:'水仙宮：港區的中心',imgs:[{k:'shuixian',c:'日本時代明信片：水仙宮'}],
+ body:'<p class="q">上帝廟埁墘，水仙宮泥錢</p>'+P(`上帝廟是城內街道的中心，水仙宮是港區的中心。
+午後漲潮，水船都泊水仙宮；年終避債的人，也到水仙宮看戲。`)}
+]};
+
+
+const TOPICS=[MAPS,DUTCH,KOXINGA,STREET,PORTS,SAYINGS,POEMS,FOLK];
+const $=id=>document.getElementById(id);
+
+
+/* ---------- home ---------- */
+$('hbg').style.backgroundImage='url('+IMM('m1644c')+')';
+$('tiles').innerHTML=TOPICS.map((t,i)=>'<button class="tile" data-i="'+i+'"><img src="'+IMT(t.cover)+'" alt=""><div><b>'+t.name+'</b><span>'+t.sub+'</span></div><i>'+'壹貳參肆伍陸柒捌'[i]+'</i></button>').join('');
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openTopic(+b.dataset.i)});
+$('aboutBtn').onclick=()=>$('about').hidden=false;
+$('aboutX').onclick=()=>$('about').hidden=true;
+$('fsBtn').onclick=()=>{try{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d).catch?.(()=>{})}catch(e){}};
+$('homeBtn').onclick=goHome;
+
+function goHome(){$('topic').hidden=true;$('home').hidden=false;closeLB();$('about').hidden=true;cur=null}
+
+/* ---------- topic ---------- */
+let cur=null;
+function openTopic(i){
+  const t=TOPICS[i];cur=t;
+  $('home').hidden=true;$('topic').hidden=false;
+  $('tTitle').innerHTML=t.name+'<small>'+t.sub+'</small>';
+  const body=$('tBody'),chips=$('tChips');
+  chips.className='chips';chips.hidden=false;$('tCount').textContent='';
+  if(t.kind==='deck')renderDeck(t,body,chips);
+  else if(t.kind==='gallery')renderGallery(t,body,chips);
+  else renderFlips(t,body,chips);
+}
+
+function mediaHTML(s,si){
+  if(!s.imgs||!s.imgs.length)return '';
+  const f=s.imgs[0];
+  return '<div class="media"><div class="mstage" data-s="'+si+'" data-j="0"><img loading="lazy" decoding="async" src="'+IMM(f.k)+'" alt="'+(f.c||'')+'"><span class="zoomhint">'+SVG_Z+'輕觸放大</span></div><div class="mcap">'+(f.c||'')+'</div>'+
+   (s.imgs.length>1?'<div class="thumbs">'+s.imgs.map((m,j)=>'<button class="'+(j?'':'on')+'" data-s="'+si+'" data-j="'+j+'" aria-label="'+(m.c||'')+'"><img loading="lazy" decoding="async" src="'+IMT(m.k)+'" alt=""></button>').join('')+'</div>':'')+'</div>';
+}
+function noteHTML(s){
+  let h='<div class="note">';
+  if(s.yr)h+='<span class="yr">'+s.yr+'</span>';
+  if(s.tag)h+='<div class="tag">'+s.tag+'</div>';
+  h+='<h3>'+s.t+'</h3>';
+  if(s.meta)h+=meta(s.meta);
+  if(s.lines)h+='<div class="poem">'+s.lines.map(l=>l+'<br>').join('')+'</div>';
+  if(s.body)h+=s.body;
+  if(s.src)h+='<p class="src">'+s.src+'</p>';
+  return h+'</div>';
+}
+function renderDeck(t,body,chips){
+  body.innerHTML='<div class="track" id="track">'+t.slides.map((s,i)=>'<section class="slide" style="'+(s.imgs&&s.imgs.length?'':'grid-template-columns:minmax(0,1fr);max-width:1400px;margin:auto')+'">'+mediaHTML(s,i)+noteHTML(s)+'</section>').join('')+'</div>'+
+   '<button class="arrow prev" id="pv" aria-label="上一頁">'+SVG_L+'</button><button class="arrow next" id="nx" aria-label="下一頁">'+SVG_R+'</button>';
+  if(t.timeline)chips.classList.add('tl');
+  chips.innerHTML=t.slides.map((s,i)=>'<button class="chip" data-i="'+i+'">'+(s.nav||s.t)+'</button>').join('');
+  const tr=$('track');let idx=0;
+  const go=i=>{i=Math.max(0,Math.min(t.slides.length-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})};
+  const mark=()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i===idx&&chips.dataset.ready)return;idx=i;chips.dataset.ready=1;
+    chips.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j===i));
+    const on=chips.children[i];if(on)chips.scrollTo({left:on.offsetLeft-chips.clientWidth/2+on.clientWidth/2,behavior:'smooth'});
+    $('tCount').textContent=(i+1)+' / '+t.slides.length;$('pv').disabled=i===0;$('nx').disabled=i===t.slides.length-1;
+    tr.children[i]?.querySelector('.note')?.scrollTo(0,0)};
+  delete chips.dataset.ready;
+  let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(mark,60)},{passive:true});
+  $('pv').onclick=()=>go(idx-1);$('nx').onclick=()=>go(idx+1);
+  chips.onclick=e=>{const c=e.target.closest('.chip');if(c)go(+c.dataset.i)};
+  tr.onclick=e=>{
+    const th=e.target.closest('.thumbs button');
+    if(th){const s=t.slides[+th.dataset.s],j=+th.dataset.j,m=th.closest('.media'),st=m.querySelector('.mstage');
+      st.dataset.j=j;st.querySelector('img').src=IMM(s.imgs[j].k);m.querySelector('.mcap').innerHTML=s.imgs[j].c||'';
+      m.querySelectorAll('.thumbs button').forEach((b,k)=>b.classList.toggle('on',k===j));return}
+    const ms=e.target.closest('.mstage');
+    if(ms){const s=t.slides[+ms.dataset.s];openLB(s.imgs,+ms.dataset.j);return}
+    const pb=e.target.closest('[data-port]');
+    if(pb){const box=pb.closest('.note');box.querySelectorAll('[data-port]').forEach(b=>b.classList.toggle('on',b===pb));box.querySelector('.pinfo').innerHTML=PORTINFO[+pb.dataset.port]}
+  };
+  tr.scrollLeft=0;mark();
+}
+function renderGallery(t,body,chips){
+  chips.hidden=true;$('tCount').textContent=t.items.length+' 個場景';
+  body.innerHTML='<div class="gal" style="position:absolute;inset:0">'+noteHTML(t.intro)+'<div class="grid">'+t.items.map((it,i)=>'<button class="gi" data-i="'+i+'"><img loading="lazy" decoding="async" src="'+IMT(it.k)+'" alt=""><span>'+it.t+'</span></button>').join('')+'</div></div>';
+  const list=t.items.map(it=>({k:it.k,c:'<b>'+it.t+'</b>　'+it.c}));
+  body.querySelector('.grid').onclick=e=>{const b=e.target.closest('.gi');if(b)openLB(list,+b.dataset.i)};
+  const intro=body.querySelector('.note');intro.insertAdjacentHTML('beforeend','<div class="thumbs" style="margin-top:.6em">'+t.intro.maps.map((m,j)=>'<button data-j="'+j+'" aria-label="'+m.c+'" style="width:30%;height:auto;aspect-ratio:1.5"><img src="'+IMT(m.k)+'" alt=""></button>').join('')+'</div><p class="src" style="margin-top:.4em">輕觸地圖可放大觀看</p>');
+  intro.querySelector('.thumbs').onclick=e=>{const b=e.target.closest('button');if(b)openLB(t.intro.maps,+b.dataset.j)};
+}
+function renderFlips(t,body,chips){
+  chips.hidden=true;$('tCount').textContent='輕觸卡片看解答';
+  body.innerHTML='<div class="flips" style="position:absolute;inset:0">'+t.items.map(it=>'<button class="flip"><div class="fin"><div class="face front"><div class="s">'+it.s+'</div><div class="h">輕觸翻面　這句話是什麼意思？</div></div><div class="face back"><b>'+it.s.replace(/<br>/g,'')+'</b><ul>'+it.m.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div></button>').join('')+'</div>';
+  body.querySelector('.flips').onclick=e=>{const f=e.target.closest('.flip');if(f)f.classList.toggle('on')};
+}
+
+/* ---------- lightbox with pinch zoom ---------- */
+const lb=$('lb'),lbv=$('lbv'),lbimg=$('lbimg');
+let L=[],li=0,sc=1,tx=0,ty=0,base=1,ptrs=new Map(),pinch=null,pan=null,lastTap=0,swipeX=null;
+function fit(){const W=lbv.clientWidth,H=lbv.clientHeight,w=lbimg.naturalWidth||1,h=lbimg.naturalHeight||1;base=Math.min(W/w,H/h)*.96;sc=1;tx=0;ty=0;apply()}
+function clamp(){const W=lbv.clientWidth,H=lbv.clientHeight,w=lbimg.naturalWidth*base*sc,h=lbimg.naturalHeight*base*sc;const mx=Math.max(0,(w-W)/2),my=Math.max(0,(h-H)/2);tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty))}
+function apply(){clamp();const s=base*sc;lbimg.style.transform='translate('+(tx-lbimg.naturalWidth*s/2)+'px,'+(ty-lbimg.naturalHeight*s/2)+'px) scale('+s+')'}
+function zoomAt(ns,cx,cy){ns=Math.max(1,Math.min(6,ns));const W=lbv.clientWidth,H=lbv.clientHeight;const px=cx-W/2,py=cy-H/2;tx=px-(px-tx)*ns/sc;ty=py-(py-ty)*ns/sc;sc=ns;apply()}
+function show(i){li=(i+L.length)%L.length;lbimg.onload=fit;lbimg.src=IML(L[li].k);$('lbcap').innerHTML=L[li].c||'';$('lbp').hidden=$('lbn').hidden=L.length<2;if(lbimg.complete)fit()}
+function openLB(list,i){L=list;lb.hidden=false;show(i)}
+function closeLB(){lb.hidden=true;ptrs.clear()}
+$('lbx').onclick=closeLB;$('lbp').onclick=()=>show(li-1);$('lbn').onclick=()=>show(li+1);
+$('zin').onclick=()=>zoomAt(sc*1.6,lbv.clientWidth/2,lbv.clientHeight/2);
+$('zout').onclick=()=>zoomAt(sc/1.6,lbv.clientWidth/2,lbv.clientHeight/2);
+const rel=e=>{const r=lbv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+lbv.addEventListener('pointerdown',e=>{lbv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,rel(e));
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:sc};pan=null;swipeX=null}
+  else{const p=rel(e);pan={x:p[0],y:p[1],tx,ty};swipeX=sc===1?p[0]:null;
+    const now=Date.now();if(now-lastTap<300){zoomAt(sc>1.2?1:2.5,p[0],p[1]);lastTap=0;swipeX=null}else lastTap=now}});
+lbv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,rel(e));
+  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(pinch.s*d/pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2)}
+  else if(pan&&sc>1){const p=rel(e);tx=pan.tx+p[0]-pan.x;ty=pan.ty+p[1]-pan.y;apply()}});
+const up=e=>{const p=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
+  if(swipeX!==null&&p&&sc===1){const dx=p[0]-swipeX;if(Math.abs(dx)>80&&L.length>1)show(li+(dx<0?1:-1))}
+  if(!ptrs.size){pan=null;swipeX=null}};
+lbv.addEventListener('pointerup',up);lbv.addEventListener('pointercancel',up);
+lbv.addEventListener('wheel',e=>{e.preventDefault();const p=rel(e);zoomAt(sc*(e.deltaY<0?1.15:1/1.15),p[0],p[1])},{passive:false});
+addEventListener('resize',()=>{if(!lb.hidden)fit()});
+
+/* ---------- keyboard ---------- */
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!lb.hidden)closeLB();else if(cur)goHome()}
+  if(!lb.hidden){if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1);return}
+  if(cur&&cur.kind==='deck'){if(e.key==='ArrowRight')$('nx').click();if(e.key==='ArrowLeft')$('pv').click()}
+});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('gesturestart',e=>e.preventDefault());
+
+/* ---------- idle timeout ---------- */
+const IDLE=120,WARN=15;let idleT=0,warnT=0,wi;
+function reset(){clearTimeout(idleT);clearInterval(wi);$('idle').hidden=true;idleT=setTimeout(warn,IDLE*1000)}
+function warn(){if(!cur&&lb.hidden&&$('about').hidden){reset();return}let n=WARN;$('idleN').textContent=n;$('idle').hidden=false;
+  wi=setInterval(()=>{n--;$('idleN').textContent=n;if(n<=0){clearInterval(wi);$('idle').hidden=true;goHome();reset()}},1000)}
+['pointerdown','keydown','wheel'].forEach(ev=>addEventListener(ev,reset,{passive:true,capture:true}));
+$('idleGo').onclick=reset;
+reset();
+}
+</script>
+
+</body>
+</html>
