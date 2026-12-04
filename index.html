@@ -183,6 +183,38 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .cslab span{min-height:52px;display:flex;align-items:center;padding:0 1em;border-radius:999px;background:rgba(13,34,48,.8);color:var(--paper2);font:700 .95em var(--serif);cursor:pointer}
 .cslab span.on{background:var(--seal);color:#fff4e0}
 .csr{width:100%;height:56px;accent-color:var(--seal);touch-action:pan-y}
+.mstage.an::before{display:none}
+.mstage.an{cursor:default;touch-action:pan-y;background:#0d2a3a}
+.anw{position:absolute;inset:0 0 124px 0}
+.anw svg{width:100%;height:100%;display:block;overflow:hidden}
+.an-new{fill:#d9cc9c}.an-old{fill:#8f9f6a}.an-sb{fill:#ead9a4;stroke:#c7ad6e;stroke-width:2}
+.an-lake{fill:#3a8db0}.an-canal{fill:none;stroke:#3a8db0;stroke-width:7;stroke-linecap:round}
+.an-river{fill:none;stroke:#3a8db0;stroke-width:7;stroke-linecap:round}
+.an-ghost{fill:none;stroke:#fff4e0;stroke-width:2.5;stroke-dasharray:9 7}
+.an-route{fill:none;stroke:#ff5a4a;stroke-width:5;stroke-dasharray:14 10;animation:anDash 1.2s linear infinite}
+@keyframes anDash{to{stroke-dashoffset:-24}}
+.an svg text{font:700 22px var(--serif);fill:#fff;paint-order:stroke;stroke:#0b2230;stroke-width:5px;stroke-linejoin:round}
+.an svg text.big{font-size:34px;fill:#fff4e0;letter-spacing:.12em}.an svg text.sm{font-size:19px}
+.an svg text.gh{font-size:18px;fill:#fff4e0}.an svg text.rt{fill:#ffd0c8}
+.an-mk{fill:#f3c35b;stroke:#0b2230;stroke-width:3}.an-mk.lu{fill:#fff}
+.an-here .dot{fill:#e0302a;stroke:#fff;stroke-width:3}.an-here .ring{fill:none;stroke:#e0302a;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:anPulse 1.6s ease-out infinite}
+@keyframes anPulse{from{transform:scale(1);opacity:1}to{transform:scale(3);opacity:0}}
+.an svg text.here{font-size:26px;fill:#ffd9d6}
+.an-scale path{stroke:#fff4e0;stroke-width:4;fill:none}.an-scale text{font-size:16px!important}
+.ancap{position:absolute;left:var(--ar);bottom:136px;max-width:min(44%,520px);background:rgba(8,24,34,.8);color:#fff4e0;border-radius:12px;padding:.55em .9em .7em;pointer-events:none;z-index:2}
+.ancap b{display:block;font:900 1.7em/1.15 var(--serif);color:var(--gold)}
+.ancap i{display:block;font:700 1.05em/1.3 var(--serif);font-style:normal;margin:.15em 0 .25em}
+.ancap span{display:block;font-size:.85em;line-height:1.5}
+.anbar{position:absolute;left:var(--ar);right:24px;bottom:12px;z-index:2;display:flex;gap:12px;align-items:flex-end}
+.anplay{flex:0 0 68px;height:68px;border-radius:50%;background:var(--seal);color:#fff4e0;font-size:26px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.anrw{flex:1;min-width:0}
+.antk{display:flex;gap:4px;margin-bottom:2px}
+.antk button{flex:1 1 0;min-width:0;min-height:46px;padding:0 2px;border-radius:999px;background:rgba(13,34,48,.82);color:var(--paper2);font:700 clamp(11px,.8em,18px) var(--serif);white-space:nowrap;overflow:hidden}
+.antk button.on{background:var(--seal);color:#fff4e0}
+.anr{width:100%;height:52px;accent-color:var(--seal);touch-action:none}
+.anlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(10em,1fr));gap:8px;margin:.8em 0}
+.anlist button{text-align:left;border-radius:10px;padding:.5em .8em;background:#efe2c4;color:var(--ink);font-size:.85em;min-height:56px}
+.anlist button b{display:block;color:var(--seal);font-family:var(--serif)}
 .qcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:12px}
 .qc{position:relative;min-height:150px;border-radius:12px;background:#5a4a45;color:#f3e8cf;text-align:left;padding:1em 1.1em;font-size:.9em;line-height:1.55;transition:background .3s}
 .qc b{display:block;font:900 1.6em/1 var(--serif);color:var(--gold);margin-bottom:.3em}
@@ -243,6 +275,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
  .slide>.note{position:static;width:auto;margin:12px 16px;transform:none!important;opacity:1!important;pointer-events:auto!important;overflow:visible}
  .ntog,.tapme{display:none}
  .mstage.cs{height:min(80vh,120vw)}
+ .mstage.an{height:auto;min-height:0}
+ .an .anw{position:relative;inset:auto;aspect-ratio:1000/811}
+ .ancap{position:relative;left:auto;bottom:auto;max-width:none;margin:8px 12px;font-size:.85em}
+ .anbar{position:relative;left:auto;right:auto;bottom:auto;padding:0 12px 10px;gap:8px}.anplay{flex-basis:54px;height:54px;font-size:20px}
+ .antk button{font-size:11px}
  .zctl{top:8px;right:8px;gap:6px}.zctl button{min-width:48px;min-height:48px;font-size:.8em;padding:0 .6em}
  .mover{padding-left:16px}
  .qopts{grid-template-columns:1fr}
@@ -809,6 +846,161 @@ TJ.quiz=[
  Qz('西拉雅人用哪個詞稱呼與漢人的以物易物？','Maviri',['Pacht','Real','Tayowan'],'漢人漁民以瑪瑙、瓷器、布、鹽交換鹿皮、鹿角等，西拉雅人稱為「Maviri」。'),
  Qz('鄭氏時期，誰督導開闢鹽埕、興建孔廟？','陳永華',['施琅','揆一','姚瑩'],'諮議參軍陳永華修築瀨口鹽田，1665年興建孔廟、設立社學。')];
 
+/* ===== 台江內海地貌演進動畫（向量重繪＋補間） ===== */
+const AN=(()=>{
+const X=lon=>+((lon-120.04)/0.24*1000).toFixed(1), Y=lat=>+((23.10-lat)/0.18*811).toFixed(1);
+const LATS=[...Array(13)].map((_,i)=>23.10-i*0.015);
+/* 各階段海岸線（經度，北→南，每 0.015 度緯度一點） */
+const C1624=[120.245,120.235,120.225,120.215,120.21,120.206,120.204,120.203,120.205,120.21,120.215,120.22,120.225];
+const C1904=[120.075,120.085,120.095,120.105,120.112,120.12,120.135,120.15,120.16,120.168,120.175,120.18,120.185];
+const COAST=[
+ [120.29,120.285,120.28,120.27,120.255,120.235,120.215,120.208,120.212,120.225,120.24,120.25,120.255],
+ C1624,C1624,
+ [120.2,120.195,120.19,120.19,120.195,120.2,120.198,120.196,120.2,120.206,120.212,120.218,120.222],
+ [120.11,120.115,120.12,120.13,120.14,120.155,120.175,120.19,120.2,120.205,120.21,120.215,120.22],
+ C1904,
+ [120.072,120.08,120.09,120.1,120.108,120.118,120.133,120.148,120.158,120.165,120.172,120.177,120.182],
+ [120.06,120.068,120.075,120.085,120.1,120.12,120.14,120.147,120.155,120.16,120.165,120.17,120.175]];
+/* 沙洲：[起點經緯, 終點經緯, 半寬 px, 名稱] */
+const SB=[[[120.118,23.086],[120.14,23.049],9],[[120.149,23.037],[120.158,23.006],8],[[120.156,23.001],[120.168,22.99],10],
+ [[120.171,22.985],[120.177,22.967],8],[[120.179,22.963],[120.185,22.946],8],[[120.187,22.942],[120.193,22.927],8]];
+const SBS=[0,1,1,1.15,1.3,1.3,1.3,1.3];
+/* 曾文溪：固定上游點＋三個階段點 */
+const RV=[[[120.27,23.083],[120.25,23.078],[120.235,23.075]],[[120.27,23.083],[120.25,23.078],[120.226,23.074]],[[120.27,23.083],[120.25,23.078],[120.226,23.074]],
+ [[120.26,23.083],[120.23,23.076],[120.196,23.072]],[[120.24,23.08],[120.18,23.07],[120.127,23.058]],[[120.22,23.08],[120.15,23.075],[120.096,23.066]],
+ [[120.22,23.08],[120.15,23.075],[120.092,23.064]],[[120.22,23.082],[120.14,23.07],[120.08,23.057]]];
+/* 各元素在 8 個階段的不透明度 */
+const OP={river:[0,1,1,1,1,1,1,1],sb:[0,1,1,1,1,1,1,1],hatch:[0,0,0,0,.35,1,1,1],ghost:[0,0,0,0,.95,.95,.95,.95],
+ route:[0,0,1,0,0,0,0,0],sicao:[0,0,0,0,0,1,.9,.75],kun:[0,0,0,0,0,1,.85,.35],canal:[0,0,0,0,0,0,1,1],port:[0,0,0,0,0,0,.5,1],
+ mk:[0,1,1,1,1,1,1,1],zeel:[0,1,1,1,1,0,0,0],anp:[0,0,0,0,0,1,1,1],prov:[0,1,1,1,1,0,0,0],chik:[0,0,0,0,0,1,1,1],
+ luer:[0,1,1,1,.8,0,0,0],lagoon:[0,1,1,1,0,0,0,0],jlw:[0,1,1,1,0,0,0,0],bxw:[0,1,1,1,0,0,0,0],kunl:[0,1,1,1,0,0,0,0],
+ park:[0,0,0,0,0,0,0,1],pond:[0,0,0,0,0,1,1,1],sea6k:[1,0,0,0,0,0,0,0]};
+const STG=[
+ ['約6000年前','海水直抵台地','海水一路淹到台南台地邊緣，今天的安平、四草、北線尾都還在海裡。','6000年前'],
+ ['1624年','荷蘭人來到台江','河沙堆成一串沙洲，圍出台江內海。荷蘭人在一鯤鯓築熱蘭遮城，對岸是赤崁。','1624'],
+ ['1661年','國姓爺穿過鹿耳門','鄭成功船隊趁漲潮穿過鹿耳門進入內海，直取普羅民遮城，再圍熱蘭遮城。','1661'],
+ ['18世紀','內海慢慢變淺','河川不斷帶來泥沙，府城西側淤出新陸地，五條港跟著向西延伸。','18世紀'],
+ ['1823年','曾文溪改道','道光三年大風雨，曾文溪改道注入台江，北半部迅速浮覆成陸，鹿耳門港道淤塞。','1823'],
+ ['1904年','內海變成陸地','日治初期地圖上，內海大多成了魚塭與鹽田，只剩四草湖、鯤鯓湖等水域。','1904'],
+ ['1926年','台南運河開通','新運河連通府城與安平，取代淤塞的五條港，商船又能駛進府城。','1926'],
+ ['今日','台江國家公園','昔日內海成了魚塭、鹽田與濕地。你所在的四草，正是當年的沙洲北線尾。','今日']];
+const N=STG.length;
+const ease=f=>f*f*(3-2*f);
+const lerp=(a,b,f)=>a+(b-a)*f;
+function smooth(pts){ /* Catmull-Rom → 三次貝茲 */
+  let d='M'+pts[0][0]+' '+pts[0][1];
+  for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    d+='C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)}
+  return d}
+const ptsOf=xs=>{const p=xs.map((x,i)=>[X(x),Y(LATS[i])]);return [[p[0][0],-30],...p,[p[p.length-1][0],841]]};
+function capsule(a,b,w){
+  const ax=X(a[0]),ay=Y(a[1]),bx=X(b[0]),by=Y(b[1]),dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy)||1,nx=-dy/l*w,ny=dx/l*w;
+  if(w<.3)return '';
+  return 'M'+(ax+nx).toFixed(1)+' '+(ay+ny).toFixed(1)+'L'+(bx+nx).toFixed(1)+' '+(by+ny).toFixed(1)+'A'+w+' '+w+' 0 0 0 '+(bx-nx).toFixed(1)+' '+(by-ny).toFixed(1)+
+    'L'+(ax-nx).toFixed(1)+' '+(ay-ny).toFixed(1)+'A'+w+' '+w+' 0 0 0 '+(ax+nx).toFixed(1)+' '+(ay+ny).toFixed(1)+'Z'}
+const T=(lon,lat,txt,cls,anc,dx,dy)=>'<text class="'+cls+'" x="'+(X(lon)+(dx||0))+'" y="'+(Y(lat)+(dy||0))+'"'+(anc?' text-anchor="'+anc+'"':'')+'>'+txt+'</text>';
+const MK=(lon,lat,cls)=>'<circle class="'+cls+'" cx="'+X(lon)+'" cy="'+Y(lat)+'" r="9"/>';
+const ZEEL=[120.1606,22.9989],PROV=[120.2025,22.9975],LUER=[120.145,23.043],HERE=[120.158,23.013];
+const ghostD=smooth(ptsOf(C1624))+SB.map(s=>capsule(s[0],s[1],s[2])).join('');
+const routeD=smooth([[X(120.045),Y(23.075)],[X(120.12),Y(23.052)],[X(LUER[0]),Y(LUER[1])],[X(120.175),Y(23.025)],[X(120.197),Y(23.003)]]);
+function svg(){
+  return '<svg viewBox="0 0 1000 811" preserveAspectRatio="xMidYMid meet" role="img" aria-label="台江內海地貌演進示意圖">'+
+  '<defs><linearGradient id="anSea" x1="0" x2="1"><stop offset="0" stop-color="#174d68"/><stop offset="1" stop-color="#3a8db0"/></linearGradient>'+
+  '<pattern id="anPond" width="26" height="22" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="22" height="18" rx="2" fill="#8fc3cf" fill-opacity=".4" stroke="#c4b383" stroke-width="1.5"/></pattern>'+
+  '<marker id="anArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff5a4a"/></marker></defs>'+
+  '<rect width="1000" height="811" fill="url(#anSea)"/>'+
+  '<g data-o="sb">'+SB.map(()=>'<path class="an-sb"/>').join('')+'</g>'+
+  '<path class="an-new"/><path class="an-hatch" data-o="hatch" fill="url(#anPond)"/><path class="an-old"/>'+
+  '<ellipse data-o="sicao" class="an-lake" cx="'+X(120.135)+'" cy="'+Y(23.03)+'" rx="46" ry="28" transform="rotate(-25 '+X(120.135)+' '+Y(23.03)+')"/>'+
+  '<ellipse data-o="kun" class="an-lake" cx="'+X(120.192)+'" cy="'+Y(22.957)+'" rx="18" ry="62" transform="rotate(-18 '+X(120.192)+' '+Y(22.957)+')"/>'+
+  '<path data-o="port" class="an-lake" d="M'+X(120.148)+' '+Y(22.994)+'h44v18h-44z"/>'+
+  '<path data-o="canal" class="an-canal" d="M'+X(120.198)+' '+Y(22.993)+'C'+X(120.185)+' '+Y(22.991)+' '+X(120.172)+' '+Y(22.993)+' '+X(120.155)+' '+Y(22.991)+'"/>'+
+  '<path data-o="river" class="an-river"/>'+
+  '<path data-o="ghost" class="an-ghost" d="'+ghostD+'"/>'+
+  '<path data-o="route" class="an-route" d="'+routeD+'" marker-end="url(#anArr)"/>'+
+  '<g class="an-lab">'+
+   T(120.052,22.975,'台灣海峽','big')+T(120.236,22.985,'台南台地','big')+
+   '<g data-o="sea6k">'+T(120.17,23.03,'海','big')+'</g>'+
+   '<g data-o="lagoon">'+T(120.183,23.04,'台江內海','big')+'</g>'+
+   '<g data-o="jlw">'+T(120.11,23.075,'加老灣','',"end",-10)+'</g>'+
+   '<g data-o="bxw">'+T(120.162,23.03,'北線尾','',"start",8)+'</g>'+
+   '<g data-o="kunl">'+T(120.19,22.935,'二～七鯤鯓','',"start",14)+'</g>'+
+   '<g data-o="ghost">'+T(120.212,23.058,'1624年海岸線','gh',"start",6)+'</g>'+
+   '<g data-o="sicao">'+T(120.135,23.03,'四草湖','sm',"middle",0,6)+'</g>'+
+   '<g data-o="kun">'+T(120.192,22.957,'鯤鯓湖','sm',"start",22)+'</g>'+
+   '<g data-o="canal">'+T(120.18,22.993,'台南運河','sm',"middle",0,30)+'</g>'+
+   '<g data-o="port">'+T(120.148,22.99,'安平港','sm',"end",-8,22)+'</g>'+
+   '<g data-o="pond">'+T(120.105,23.085,'魚塭・鹽田','sm',"start")+'</g>'+
+   '<g data-o="park">'+T(120.1,23.045,'台江國家公園','',"start")+'</g>'+
+   '<g data-o="route">'+T(120.07,23.08,'鄭軍船隊','rt',"start",0,-10)+'</g>'+
+   '<text class="an-rvl" data-o="river">曾文溪</text>'+
+  '</g>'+
+  '<g data-o="mk">'+MK(ZEEL[0],ZEEL[1],'an-mk')+MK(PROV[0],PROV[1],'an-mk')+'</g>'+
+  '<g data-o="zeel">'+T(ZEEL[0],ZEEL[1],'熱蘭遮城','',"end",-14,6)+'</g><g data-o="anp">'+T(ZEEL[0],ZEEL[1],'安平古堡','',"start",14,-14)+'</g>'+
+  '<g data-o="prov">'+T(PROV[0],PROV[1],'普羅民遮城','',"start",14,6)+'</g><g data-o="chik">'+T(PROV[0],PROV[1],'赤崁樓','',"start",14,6)+'</g>'+
+  '<g data-o="luer"><circle class="an-mk lu" cx="'+X(LUER[0])+'" cy="'+Y(LUER[1])+'" r="8"/>'+T(LUER[0],LUER[1],'鹿耳門','',"end",-14,-6)+'</g>'+
+  '<g class="an-here"><circle class="ring" cx="'+X(HERE[0])+'" cy="'+Y(HERE[1])+'" r="12"/><circle class="dot" cx="'+X(HERE[0])+'" cy="'+Y(HERE[1])+'" r="10"/>'+
+   '<text class="here" x="'+(X(HERE[0])-16)+'" y="'+(Y(HERE[1])+30)+'" text-anchor="end">你在這裡</text></g>'+
+  '<g class="an-scale" transform="translate(860 40)"><path d="M0 0h102" /><text x="51" y="-8" text-anchor="middle">2.5 公里</text><text x="118" y="8" class="n">N↑</text></g>'+
+  '</svg>'}
+function html(){
+  return '<div class="mstage an"><div class="anw">'+svg()+'</div>'+
+   '<div class="ancap"><b></b><i></i><span></span></div>'+
+   '<div class="anbar"><button class="anplay" aria-label="播放">▶</button><div class="anrw"><div class="antk">'+
+   STG.map((s,j)=>'<button data-ans="'+j+'">'+s[3]+'</button>').join('')+'</div>'+
+   '<input type="range" class="anr" min="0" max="'+((N-1)*100)+'" value="0" aria-label="拖曳時間軸"></div></div></div>'}
+function init(st){
+  const sv=st.querySelector('svg'),o={st,t:0,play:false,goal:null,hold:0,last:-1,drag:false,raf:0};
+  o.sb=[...sv.querySelectorAll('.an-sb')];o.nw=sv.querySelector('.an-new');o.old=sv.querySelector('.an-old');o.hatch=sv.querySelector('.an-hatch');
+  o.rv=sv.querySelector('.an-river');o.rvl=sv.querySelector('.an-rvl');o.ops=[...sv.querySelectorAll('[data-o]')];
+  o.here=sv.querySelector('text.here');o.r=st.querySelector('.anr');o.pb=st.querySelector('.anplay');
+  o.cap=st.querySelector('.ancap');o.tk=[...st.querySelectorAll('.antk button')];
+  st._an=o;draw(o);return o}
+function draw(o){
+  const t=Math.max(0,Math.min(N-1,o.t)),i=Math.min(N-2,Math.floor(t)),f=ease(t-i);
+  const cx=COAST[i].map((x,k)=>lerp(x,COAST[i+1][k],f));
+  const cp=ptsOf(cx),cd=smooth(cp);
+  o.nw.setAttribute('d',cd+'L1010 841L1010 -30Z');
+  const ox=cx.map((x,k)=>Math.max(x,C1624[k]));o.old.setAttribute('d',smooth(ptsOf(ox))+'L1010 841L1010 -30Z');
+  const back=ptsOf(C1624).reverse();o.hatch.setAttribute('d',cd+'L'+back.map(p=>p[0]+' '+p[1]).join('L')+'Z');
+  const s=lerp(SBS[i],SBS[i+1],f);o.sb.forEach((p,k)=>p.setAttribute('d',capsule(SB[k][0],SB[k][1],SB[k][2]*s)));
+  const rv=[0,1,2].map(k=>[lerp(RV[i][k][0],RV[i+1][k][0],f),lerp(RV[i][k][1],RV[i+1][k][1],f)]);
+  o.rv.setAttribute('d',smooth([[X(120.3),Y(23.09)],...rv.map(p=>[X(p[0]),Y(p[1])])]));
+  o.rvl.setAttribute('x',X(rv[1][0]));o.rvl.setAttribute('y',Y(rv[1][1])-14);
+  o.ops.forEach(e=>{const a=OP[e.dataset.o];e.setAttribute('opacity',lerp(a[i],a[i+1],f).toFixed(2))});
+  if(!o.drag)o.r.value=Math.round(t*100);
+  const k=Math.round(t);if(k!==o.last){o.last=k;const g=STG[k];
+    o.cap.children[0].textContent=g[0];o.cap.children[1].textContent=g[1];o.cap.children[2].textContent=g[2];
+    o.tk.forEach((b,j)=>b.classList.toggle('on',j===k));
+    o.here.textContent=k===0?'你在這裡（當時是海）':k<4?'你在這裡（北線尾沙洲）':'你在這裡'}
+}
+function loop(o){
+  cancelAnimationFrame(o.raf);let prev=performance.now();
+  const step=now=>{if(!o.st.isConnected){o.play=false;o.goal=null;return}
+    const dt=Math.min(.1,(now-prev)/1000);prev=now;
+    if(o.goal!==null){const d=o.goal-o.t,m=dt*2.2;if(Math.abs(d)<=m){o.t=o.goal;o.goal=null}else o.t+=Math.sign(d)*m}
+    else if(o.play){if(o.hold>0)o.hold-=dt;else{const n=Math.floor(o.t+1e-6)+1;o.t+=dt*.55;if(o.t>=n){o.t=n;o.hold=n>=N-1?0:2.2}
+      if(o.t>=N-1){o.t=N-1;setPlay(o,false)}}}
+    draw(o);if(o.play||o.goal!==null)o.raf=requestAnimationFrame(step)};
+  o.raf=requestAnimationFrame(step)}
+function setPlay(o,p){o.play=p;o.pb.textContent=p?'❚❚':'▶';o.pb.setAttribute('aria-label',p?'暫停':'播放');o.pb.classList.toggle('on',p)}
+function get(el){const st=el.closest('.mstage.an');return st&&(st._an||init(st))}
+function toggle(el){const o=get(el);if(!o)return;o.goal=null;if(o.play){setPlay(o,false);return}
+  if(o.t>=N-1-1e-3){o.t=0;o.last=-1}setPlay(o,true);o.hold=Math.abs(o.t-Math.round(o.t))<.01?1.2:0;loop(o)}
+function go(el,k){const o=get(el);if(!o)return;setPlay(o,false);o.goal=k;loop(o)}
+function slide(el){const o=get(el);if(!o)return;setPlay(o,false);o.goal=null;o.drag=true;o.t=+el.value/100;draw(o);o.drag=false}
+document.addEventListener('input',e=>{if(e.target.classList.contains('anr'))slide(e.target)});
+return {html,init,toggle,go,STG};
+})();
+
+TJ.slides.splice(1,0,{nav:'地貌演進動畫',yr:'6000年前→今日',t:'台江內海地貌演進動畫',an:1,
+ tag:'按 ▶ 播放，或用手指拖曳下方時間軸',
+ body:P(`看台江怎麼從一片海，變成沙洲環抱的內海，再淤積成今天的陸地。也可以直接輕觸下面的年代，跳到那個時候。
+深色是原本的陸地，淺色是後來淤積出的新生地；虛線是1624年荷蘭人來時的海岸線與沙洲。`)+
+ '<div class="anlist">'+AN.STG.map((s,j)=>'<button data-ans="'+j+'"><b>'+s[0]+'</b>'+s[1]+'</button>').join('')+'</div>'+
+ P(`這是依據台江文化館展板與歷史地圖簡化重繪的示意圖，海岸線位置為概略，並非精確比例。`),
+ src:'資料：台江文化館「走過台江四百年」展板、鄭道聰講座簡報；示意圖重繪'});
+
 
 const TOPICS=[TJ,MAPS,DUTCH,KOXINGA,STREET,PORTS,SAYINGS,POEMS,FOLK,DISTRICTS,SEASONS,NATURE];
 const NUM=['壹','貳','參','肆','伍','陸','柒','捌','玖','拾','拾壹','拾貳','拾參'];
@@ -936,8 +1128,9 @@ function csSet(r){const v=+r.value/100,st=r.closest('.mstage');st.querySelectorA
 document.addEventListener('input',e=>{if(e.target.classList.contains('csr'))csSet(e.target)});
 function renderDeck(t,body,chips){
   body.innerHTML='<div class="track" id="track">'+t.slides.map((s,i)=>{const has=s.imgs&&s.imgs.length;
-    return '<section class="slide'+(has||s.cs?'':' noimg')+'">'+(s.cs?csHTML(s):has?stageHTML(s,i):'')+noteHTML(s)+'</section>'}).join('')+'</div>'+
+    return '<section class="slide'+(has||s.cs||s.an?'':' noimg')+'">'+(s.an?AN.html():s.cs?csHTML(s):has?stageHTML(s,i):'')+noteHTML(s)+'</section>'}).join('')+'</div>'+
    '<button class="arrow prev" id="pv" aria-label="上一頁">'+SVG_L+'</button><button class="arrow next" id="nx" aria-label="下一頁">'+SVG_R+'</button>';
+  body.querySelectorAll('.mstage.an').forEach(AN.init);
   if(t.timeline)chips.classList.add('tl');
   chips.innerHTML=t.slides.map((s,i)=>'<button class="chip" data-i="'+i+'">'+(s.nav||s.t)+'</button>').join('');
   const tr=$('track');let idx=0;
@@ -958,6 +1151,8 @@ function renderDeck(t,body,chips){
       slide.querySelectorAll('.thumbs button').forEach((b,k)=>b.classList.toggle('on',k===j));return}
     const zb=e.target.closest('.zctl button');if(zb){zbtn(zb);return}
     if(e.target.closest('.ntog')){toggleFull(slide);return}
+    const ab=e.target.closest('[data-ans]');if(ab){AN.go(slide.querySelector('.mstage.an'),+ab.dataset.ans);return}
+    if(e.target.closest('.anplay')){AN.toggle(e.target.closest('.anplay'));return}
     const qc=e.target.closest('.qc');if(qc){qc.classList.toggle('on');return}
     const cl=e.target.closest('.cslab span');if(cl){const r=slide.querySelector('.csr');r.value=[...cl.parentNode.children].indexOf(cl)*100;csSet(r);return}
     if(e.target.closest('.match'))return matchTap(e);
