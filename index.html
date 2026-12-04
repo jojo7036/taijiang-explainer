@@ -367,6 +367,8 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
 .anlist button.on{outline:3px solid var(--seal);outline-offset:-3px}
 @media (min-width:901px){.mstage.an .ancap{display:none}}
 @media (max-width:900px){.anw{touch-action:pan-y}.tmz{bottom:auto;top:8px;right:8px}.tmnote{position:relative;left:auto;bottom:auto;margin:6px 12px;display:inline-block}}
+.armd{margin:.4em 0}.armd .cards,.armd ul{font-size:.95em}
+.armlist button span small{display:block}
 </style>
 
 <div id="home" class="view">
@@ -381,7 +383,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/4 16:36</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/4 16:49</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -415,7 +417,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12040836",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12040849",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1282,6 +1284,57 @@ const man=(x,y,c,hat,f,h)=>{h=h||1;const s=`<g transform="translate(${x} ${y}) s
  <circle cx="5" cy="-95" r="2" fill="#2b2015"/></g>`;return s};
 const lbl=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" class="amside">${t}</text>`;
 
+
+/* ---- 場景：17世紀台江內海鳥瞰（自臺灣海峽向東望；左北右南） ---- */
+const fort=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-110 60L-80 0H80L110 60Z" fill="#c9a86a" stroke="#8a6b3a" stroke-width="3"/><path d="M-70 0L-55 -50H55L70 0Z" fill="#d9bf85" stroke="#8a6b3a" stroke-width="3"/>
+ <path d="M-80 0l18 -12l18 12l-18 12zM62 0l18 -12l18 12l-18 12zM-55 -50l15 -10l15 10l-15 10zM25 -50l15 -10l15 10l-15 10z" fill="#c9a86a" stroke="#8a6b3a" stroke-width="2"/>
+ <rect x="-30" y="-78" width="60" height="28" fill="#efe2c2" stroke="#b99a62" stroke-width="2"/><path d="M-34 -78l34 -22l34 22z" fill="#b5452e"/>
+ <path d="M0 -100v-40" stroke="#3a2614" stroke-width="3"/><rect x="0" y="-140" width="26" height="6" fill="#b5301c"/><rect x="0" y="-134" width="26" height="6" fill="#fff"/><rect x="0" y="-128" width="26" height="6" fill="#2c4f8a"/></g>`;
+const hut=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><rect x="-22" y="-8" width="44" height="22" fill="#a07a48"/><path d="M-32 -6L0 -40L32 -6Z" fill="#c9a35a" stroke="#8a6b3a" stroke-width="2"/><path d="M-22 14v10M22 14v10" stroke="#5a3a22" stroke-width="4"/></g>`;
+const bayS=mode=>{let salt='';for(let r=0;r<3;r++)for(let c=0;c<6;c++)salt+=`<rect x="${1250+c*38+r*8}" y="${300+r*22}" width="32" height="16" fill="#e9f1f0" stroke="#9fb7b4" stroke-width="1.5"/>`;
+ let town='';for(let i=0;i<9;i++)town+=house(940+i*26-(i%2)*6,598+(i%3)*10,20,12);
+ return `<rect width="1600" height="1000" fill="url(#amSky)"/>
+<path d="M0 190q80 -60 170 -30t190 -40t210 30t220 -50t230 40t200 -30t200 20t180 -10v120h-1600z" fill="#5d7f8c" opacity=".75"/>
+<path d="M0 230q160 -30 320 -10t340 -20t360 10t320 -10t260 0v150h-1600z" fill="#8fa577"/>
+<path d="M0 300q200 -20 400 -6t420 -8t420 6t360 -6v70h-1600z" fill="#a9b67f"/>
+<rect y="350" width="1600" height="220" fill="#4f9aa0"/>
+<path d="M0 352q400 14 800 0t800 6" stroke="#cfe7e4" stroke-width="5" fill="none" opacity=".6"/>
+${hut(380,300,.9)}${hut(440,292,.8)}${hut(500,304,.9)}${hut(560,294,.75)}${man(470,330,'#8a5a2b','none',1,.6)}${man(530,332,'#a0522d','none',-1,.6)}
+${house(980,290,46,24)}${house(1035,282,64,32,'#9a3a24')}${house(1108,290,40,22)}<path d="M1066 250v-30" stroke="#3a2614" stroke-width="3"/><rect x="1066" y="220" width="20" height="5" fill="#b5301c"/><rect x="1066" y="225" width="20" height="5" fill="#fff"/><rect x="1066" y="230" width="20" height="5" fill="#2c4f8a"/>
+${salt}
+${[[620,420,.22],[760,440,.2],[1180,430,.22]].map(([x,y,s])=>junk(x,y,s)).join('')}
+<rect y="560" width="1600" height="440" fill="url(#amSea)"/>
+<path d="M-20 600Q60 560 210 585Q240 610 200 640Q80 650 -20 640Z" fill="url(#amSand)"/>
+<path d="M330 590Q480 548 840 570Q870 595 830 628Q500 650 335 632Q310 610 330 590Z" fill="url(#amSand)"/>
+<path d="M915 600Q1000 560 1200 575Q1230 600 1195 640Q1040 660 925 640Q900 620 915 600Z" fill="url(#amSand)"/>
+${[[1225,1330],[1345,1440],[1455,1540],[1555,1620]].map(([a,b])=>`<path d="M${a} 610Q${(a+b)/2} 590 ${b} 606Q${b+6} 622 ${b-6} 634Q${(a+b)/2} 644 ${a+4} 632Z" fill="url(#amSand)"/>`).join('')}
+${fort(1080,600,.75)}${town}
+<path d="M120 900C200 800 240 700 280 610C320 520 420 460 560 430" stroke="#ff5a4a" stroke-width="6" stroke-dasharray="16 12" fill="none" opacity=".85" class="bw-route"/>
+<g class="bw-fleet">${[[40,860,.28],[150,800,.3],[60,760,.24],[230,880,.26]].map(([x,y,s])=>junk(x,y,s,'#c8463a')).join('')}</g>
+<g class="bw-trade">${dship(560,740,.75)}${junk(880,800,.42)}${dship(1240,760,.65)}</g>
+${mode?'':`<g transform="translate(70 40)"><rect width="300" height="76" rx="10" fill="#f3e8cf" stroke="#8a6b3a" stroke-width="3"/><text x="150" y="50" text-anchor="middle" class="amside" style="font-size:30px">走過台江四百年</text></g>
+<g transform="translate(1300 800)"><path d="M0 0h210l30 30l-30 30h-210z" fill="#f3e8cf" stroke="#8a6b3a" stroke-width="3"/><text x="105" y="40" text-anchor="middle" class="amside">清代以後</text><path d="M110 60v60" stroke="#5a3a22" stroke-width="8"/></g>`}
+${lbl(105,625,'加老灣')}${lbl(270,560,'鹿耳門')}${lbl(590,660,'北線尾')}${lbl(880,548,'大員港')}${lbl(1060,700,'一鯤鯓・大員')}${lbl(1450,680,'二～七鯤鯓')}${lbl(800,400,'台江內海')}${lbl(1060,345,'赤崁')}${lbl(470,368,'西拉雅聚落')}${lbl(1365,385,'瀨口鹽田')}${lbl(800,960,'臺灣海峽')}
+<g class="aw-fx"></g>`};
+const SVG_B=()=>bayS(0),SVG_BT=()=>bayS(1);
+
+/* ---- 場景：台南運河（1926年後） ---- */
+const SVG_C=(()=>{let city='';[[60,110],[150,160],[230,90],[300,140],[1180,170],[1260,120],[1330,190],[1420,140],[1500,100]].forEach(([x,h])=>city+=`<rect x="${x}" y="${330-h}" width="70" height="${h}" fill="#5f7c8a"/><g fill="#f3e8cf" opacity=".55">${[...Array(Math.floor(h/30))].map((_,i)=>`<rect x="${x+12}" y="${340-h+i*30}" width="12" height="10"/><rect x="${x+42}" y="${340-h+i*30}" width="12" height="10"/>`).join('')}</g>`);
+ let piles='';for(let x=40;x<1600;x+=60)piles+=`<rect x="${x}" y="540" width="8" height="30" fill="#7a6a52"/>`;
+ return `<rect width="1600" height="1000" fill="url(#amSky)"/>${city}
+<path d="M0 330h1600v220h-1600z" fill="#a9b67f"/>
+${house(420,420,60,34)}${house(500,412,80,42,'#9a3a24')}${house(600,420,60,34)}${house(960,418,70,38)}${house(1050,410,90,46,'#9a3a24')}
+<path d="M0 548h1600v190h-1600z" fill="#3f8a8c"/><path d="M0 560q400 16 800 0t800 6M0 700q400 -14 800 0t800 -6" stroke="#cfe7e4" stroke-width="4" fill="none" opacity=".5"/>${piles}
+<path d="M0 730h1600v270h-1600z" fill="url(#amSand)"/>
+<path d="M180 620Q300 500 420 620" stroke="#8c8679" stroke-width="40" fill="none"/><path d="M160 552h280" stroke="#9c958a" stroke-width="18"/><rect x="170" y="560" width="20" height="80" fill="#8c8679"/><rect x="410" y="560" width="20" height="80" fill="#8c8679"/>
+<g transform="translate(800 330)"><path d="M-110 220V60Q0 -60 110 60V220" stroke="#4f7a3a" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M-110 220V60Q0 -60 110 60V220" stroke="#7fae55" stroke-width="16" fill="none" stroke-dasharray="6 10" stroke-linecap="round"/>
+ <rect x="-80" y="-10" width="160" height="40" rx="6" fill="#b5301c"/><text y="18" text-anchor="middle" class="ams">運河開通</text></g>
+<g class="cn-boats">${[[980,600,.3],[1240,640,.26]].map(([x,y,s])=>junk(x,y,s,'#d9a34a')).join('')}
+<g transform="translate(560 620)"><path d="M0 40h160l-20 26h-120z" fill="#3b2a1c"/><rect x="40" y="10" width="70" height="30" fill="#efe2c2"/><rect x="70" y="-24" width="14" height="34" fill="#2b2015"/></g></g>
+${man(700,820,'#2c4f8a','cap',1,.8)}${man(740,822,'#efe2c2','none',-1,.8)}${man(1350,830,'#8a5a2b','cap',1,.8)}
+<g transform="translate(1300 770)"><path d="M0 0h230l30 30l-30 30h-230z" fill="#f3e8cf" stroke="#8a6b3a" stroke-width="3"/><text x="115" y="40" text-anchor="middle" class="amside">今日五條港</text><path d="M120 60v60" stroke="#5a3a22" stroke-width="8"/></g>
+${lbl(150,700,'← 安平')}${lbl(1480,700,'府城 →')}${lbl(800,660,'台南運河')}
+<g class="aw-fx"></g>`})();
 /* ---- 場景二：大員市鎮（依1644年鳥瞰圖重繪） ---- */
 const SVG_T=(()=>{let st='';const rows=[[600,215,700],[628,195,720],[656,180,700]];
  rows.forEach(([y,x0,x1],r)=>{for(let x=x0+(r%2)*14;x<x1;x+=34)st+=house(x,y,26,15)});
@@ -1413,6 +1466,9 @@ const SC={
  {act:'dship',bx:1446,by:125,x:1225,y:165,r:85,side:'荷蘭東印度公司',t:'歐式帆船',imgs:[{k:'dship',c:'海上的荷蘭船'}],d:'荷蘭東印度公司以帆船往來東亞海域。圖中船型為示意。'},
  {act:'vase',bx:232,by:955,x:232,y:955,r:80,side:'史料提醒',t:'國姓瓶',imgs:[{k:'w5',c:'國姓瓶'}],d:'講座簡報將國姓瓶介紹為「國姓軍隊使用的擲火器」；插畫的史料提醒則指出，安平壺俗稱「國姓瓶」，作為鄭軍火藥罐的說法仍屬傳說。兩種說法並列，請以出處為準。'},
  {act:'armor',bx:385,by:560,x:385,y:590,r:70,side:'鄭軍',t:'著甲步兵（頭盔與鱗甲）',imgs:[{k:'wpming',c:'插畫中的鄭軍著甲步兵'}],d:'插畫將鄭軍畫成戴頭盔、穿鱗甲的步兵，屬復原示意，服裝色彩與細節為推定。講座簡報與展板中沒有鄭軍盔甲的實物或圖像資料，因此這裡只有插畫本身，沒有對照的文物照片。'}]},
+ tjbay:{title:'17世紀台江內海鳥瞰',svg:SVG_B,items:[]},
+ battle:{title:'1661–1662 鄭荷之戰經過',svg:SVG_BT,items:[]},
+ canal:{title:'台南運河・1926年以後',svg:SVG_C,items:[]},
  tayouan:{title:'1644 大員市鎮・建築與人物圖解',svg:SVG_T,items:[
  {x:1040,y:600,up:1,side:'建築',t:'熱蘭遮城（上城）',imgs:[{k:'c44fort',c:'熱蘭遮城'},{k:'m1635',c:'熱蘭遮城與荷蘭長官官邸鳥瞰圖，1635年'},{k:'m1630',c:'熱蘭遮城（臺灣城）圖'}],d:'熱蘭遮城建在一鯤身的沙丘上。1635年左右仍在興建中，上面的四方稜堡後來稱為「上城」或「內城」。初建之時（約1630年）外面用木柵圍住，旁邊的房子分別為公司商館、倉庫，尚無外城。'},
  {x:1150,y:690,side:'建築',t:'長官官邸與外城',imgs:[{k:'c44low',c:'外城與長官官邸'},{k:'m1635',c:'熱蘭遮城與荷蘭長官官邸鳥瞰圖，1635年'}],d:'熱蘭遮城下方為長官官邸與商館、倉庫，後來稱為「下城」或「外城」。1635年時下城的城牆尚未興建；1644年的鳥瞰圖中，外城（編號7）與長官官邸（編號6）都已畫出。'},
@@ -1461,13 +1517,13 @@ const capOf=i=>{const c=i.c;let src='鄭道聰講座簡報',y='';
  return c+'<span class="sy">圖片來源：'+src+(y?'・'+y:'')+'</span>'};
 function html(id){const s=SC[id],vb=s.vb||[1600,1000],sv=typeof s.svg==='function'?s.svg():s.svg;
  const hs=s.items.map((o,i)=>s.raw?'<g class="am-hs raw" data-arm="'+i+'" role="button" aria-label="'+o.t+'"><circle class="hit" cx="'+o.x+'" cy="'+o.y+'" r="'+(o.r||50)+'"/><circle class="hit" cx="'+o.bx+'" cy="'+o.by+'" r="36"/><g transform="translate('+o.bx+' '+o.by+')"><circle class="ring" r="22"/><circle class="sel" r="26"/></g></g>':
-  '<g class="am-hs" data-arm="'+i+'" transform="translate('+o.x+' '+o.y+')" role="button" aria-label="'+o.t+'"><circle class="hit" r="46"/><circle class="ring" r="20"/><circle class="dot" r="17"/><text y="6" text-anchor="middle" class="amn">'+(i+1)+'</text>'+(o.nol?'':'<text y="'+(o.up?-30:48)+'" text-anchor="middle" class="aml">'+o.t+'</text>')+'</g>').join('');
+  '<g class="am-hs" data-arm="'+i+'" transform="translate('+o.x+' '+o.y+')" role="button" aria-label="'+o.t+'"><circle class="hit" r="46"/><circle class="ring" r="20"/><circle class="dot" r="17"/><text y="6" text-anchor="middle" class="amn">'+(i+1)+'</text>'+(o.nol?'':'<text y="'+(o.up?-30:48)+'" text-anchor="middle" class="aml">'+(o.lab||o.t)+'</text>')+'</g>').join('');
  return '<div class="mstage arm'+(s.raw?' raw':'')+'" data-sc="'+id+'"><div class="armw"><svg viewBox="0 0 '+vb[0]+' '+vb[1]+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+(s.title||'鄭荷交戰兵器與裝備示意')+'（示意繪圖）">'+DEFS+sv+
   (s.raw?'':'<g><rect x="520" y="30" width="560" height="60" rx="12" fill="rgba(13,34,48,.78)"/><text x="800" y="71" text-anchor="middle" class="amt">'+s.title+'</text></g>'+
   '<g transform="translate(1440 950)"><rect x="-120" y="-30" width="140" height="44" rx="8" fill="rgba(181,48,28,.9)"/><text x="-50" y="0" text-anchor="middle" class="ams">示意繪圖</text></g>')+hs+
   '</svg></div><div class="armhint">輕觸圖上閃爍的光點，說明欄會出現原圖與介紹</div></div>'}
 function note(id,intro,outro){const s=SC[id];
- return '<div class="armdet" hidden></div><div class="armintro">'+intro+'<div class="armlist">'+s.items.map((o,i)=>'<button data-armgo="'+i+'"'+(o.dir?' class="dir"':'')+'><b>'+(i+1)+'</b>'+(o.dir?'<span><small>'+o.dir+'</small>'+o.t+'</span>':o.t)+'</button>').join('')+'</div>'+outro+'</div>'}
+ return '<div class="armdet" hidden></div><div class="armintro">'+intro+'<div class="armlist">'+s.items.map((o,i)=>'<button data-armgo="'+i+'"'+(o.dir?' class="dir"':'')+'><b>'+(i+1)+'</b>'+(o.dir?'<span><small>'+o.dir+'</small>'+o.t+'</span>':(o.lab?'<span><small>'+o.lab+'</small>'+o.t+'</span>':o.t))+'</button>').join('')+'</div>'+outro+'</div>'}
 
 /* ---- 對陣圖動作（Web Animations，低階平板也順） ---- */
 const NSV='http://www.w3.org/2000/svg';
@@ -1539,6 +1595,11 @@ const ACT={
  dc(sv){A(q(sv,'aw-dc'),[{transform:'translateX(0)'},{transform:'translateX(20px)',offset:.15},{transform:'translateX(0)'}],{duration:700});puff(sv,822,735,'#d6d0c2',0,38);S('cannon',0);
   const t=shot(sv,822,735,440,560,{r:12,h:120,d:600});puff(sv,440,560,'#f3a53b',t,40);ouchS(sv,'ming',t)},
  vase(sv){S('click',0)},
+ fleet(sv){const f=q(sv,'bw-fleet');A(f,[{transform:'translate(0,0)'},{transform:'translate(170px,-160px) scale(.85)',offset:.6},{transform:'translate(170px,-160px) scale(.85)',offset:.8},{transform:'translate(0,0)'}],{duration:3200});S('wave',0);
+  const r=q(sv,'bw-route');A(r,[{strokeDashoffset:0},{strokeDashoffset:-280}],{duration:3200,easing:'linear'})},
+ trade(sv){rock(sv,'bw-trade',800,820,0);S('wave',0)},
+ boats(sv){rock(sv,'cn-boats',900,640,0);S('wave',0)},
+ fort(sv){S('cannon',0);puff(sv,1110,520,'#d6d0c2',0,30)},
  dship(sv){A(q(sv,'aw-dship'),[{transform:'translate(0,0)'},{transform:'translate(-110px,4px)',offset:.5},{transform:'translate(0,0)'}],{duration:1800});S('wave',0);
   puff(sv,1110,200,'#d6d0c2',700,30);S('cannon',700);const t=shot(sv,1110,200,360,200,{r:9,h:60,d:600,delay:700});puff(sv,360,200,'#f3a53b',t,40);rock(sv,'aw-junk',315,245,t)}
 };
@@ -1552,7 +1613,7 @@ function show(slide,i,j,noplay){const st=slide.querySelector('.mstage.arm'),s=SC
  det.innerHTML='<button class="armback">← 全部物件</button><span class="armside">'+o.side+'</span><h3><b class="armno">'+(i+1)+'</b>'+o.t+'</h3>'+
   '<div class="armimg"><img src="'+IMM(o.imgs[j].k)+'" alt="'+o.imgs[j].c+'"></div><p class="armcap">'+capOf(o.imgs[j])+'</p>'+
   (o.imgs.length>1?'<div class="armth">'+o.imgs.map((m,k)=>'<button data-armj="'+k+'" class="'+(k===j?'on':'')+'"><img src="'+IMT(m.k)+'" alt=""></button>').join('')+'</div>':'')+
-  '<p>'+o.d+'</p><div class="armnav"><button data-armgo="'+((i+n-1)%n)+'">‹ 上一個</button><button data-armgo="'+((i+1)%n)+'">下一個 ›</button></div>';
+  (/^\s*</.test(o.d)?'<div class="armd">'+o.d+'</div>':'<p>'+o.d+'</p>')+(o.src?'<p class="src">'+o.src+'</p>':'')+'<div class="armnav"><button data-armgo="'+((i+n-1)%n)+'">‹ 上一個</button><button data-armgo="'+((i+1)%n)+'">下一個 ›</button></div>';
  det.hidden=false;intro.hidden=true;if(!noplay)play(st,o);if(s.map){st.querySelector('svg').setAttribute('data-on',i);zoomTo(st,o.z)}const nt=det.closest('.note');if(nt)nt.scrollTo({top:0});
  if(innerWidth<=900||matchMedia('(orientation:portrait)').matches)st.scrollIntoView({behavior:'smooth',block:"start"})}
 function hide(slide){const st=slide.querySelector('.mstage.arm');zoomTo(st,null);st.querySelector('svg').removeAttribute('data-on');slide.querySelector('.armdet').hidden=true;slide.querySelector('.armintro').hidden=false;
@@ -1563,9 +1624,19 @@ function tap(e){const slide=e.target.closest('.slide');const st=slide&&slide.que
  const tj=e.target.closest('[data-armj]');if(tj){show(slide,+st.dataset.cur,+tj.dataset.armj,1);return true}
  if(e.target.closest('.armback')){hide(slide);return true}
  return !!e.target.closest('.mstage.arm')}
-return {html,note,tap,SC,SFX};
+function list(id){const s=SC[id];return '<div class="armlist">'+s.items.map((o,i)=>'<button data-armgo="'+i+'"'+(o.dir?' class="dir"':'')+'><b>'+(i+1)+'</b>'+(o.dir?'<span><small>'+o.dir+'</small>'+o.t+'</span>':(o.lab?'<span><small>'+o.lab+'</small>'+o.t+'</span>':o.t))+'</button>').join('')+'</div>'}
+return {html,note,tap,SC,SFX,list};
 })();
 TJ.slides.forEach(x=>{if(x.bodyFn){x.body=x.bodyFn();delete x.bodyFn}});
+/* 把多頁合併成一張場景插畫：每頁變成一個熱點，點了在右欄顯示原頁的圖文與出處 */
+function mergeScene(T,id,pos,at,slide){const take=[];pos.forEach(([nav,x,y,o])=>{const i=T.slides.findIndex(s=>s.nav===nav);if(i<0)return;const s=T.slides[i];
+  take.push(Object.assign({x,y,lab:nav,t:s.t,side:s.yr||'',imgs:s.imgs||[],d:s.body||'',src:s.src||''},o||{}));T.slides.splice(i,1)});
+ ARM.SC[id].items=take;slide.arm=id;slide.body=ARM.note(id,slide.intro,slide.outro||'');delete slide.intro;delete slide.outro;T.slides.splice(at,0,slide)}
+mergeScene(TJ,'tjbay',[['走過四百年',220,150,{nol:1}],['西拉雅',470,250],['貿易中心',880,760,{act:'trade'}],['1624 北線尾',1080,470,{act:'fort'}],['1653 赤崁',1040,215,{up:1}],
+ ['沙洲港道',880,640],['1661 鹿耳門',280,700,{act:'fleet'}],['東寧',1370,280,{up:1}],['清代以後',1405,760,{nol:1}]],2,
+ {nav:'台江鳥瞰圖解',yr:'1624–1683',t:'17世紀的台江內海：輕觸看故事',tag:'輕觸圖上的光點，右邊會出現原圖與介紹',
+  intro:P(`從臺灣海峽向東望：前方是一串沙洲，熱蘭遮城蓋在一鯤鯓上；沙洲後面是台江內海，對岸是赤崁與西拉雅聚落。每個光點是一段故事，輕觸後右邊會出現展板原圖、說明與出處。`),
+  outro:P(`本圖為示意繪圖，依展板與歷史地圖概略重繪，並非真實比例。`),src:'示意繪圖（依台江文化館展板與鄭道聰講座簡報重繪，2026年）'});
 {const ins=(T,before,s)=>{const i=T.slides.findIndex(x=>x.nav===before);T.slides.splice(i<0?T.slides.length:i,0,s)};
  const OUT=P(`本圖為示意繪圖，人物、建築與場景為依時代概略重繪，並非真實比例或考證復原；文物外觀以原圖為準。`);
  {KOXINGA.slides=KOXINGA.slides.filter(x=>!['戰船','鄭軍兵器','荷西兵器'].includes(x.nav));KOXINGA.slides.splice(0,0,{nav:'鄭荷對陣',yr:'1661–1662',t:'鄭荷對陣：兵器與戰船',arm:'weapons',tag:'輕觸圖上的光點，這裡會出現文物原圖與介紹',
@@ -1580,6 +1651,27 @@ TJ.slides.forEach(x=>{if(x.bodyFn){x.body=x.bodyFn();delete x.bodyFn}});
  ins(PORTS,'港口守護廟',{nav:'街屋廟宇圖解',t:'府城港區：街屋與廟宇圖解',arm:'street',tag:'輕觸圖上的光點，這裡會出現原圖與介紹',
   body:ARM.note('street',P(`府城港區的城門、石坊、橋與碑、店舖、廟宇與民俗器物，集合在同一張圖裡。`),OUT),
   src:'示意繪圖（依鄭道聰講座簡報重繪，2026年）'});}
+
+/* ---- 台江歷史：其餘各頁併入場景插畫 ---- */
+function mergeInto(T,id,lst){const S=ARM.SC[id];lst.forEach(([nav,w,o])=>{const i=T.slides.findIndex(s=>s.nav===nav);if(i<0)return;const s=T.slides.splice(i,1)[0];
+  if(typeof w==='number'){const it=S.items[w];const ks=new Set(it.imgs.map(m=>m.k));(s.imgs||[]).forEach(m=>{if(!ks.has(m.k))it.imgs.push(m)});
+   it.d=(/^\s*</.test(it.d)?it.d:P(it.d))+(s.body||'');if(s.src)it.src=(it.src?it.src+'；':'')+s.src}
+  else S.items.push(Object.assign({x:w[0],y:w[1],lab:nav,t:s.t,side:s.yr||'',imgs:s.imgs||[],d:s.body||'',src:s.src||''},o||{}))});
+ const sl=T.slides.find(x=>x.arm===id);if(sl)sl.body=sl.body.replace(/<div class="armlist">[\s\S]*?<\/button><\/div>/,ARM.list(id))}
+mergeInto(DUTCH,'tayouan',[['熱蘭遮城圖',0],['1635 鳥瞰',1],['畫中的荷蘭人',9],['銀幣與銅錢',10],
+ ['東印度輿圖',[300,330,{up:1}]],['貿易網絡',[560,400,{up:1}]],['平戶商館',[820,400,{up:1}]],['台語裡的外來語',[620,520]],['安平',[1250,250,{up:1}]],['安平古堡',[1430,250,{up:1}]]]);
+{const at=KOXINGA.slides.findIndex(x=>x.nav==='鄭荷對陣')+1;
+ mergeScene(KOXINGA,'battle',[['國姓爺',150,770,{act:'fleet'}],['1661.4.30',280,660,{act:'fleet'}],['1661.5.1',590,560],['1661.5.3',1040,215,{up:1}],['1661.5.25',1080,470,{act:'fort'}],['1662.2.9',1200,600],['2008 古戰場碑',450,660]],at,
+ {nav:'鄭荷之戰經過',yr:'1661–1662',t:'鄭荷之戰：一步步看懂',tag:'輕觸圖上的光點，右邊會出現原圖與介紹',
+  intro:P(`1661年4月30日鄭軍從鹿耳門進入台江，到1662年2月荷蘭人撤出台灣，前後約九個月。依時間順序輕觸光點，看每一步發生在哪裡。`),
+  outro:P(`本圖為示意繪圖，依展板、版畫與歷史地圖概略重繪，並非真實比例。`),src:'示意繪圖（依鄭道聰講座簡報與古戰場碑記重繪，2026年）'})}
+mergeInto(PORTS,'street',[['大西門',0],['接官亭',1],['安瀾橋',3],['十字大街',4],['港口守護廟',[1223,440]],['蔡拚蔡',[600,700]],['五馬朝江',[170,90,{up:0}]]]);
+mergeInto(PORTS,'port',[['帆船與船員',0],['大井頭',11]]);
+{const at=PORTS.slides.findIndex(x=>x.nav==='渡頭圖解')+1;
+ mergeScene(PORTS,'canal',[['安平第一橋',300,450,{up:1}],['1926 運河開通',800,300,{up:1}],['運河舊影',1060,560,{act:'boats'}],['今日五條港',1415,800,{nol:1}]],at,
+ {nav:'運河圖解',yr:'1874→今日',t:'台南運河：從安平到府城',tag:'輕觸圖上的光點，右邊會出現原圖與介紹',
+  intro:P(`五條港淤塞之後，1926年開通的台南運河重新把府城和安平連起來。輕觸光點，看橋、運河開通典禮、日治時期的運河風景，以及今天的五條港。`),
+  outro:P(`本圖為示意繪圖，並非真實比例。`),src:'示意繪圖（依鄭道聰講座簡報重繪，2026年）'})}
 
 {const b=document.getElementById('sndBtn');if(b){const L=[[.55,'🔊','音量：中'],[1,'🔊','音量：大'],[0,'🔇','靜音']];
  const cur=()=>{const v=ARM.SFX.vol;return v<=0?2:v>=1?1:0};const draw=()=>{const l=L[cur()];b.innerHTML='<span aria-hidden="true">'+l[1]+'</span><small>'+l[2].replace('音量：','')+'</small>';b.setAttribute('aria-label',l[2])};
