@@ -344,6 +344,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
 }
 @media (orientation:portrait) and (min-width:701px){.tcol .tile{display:flex;flex-direction:column;align-items:stretch;gap:.4em;padding:.5em .5em .7em}.tcol .tile img{flex:1 1 0;min-height:0;aspect-ratio:auto;height:auto}.tcol .tile b{font-size:1.25em}}
 @media (max-width:700px){.tiles{grid-template-columns:1fr}.tcol .tile{flex:none;min-height:76px}}
+.sndbtn{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:10px}.sndbtn span{font-size:1.3em}.sndbtn small{font-size:.8em;opacity:.85}
 </style>
 
 <div id="home" class="view">
@@ -358,7 +359,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/4 16:22</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/4 16:27</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -371,6 +372,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
   <div class="bar">
     <button class="btn" id="homeBtn" aria-label="回首頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>首頁</button>
     <h2 id="tTitle"></h2>
+    <button class="btn sndbtn" id="sndBtn" aria-label="音量"></button>
     <button class="btn qbtn" id="quizBtn" hidden>考考你</button>
     <span class="count" id="tCount"></span>
   </div>
@@ -391,7 +393,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12040822",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12040827",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1344,7 +1346,7 @@ const SC={
  {act:'spear',bx:1422,by:498,x:1372,y:620,r:45,side:'荷蘭東印度公司',t:'長矛',imgs:[{k:'e10',c:'德國、荷蘭長矛'},{k:'e9',c:'德國長戟'}],d:'德國、荷蘭長矛與德國長戟。EU'},
  {act:'dc',bx:903,by:651,x:935,y:780,r:75,side:'荷蘭東印度公司',t:'火砲（荷蘭古砲）',imgs:[{k:'e7',c:'十七世紀荷蘭古砲'}],d:'十七世紀荷蘭古砲。EU'},
  {act:'dship',bx:1446,by:125,x:1225,y:165,r:85,side:'荷蘭東印度公司',t:'歐式帆船',imgs:[{k:'dship',c:'海上的荷蘭船'}],d:'荷蘭東印度公司以帆船往來東亞海域。圖中船型為示意。'},
- {bx:232,by:955,x:232,y:955,r:80,side:'史料提醒',t:'國姓瓶',imgs:[{k:'w5',c:'國姓瓶'}],d:'講座簡報將國姓瓶介紹為「國姓軍隊使用的擲火器」；插畫的史料提醒則指出，安平壺俗稱「國姓瓶」，作為鄭軍火藥罐的說法仍屬傳說。兩種說法並列，請以出處為準。'},
+ {act:'vase',bx:232,by:955,x:232,y:955,r:80,side:'史料提醒',t:'國姓瓶',imgs:[{k:'w5',c:'國姓瓶'}],d:'講座簡報將國姓瓶介紹為「國姓軍隊使用的擲火器」；插畫的史料提醒則指出，安平壺俗稱「國姓瓶」，作為鄭軍火藥罐的說法仍屬傳說。兩種說法並列，請以出處為準。'},
  {act:'armor',bx:385,by:560,x:385,y:590,r:70,side:'鄭軍',t:'著甲步兵（頭盔與鱗甲）',imgs:[{k:'wpming',c:'插畫中的鄭軍著甲步兵'}],d:'插畫將鄭軍畫成戴頭盔、穿鱗甲的步兵，屬復原示意，服裝色彩與細節為推定。講座簡報與展板中沒有鄭軍盔甲的實物或圖像資料，因此這裡只有插畫本身，沒有對照的文物照片。'}]},
  tayouan:{title:'1644 大員市鎮・建築與人物圖解',svg:SVG_T,items:[
  {x:1040,y:600,up:1,side:'建築',t:'熱蘭遮城（上城）',imgs:[{k:'c44fort',c:'熱蘭遮城'},{k:'m1635',c:'熱蘭遮城與荷蘭長官官邸鳥瞰圖，1635年'},{k:'m1630',c:'熱蘭遮城（臺灣城）圖'}],d:'熱蘭遮城建在一鯤身的沙丘上。1635年左右仍在興建中，上面的四方稜堡後來稱為「上城」或「內城」。初建之時（約1630年）外面用木柵圍住，旁邊的房子分別為公司商館、倉庫，尚無外城。'},
@@ -1416,26 +1418,64 @@ function ouch(sv,who,delay){const g=sv.querySelector('.aw-o-'+who+' .aw-ou');
  A(g,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.12)',offset:.15},{opacity:1,transform:'scale(1)',offset:.85},{opacity:0,transform:'scale(1)'}],{duration:1700,delay,fill:'backwards'});
  A(q(sv,'aw-'+who),[{transform:'translateX(0)'},{transform:'translateX('+(who==='ming'?-14:14)+'px) rotate('+(who==='ming'?-3:3)+'deg)'},{transform:'translateX('+(who==='ming'?6:-6)+'px)'},{transform:'translateX(0)'}],{duration:520,delay})}
 function rock(sv,c,ox,oy,delay){A(q(sv,c),[{transform:'rotate(0)'},{transform:'rotate(-5deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-2deg)'},{transform:'rotate(0)'}],{duration:900,delay,easing:'ease-out',transformOrigin:''});const el=q(sv,c);if(el)el.style.transformOrigin=ox+'px '+oy+'px'}
+/* ---- 音效（Web Audio 合成，離線可用；第一次觸碰後才會發聲） ---- */
+const SFX=(()=>{let ctx=null,vol=.55;try{const v=localStorage.getItem('tj_vol');if(v!==null)vol=+v}catch(e){}
+ const C=()=>{if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC()}if(ctx.state==='suspended')ctx.resume();return ctx};
+ const noise=(c,d)=>{const n=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),a=n.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=n;return s};
+ const env=(c,t,g,at,d)=>{const e=c.createGain();e.gain.setValueAtTime(0.0001,t);e.gain.exponentialRampToValueAtTime(g*vol,t+at);e.gain.exponentialRampToValueAtTime(0.0001,t+d);e.connect(c.destination);return e};
+ const T={
+  gun(c,t){const s=noise(c,.35),f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(3200,t);f.frequency.exponentialRampToValueAtTime(400,t+.3);s.connect(f);f.connect(env(c,t,1,.003,.32));s.start(t)},
+  cannon(c,t){const s=noise(c,1.2),f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(80,t+1);s.connect(f);f.connect(env(c,t,1.2,.005,1.1));s.start(t);
+   const o=c.createOscillator();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(35,t+.5);o.connect(env(c,t,1,.005,.6));o.start(t);o.stop(t+.7)},
+  swoosh(c,t){const s=noise(c,.45),f=c.createBiquadFilter();f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(3000,t+.3);s.connect(f);f.connect(env(c,t,.8,.12,.42));s.start(t)},
+  whoosh(c,t){const s=noise(c,.8),f=c.createBiquadFilter();f.type='bandpass';f.Q.value=4;f.frequency.setValueAtTime(1800,t);f.frequency.exponentialRampToValueAtTime(400,t+.7);s.connect(f);f.connect(env(c,t,.7,.25,.75));s.start(t)},
+  clang(c,t){[523,1187,1763,2489].forEach((h,i)=>{const o=c.createOscillator();o.type='triangle';o.frequency.value=h;o.connect(env(c,t,.28/(i+1),.002,.9-i*.15));o.start(t);o.stop(t+1)})},
+  thud(c,t){const o=c.createOscillator();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(50,t+.18);o.connect(env(c,t,.9,.003,.22));o.start(t);o.stop(t+.25);const s=noise(c,.12);s.connect(env(c,t,.3,.002,.1));s.start(t)},
+  boing(c,t){const o=c.createOscillator();o.type='sine';o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(180,t+.35);const l=c.createOscillator(),lg=c.createGain();l.frequency.value=18;lg.gain.value=40;l.connect(lg);lg.connect(o.frequency);o.connect(env(c,t,.5,.01,.4));o.start(t);l.start(t);o.stop(t+.45);l.stop(t+.45)},
+  aiya(c,t){/* 卡通「哎呀」：兩段母音滑音 */[[0,.16,520,700,'a'],[.17,.3,760,420,'ya']].forEach(([d,len,f0,f1])=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f0*.6,t+d);o.frequency.exponentialRampToValueAtTime(f1*.6,t+d+len);
+   const F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=900;F.Q.value=3;o.connect(F);F.connect(env(c,t+d,.55,.02,len));o.start(t+d);o.stop(t+d+len+.02)})},
+  click(c,t){const o=c.createOscillator();o.type='square';o.frequency.value=1400;o.connect(env(c,t,.15,.001,.05));o.start(t);o.stop(t+.06)},
+  wave(c,t){const s=noise(c,1.6),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=600;s.connect(f);f.connect(env(c,t,.35,.6,1.5));s.start(t)}};
+ function play(n,ms){if(vol<=0)return;const c=C();if(!c||!T[n])return;T[n](c,c.currentTime+(ms||0)/1000)}
+ const unlock=()=>{C()};addEventListener('pointerdown',unlock,{once:true,capture:true});
+ function setVol(v){vol=v;try{localStorage.setItem('tj_vol',v)}catch(e){}}
+ return {play,setVol,get vol(){return vol}};
+})();
+const S=(n,ms)=>SFX.play(n,ms);
+/* 拿起武器：把圖層從原位飛到手上（tx,ty 為位移，r 為旋轉），出手後回原位 */
+function wield(sv,c,ox,oy,steps,D){const el=q(sv,c);if(!el)return;el.style.transformOrigin=ox+'px '+oy+'px';A(el,steps.map(([o,x,y,r,op])=>({offset:o,transform:'translate('+x+'px,'+y+'px) rotate('+r+'deg)',opacity:op===undefined?1:op})),{duration:D,easing:'ease-in-out'})}
+function ouchS(sv,who,t){ouch(sv,who,t);S('thud',t);S('aiya',t+120)}
 const ACT={
- blade(sv){const m=q(sv,'aw-ming');m.style.transformOrigin='390px 815px';A(m,[{transform:'rotate(0)'},{transform:'translateX(-6px) rotate(-3deg)',offset:.3},{transform:'translateX(40px) rotate(6deg)',offset:.55},{transform:'rotate(0)'}],{duration:900});puff(sv,1010,480,'#f3c35b',480,34);ouch(sv,'dutch',480)},
- armor(sv){const t=shot(sv,1000,470,400,560,{r:9,h:40,d:450});const c=sv.querySelector('.aw-clang .aw-ou');c.parentNode.setAttribute('transform','translate(395 560)');
-  A(c,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.15)',offset:.2},{opacity:0,transform:'scale(1)'}],{duration:1100,delay:t,fill:'backwards'});
+ blade(sv){const m=q(sv,'aw-ming');m.style.transformOrigin='390px 815px';
+  A(m,[{transform:'translateX(0) rotate(0)'},{transform:'translateX(-14px) rotate(-6deg)',offset:.25},{transform:'translateX(260px) rotate(9deg)',offset:.55},{transform:'translateX(260px) rotate(2deg)',offset:.7},{transform:'translateX(0) rotate(0)'}],{duration:1500});
+  S('swoosh',600);puff(sv,1000,470,'#f3c35b',800,34);ouchS(sv,'dutch',800)},
+ gun(sv){/* 鄭軍拿起地上的鐵銃，舉槍射擊 */
+  wield(sv,'aw-gun',227,586,[[0,0,0,0],[.28,215,-125,72],[.36,215,-125,74],[.42,205,-122,71],[.5,215,-125,72],[.78,215,-125,72],[1,0,0,0]],2400);
+  S('click',650);const t0=1000;puff(sv,600,470,'#fff4e0',t0,26);S('gun',t0);const t=shot(sv,600,470,1040,470,{r:7,h:30,d:420,delay:t0});ouchS(sv,'dutch',t)},
+ zc(sv){A(q(sv,'aw-zc'),[{transform:'translateX(0)'},{transform:'translateX(-20px)',offset:.15},{transform:'translateX(0)'}],{duration:700});puff(sv,680,728,'#d6d0c2',0,38);S('cannon',0);
+  const t=shot(sv,680,728,1050,560,{r:12,h:120,d:600});puff(sv,1050,560,'#f3a53b',t,40);ouchS(sv,'dutch',t)},
+ balls(sv){/* 裝填彈丸再開砲 */const l=shot(sv,750,800,690,728,{r:11,c:'#3b4044',h:90,d:500});S('click',l);
+  setTimeout(()=>{if(sv.isConnected)ACT.zc(sv)},l+150)},
+ junk(sv){A(q(sv,'aw-junk'),[{transform:'translate(0,0)'},{transform:'translate(110px,4px)',offset:.5},{transform:'translate(0,0)'}],{duration:1800});S('wave',0);
+  puff(sv,450,200,'#d6d0c2',700,30);S('cannon',700);const t=shot(sv,450,200,1180,200,{r:9,h:60,d:600,delay:700});puff(sv,1180,200,'#f3a53b',t,40);rock(sv,'aw-dship',1225,245,t)},
+ hat(sv){const t=shot(sv,470,470,1065,385,{r:10,h:90,d:560});S('gun',0);const c=sv.querySelector('.aw-clang .aw-ou');c.parentNode.setAttribute('transform','translate(1065 380)');
+  A(c,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.15)',offset:.2},{opacity:0,transform:'scale(1)'}],{duration:1100,delay:t,fill:'backwards'});S('boing',t);ouchS(sv,'dutch',t+100)},
+ musket(sv){/* 荷蘭兵舉槍瞄準射擊 */const d=q(sv,'aw-dutch');d.style.transformOrigin='1040px 830px';
+  A(d,[{transform:'rotate(0)'},{transform:'rotate(-4deg)',offset:.3},{transform:'translateX(10px) rotate(-3deg)',offset:.45},{transform:'rotate(-4deg)',offset:.7},{transform:'rotate(0)'}],{duration:1500});
+  const t0=600;puff(sv,905,410,'#fff4e0',t0,26);S('gun',t0);const t=shot(sv,905,410,420,420,{r:7,h:30,d:420,delay:t0});ouchS(sv,'ming',t)},
+ flask(sv){[0,150,300].forEach((d,i)=>puff(sv,1040+i*14,560-i*16,i%2?'#f3c35b':'#fff4e0',d,18));S('click',0);S('click',250);S('click',500);setTimeout(()=>{if(sv.isConnected)ACT.musket(sv)},700)},
+ sword(sv){A(q(sv,'aw-dutch'),[{transform:'translateX(0)'},{transform:'translateX(-260px)',offset:.5},{transform:'translateX(-260px)',offset:.62},{transform:'translateX(0)'}],{duration:1400});S('swoosh',450);puff(sv,470,520,'#f3c35b',700,30);ouchS(sv,'ming',700)},
+ spear(sv){/* 荷蘭兵拿起長矛，朝鄭軍擲出 */
+  wield(sv,'aw-spear',1373,585,[[0,0,0,0],[.2,-240,-100,-78],[.3,-200,-110,-84],[.38,-560,-260,-92],[.5,-925,-90,-100],[.75,-925,-90,-100,1],[.82,-925,-90,-100,0],[.83,0,0,0,0],[1,0,0,0,1]],3000);
+  S('whoosh',900);ouchS(sv,'ming',1500)},
+ armor(sv){const t=shot(sv,1000,470,400,560,{r:9,h:40,d:450});S('gun',0);const c=sv.querySelector('.aw-clang .aw-ou');c.parentNode.setAttribute('transform','translate(395 560)');
+  A(c,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.15)',offset:.2},{opacity:0,transform:'scale(1)'}],{duration:1100,delay:t,fill:'backwards'});S('clang',t);
   const m=q(sv,'aw-ming');m.style.transformOrigin='390px 815px';A(m,[{transform:'rotate(0)'},{transform:'rotate(-2deg)'},{transform:'rotate(0)'}],{duration:420,delay:t})},
- gun(sv){puff(sv,262,452,'#fff4e0',0,24);const t=shot(sv,262,452,1040,470,{r:7,h:40,d:450});ouch(sv,'dutch',t)},
- zc(sv){A(q(sv,'aw-zc'),[{transform:'translateX(0)'},{transform:'translateX(-20px)',offset:.15},{transform:'translateX(0)'}],{duration:700});puff(sv,680,728,'#d6d0c2',0,38);
-  const t=shot(sv,680,728,1050,560,{r:12,h:120,d:600});puff(sv,1050,560,'#f3a53b',t,40);ouch(sv,'dutch',t)},
- balls(sv){let t=0;[0,150,300].forEach(d=>{t=shot(sv,750,800,1050,520+d/10,{r:11,c:'#3b4044',h:200,d:700,delay:d})});ouch(sv,'dutch',t-100)},
- junk(sv){A(q(sv,'aw-junk'),[{transform:'translate(0,0)'},{transform:'translate(110px,4px)',offset:.5},{transform:'translate(0,0)'}],{duration:1800});puff(sv,1120,230,'#e8f4f4',800,40);rock(sv,'aw-dship',1225,245,800)},
- hat(sv){const t=shot(sv,470,470,1065,385,{r:10,h:90,d:560});const c=sv.querySelector('.aw-clang .aw-ou');c.parentNode.setAttribute('transform','translate(1065 380)');
-  A(c,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.15)',offset:.2},{opacity:0,transform:'scale(1)'}],{duration:1100,delay:t,fill:'backwards'});ouch(sv,'dutch',t)},
- musket(sv){A(q(sv,'aw-dutch'),[{transform:'translateX(0)'},{transform:'translateX(10px)',offset:.2},{transform:'translateX(0)'}],{duration:600});
-  puff(sv,915,425,'#fff4e0',0,26);const t=shot(sv,915,425,420,420,{r:7,h:30,d:420,delay:80});ouch(sv,'ming',t)},
- flask(sv){[0,120,240].forEach((d,i)=>puff(sv,1040+i*14,560-i*16,i%2?'#f3c35b':'#fff4e0',d,18))},
- sword(sv){A(q(sv,'aw-dutch'),[{transform:'translateX(0)'},{transform:'translateX(-90px)',offset:.5},{transform:'translateX(0)'}],{duration:900});puff(sv,460,520,'#f3c35b',450,30);ouch(sv,'ming',450)},
- spear(sv){A(q(sv,'aw-spear'),[{transform:'translateX(0)'},{transform:'translateX(-150px)',offset:.45},{transform:'translateX(-150px)',offset:.6},{transform:'translateX(0)'}],{duration:1300});ouch(sv,'ming',600)},
- dc(sv){A(q(sv,'aw-dc'),[{transform:'translateX(0)'},{transform:'translateX(20px)',offset:.15},{transform:'translateX(0)'}],{duration:700});puff(sv,822,735,'#d6d0c2',0,38);
-  const t=shot(sv,822,735,440,560,{r:12,h:120,d:600});puff(sv,440,560,'#f3a53b',t,40);ouch(sv,'ming',t)},
- dship(sv){A(q(sv,'aw-dship'),[{transform:'translate(0,0)'},{transform:'translate(-110px,4px)',offset:.5},{transform:'translate(0,0)'}],{duration:1800});puff(sv,440,230,'#e8f4f4',800,40);rock(sv,'aw-junk',315,245,800)}
+ dc(sv){A(q(sv,'aw-dc'),[{transform:'translateX(0)'},{transform:'translateX(20px)',offset:.15},{transform:'translateX(0)'}],{duration:700});puff(sv,822,735,'#d6d0c2',0,38);S('cannon',0);
+  const t=shot(sv,822,735,440,560,{r:12,h:120,d:600});puff(sv,440,560,'#f3a53b',t,40);ouchS(sv,'ming',t)},
+ vase(sv){S('click',0)},
+ dship(sv){A(q(sv,'aw-dship'),[{transform:'translate(0,0)'},{transform:'translate(-110px,4px)',offset:.5},{transform:'translate(0,0)'}],{duration:1800});S('wave',0);
+  puff(sv,1110,200,'#d6d0c2',700,30);S('cannon',700);const t=shot(sv,1110,200,360,200,{r:9,h:60,d:600,delay:700});puff(sv,360,200,'#f3a53b',t,40);rock(sv,'aw-junk',315,245,t)}
 };
 function play(st,o){if(!o.act||!ACT[o.act])return;const sv=st.querySelector('svg');sv.getAnimations?.({subtree:true}).forEach(a=>{if(!a.effect?.target?.closest?.('.am-hs'))a.cancel()});q(sv,'aw-fx').innerHTML='';ACT[o.act](sv)}
 function zoomTo(st,z){const sv=st.querySelector('svg');if(!SC[st.dataset.sc].map)return;const to=z||[0,0,1600,1000];
@@ -1458,7 +1498,7 @@ function tap(e){const slide=e.target.closest('.slide');const st=slide&&slide.que
  const tj=e.target.closest('[data-armj]');if(tj){show(slide,+st.dataset.cur,+tj.dataset.armj,1);return true}
  if(e.target.closest('.armback')){hide(slide);return true}
  return !!e.target.closest('.mstage.arm')}
-return {html,note,tap,SC};
+return {html,note,tap,SC,SFX};
 })();
 TJ.slides.forEach(x=>{if(x.bodyFn){x.body=x.bodyFn();delete x.bodyFn}});
 {const ins=(T,before,s)=>{const i=T.slides.findIndex(x=>x.nav===before);T.slides.splice(i<0?T.slides.length:i,0,s)};
@@ -1475,6 +1515,10 @@ TJ.slides.forEach(x=>{if(x.bodyFn){x.body=x.bodyFn();delete x.bodyFn}});
  ins(PORTS,'港口守護廟',{nav:'街屋廟宇圖解',t:'府城港區：街屋與廟宇圖解',arm:'street',tag:'輕觸圖上的光點，這裡會出現原圖與介紹',
   body:ARM.note('street',P(`府城港區的城門、石坊、橋與碑、店舖、廟宇與民俗器物，集合在同一張圖裡。`),OUT),
   src:'示意繪圖（依鄭道聰講座簡報重繪，2026年）'});}
+
+{const b=document.getElementById('sndBtn');if(b){const L=[[.55,'🔊','音量：中'],[1,'🔊','音量：大'],[0,'🔇','靜音']];
+ const cur=()=>{const v=ARM.SFX.vol;return v<=0?2:v>=1?1:0};const draw=()=>{const l=L[cur()];b.innerHTML='<span aria-hidden="true">'+l[1]+'</span><small>'+l[2].replace('音量：','')+'</small>';b.setAttribute('aria-label',l[2])};
+ b.addEventListener('click',()=>{const n=(cur()+1)%3;ARM.SFX.setVol(L[n][0]);draw();if(L[n][0]>0)ARM.SFX.play('click')});draw()}}
 
 
 const TOPICS=GROUPS.flatMap(g=>g[2]);
