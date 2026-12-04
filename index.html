@@ -185,7 +185,34 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .cslab span{min-height:52px;display:flex;align-items:center;padding:0 1em;border-radius:999px;background:rgba(13,34,48,.8);color:var(--paper2);font:700 .95em var(--serif);cursor:pointer}
 .cslab span.on{background:var(--seal);color:#fff4e0}
 .csr{width:100%;height:56px;accent-color:var(--seal);touch-action:pan-y}
-.mstage.an::before{display:none}
+.mstage.an::before,.mstage.arm::before{display:none}
+.mstage.arm{cursor:default;touch-action:pan-y;background:#0d2a3a}
+.armw{position:absolute;inset:0}.armw svg{width:100%;height:100%;display:block}
+.arm svg text{font-family:var(--serif);font-weight:700;paint-order:stroke;stroke-linejoin:round}
+.arm .amt{font-size:30px;fill:#fff4e0;letter-spacing:.1em;stroke:none}.arm .ams{font-size:24px;fill:#fff4e0;stroke:none;letter-spacing:.15em}
+.arm .amside{font-size:26px;fill:#5a3a22;stroke:#f3e8cf;stroke-width:5px;letter-spacing:.2em}
+.am-hs{cursor:pointer}.am-hs .hit{fill:transparent}
+.am-hs .dot{fill:#f3c35b;stroke:#0b2230;stroke-width:3}.am-hs.on .dot{fill:#e0302a;stroke:#fff}
+.am-hs .ring{fill:none;stroke:#f3c35b;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:anPulse 1.8s ease-out infinite}
+.am-hs .amn{font-size:18px;fill:#0b2230;stroke:none}.am-hs.on .amn{fill:#fff}
+.am-hs .aml{font-size:22px;fill:#fff;stroke:#0b2230;stroke-width:5px}
+@media (prefers-reduced-motion:reduce){.am-hs .ring{animation:none;opacity:.6}}
+.armhint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(13,34,48,.8);color:var(--paper);border-radius:999px;padding:.35em 1em;font-size:.8em;pointer-events:none;white-space:nowrap}
+.armpop{position:absolute;z-index:3;top:16px;bottom:16px;left:50%;transform:translateX(-50%);width:min(560px,92%);display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.55);overflow:hidden;animation:armIn .25s ease}
+@keyframes armIn{from{opacity:0;transform:translateX(-50%) scale(.94)}}
+.armpop[hidden]{display:none}
+.armimg{flex:1 1 auto;min-height:120px;background:#14354a;display:flex;align-items:center;justify-content:center}
+.armimg img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.armtx{flex:0 0 auto;max-height:52%;overflow-y:auto;padding:.7em 1em .9em}
+.armtx h4{font:900 1.35em/1.25 var(--serif);margin:.1em 0 .3em;color:var(--ink)}.armtx p{margin:.2em 0;font-size:.92em;line-height:1.6}
+.armside{display:inline-block;background:var(--seal);color:#fff4e0;border-radius:6px;padding:.1em .6em;font-size:.75em;font-weight:700}
+.armcap{color:var(--ink2);font-size:.8em!important}.armcap .sy{display:block;font-size:.95em}
+.armth{display:flex;gap:8px;margin:.4em 0}.armth button{flex:1;display:flex;align-items:center;gap:6px;min-height:56px;padding:4px;border-radius:10px;border:2px solid transparent;background:var(--paper2);font-size:.8em;color:var(--ink);text-align:left}
+.armth button.on{border-color:var(--seal)}.armth img{width:48px;height:48px;object-fit:cover;border-radius:6px}
+.armx{position:absolute;top:8px;right:8px;z-index:1;width:56px;height:56px;border-radius:50%;background:rgba(13,34,48,.85);color:#fff4e0;font-size:22px}
+.armlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:.6em 0}
+.armlist button{display:flex;align-items:center;gap:.5em;min-height:52px;padding:.3em .6em;border-radius:10px;background:var(--paper2);color:var(--ink);text-align:left;font-size:.85em;border:1px solid rgba(90,70,48,.2)}
+.armlist b{flex:0 0 26px;height:26px;border-radius:50%;background:#f3c35b;color:#0b2230;display:flex;align-items:center;justify-content:center;font-size:.8em}
 .mstage.an{cursor:default;touch-action:pan-y;background:#0d2a3a}
 .anw{position:absolute;inset:0 0 124px 0}
 .anw svg{width:100%;height:100%;display:block;overflow:hidden}
@@ -289,6 +316,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
  .ntog,.tapme{display:none}
  .mstage.cs{height:min(80vh,120vw)}
  .mstage.an{height:auto;min-height:0}
+ .mstage.arm{height:auto;min-height:0}.arm .armw{position:relative;inset:auto;aspect-ratio:1600/1000}.armhint{display:none}
+ .armpop{position:fixed;top:5vh;bottom:5vh}
  .an .anw{position:relative;inset:auto;aspect-ratio:1000/811}
  .ancap{position:relative;left:auto;bottom:auto;max-width:none;margin:8px 12px;font-size:.85em}
  .anbar{position:relative;left:auto;right:auto;bottom:auto;padding:0 12px 10px;gap:8px}.anplay{flex-basis:54px;height:54px;font-size:20px}
@@ -1137,6 +1166,164 @@ const ERA={
   '<small>輕觸切換左邊大圖・地圖為示意藝術表現</small></div>';
  s.cmp={fucheng:'府城街道與港道圖',n0220:'府城歷史街區（插畫）'};}
 
+/* 明鄭與荷蘭兵器互動主圖：示意繪圖，物件只用簡報裡真的有的文物 */
+const ARM=(()=>{
+const DG='二○○○年，福建東山縣冬古海域水下發現鄭成功古戰船沈船遺址，打撈出銅銃、鐵炮、戰丸和瓷器等文物。';
+const EU='十七世紀歐洲人在東亞海域使用的兵器之一。';
+const IT=[
+ {x:640,y:330,up:1,side:'鄭',t:'斬馬刀',imgs:[{k:'w6',c:'斬馬刀'}],d:'鄭軍兵器之一，長柄大刀。'},
+ {x:372,y:668,side:'鄭',t:'國姓瓶',imgs:[{k:'w5',c:'國姓瓶'}],d:'國姓軍隊使用的擲火器。'},
+ {x:236,y:640,side:'鄭',t:'鐵銃',imgs:[{k:'w2',c:'鐵銃'},{k:'w3',c:'鐵銃'}],d:'水、陸兩用的戰鬥火器。'+DG},
+ {x:300,y:868,side:'鄭',t:'鄭軍銅銃',imgs:[{k:'w1',c:'鄭軍銅銃'}],d:DG},
+ {x:560,y:892,side:'鄭',t:'彈丸',imgs:[{k:'w4',c:'彈丸'}],d:'鄭軍火器使用的彈丸。'+DG},
+ {x:250,y:262,side:'鄭',t:'鄭成功中軍船',imgs:[{k:'ship2',c:'泉州海外交通史博物館船模：鄭成功中軍船'},{k:'ship3',c:'唐船'}],d:'泉州海外交通史博物館的船模，重現鄭成功的中軍船。往來於東亞海域的中式帆船，日本人稱為「唐船」。'},
+ {x:1150,y:420,up:1,side:'荷',t:'荷蘭龍蝦尾頭盔',imgs:[{k:'e8',c:'荷蘭龍蝦尾頭盔'}],d:'頭盔後方有一片片像龍蝦尾巴的護頸甲片，因此得名。'+EU},
+ {x:1298,y:392,up:1,side:'荷',t:'荷蘭火繩槍',imgs:[{k:'e5',c:'荷蘭火繩槍'}],d:EU},
+ {x:1128,y:676,side:'荷',t:'西班牙火藥盒',imgs:[{k:'e6',c:'西班牙火藥盒'}],d:'裝火藥用的盒子，配合火繩槍使用。'+EU},
+ {x:1268,y:772,side:'荷',t:'荷蘭劍',imgs:[{k:'e3',c:'荷蘭劍'}],d:EU},
+ {x:1392,y:330,side:'荷',t:'長矛',imgs:[{k:'e10',c:'德國、荷蘭長矛'},{k:'e9',c:'德國長戟'}],d:EU},
+ {x:990,y:852,side:'荷',t:'十七世紀荷蘭古砲',imgs:[{k:'e7',c:'十七世紀荷蘭古砲'}],d:EU},
+ {x:1380,y:228,side:'荷',t:'海上的荷蘭船',imgs:[{k:'dship',c:'海上的荷蘭船'}],d:'荷蘭東印度公司以帆船往來東亞海域。'}
+];
+const svg=()=>`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="明鄭士兵與荷蘭士兵兵器示意繪圖">
+<defs>
+ <linearGradient id="amSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a63"/><stop offset="1" stop-color="#d9b46a"/></linearGradient>
+ <linearGradient id="amSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a8c"/><stop offset="1" stop-color="#14354a"/></linearGradient>
+ <linearGradient id="amSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8d8b4"/><stop offset="1" stop-color="#c9ab72"/></linearGradient>
+ <linearGradient id="amBz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7b07a"/><stop offset=".5" stop-color="#6f7d4c"/><stop offset="1" stop-color="#3f4a2a"/></linearGradient>
+ <linearGradient id="amFe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b0b5"/><stop offset=".5" stop-color="#6c7378"/><stop offset="1" stop-color="#3b4044"/></linearGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#amSky)"/>
+<rect y="330" width="1600" height="300" fill="url(#amSea)"/>
+<path d="M0 360q200 -8 400 0t400 0t400 0t400 0" stroke="#fff4e0" stroke-opacity=".25" stroke-width="3" fill="none"/>
+<path d="M0 430q200 -10 400 0t400 0t400 0t400 0" stroke="#fff4e0" stroke-opacity=".18" stroke-width="3" fill="none"/>
+<!-- 中式帆船 -->
+<g transform="translate(110 150)">
+ <path d="M0 160h300l-30 50h-235z" fill="#5a3a22"/><path d="M0 160l-20 -30h60zM300 160l30 -40h-70z" fill="#6b4529"/>
+ <rect x="20" y="168" width="250" height="8" fill="#b5301c"/>
+ <path d="M150 160v-150M80 160v-110M230 160v-90" stroke="#3a2614" stroke-width="5"/>
+ <path d="M152 20h70l-6 125h-64z" fill="#b5301c"/><path d="M152 45h68M152 70h66M152 95h65M152 120h64" stroke="#7a1d10" stroke-width="3"/>
+ <path d="M82 60h52l-4 85h-48z" fill="#c8452e"/><path d="M82 85h50M82 110h49" stroke="#7a1d10" stroke-width="3"/>
+ <path d="M232 80h44l-4 64h-40z" fill="#c8452e"/>
+ <path d="M150 10l30 -10v14z" fill="#d9b46a"/>
+</g>
+<!-- 荷蘭帆船 -->
+<g transform="translate(1250 130)">
+ <path d="M0 180h270l-25 45h-215z" fill="#4a2f1d"/><path d="M200 180v-40h70l-10 40z" fill="#5b3a24"/>
+ <path d="M100 180v-170M190 180v-130M40 180v-90" stroke="#3a2614" stroke-width="5"/>
+ <path d="M70 30q30 25 60 0v55q-30 20 -60 0zM62 95q38 25 76 0v60q-38 20 -76 0z" fill="#f3e8cf"/>
+ <path d="M165 70q25 20 50 0v45q-25 18 -50 0z" fill="#f3e8cf"/><path d="M20 105q20 15 40 0v40q-20 14 -40 0z" fill="#f3e8cf"/>
+ <rect x="100" y="0" width="34" height="7" fill="#b5301c"/><rect x="100" y="7" width="34" height="7" fill="#fff"/><rect x="100" y="14" width="34" height="7" fill="#2c4f8a"/>
+ <circle cx="60" cy="200" r="5" fill="#1a1a1a"/><circle cx="100" cy="200" r="5" fill="#1a1a1a"/><circle cx="140" cy="200" r="5" fill="#1a1a1a"/><circle cx="180" cy="200" r="5" fill="#1a1a1a"/>
+</g>
+<path d="M0 600q300 -40 800 -20t800 -10v430h-1600z" fill="url(#amSand)"/>
+<path d="M60 720q120 -10 240 0M900 690q140 -12 280 0M500 760q100 -8 200 0" stroke="#b99a62" stroke-width="3" fill="none" opacity=".6"/>
+
+<!-- ===== 明鄭士兵（面向右） ===== -->
+<!-- 鐵銃靠在木架 -->
+<g><path d="M200 930l40 -260M280 930l-40 -260" stroke="#6b4529" stroke-width="10" stroke-linecap="round"/>
+ <path d="M214 930l42 -330" stroke="url(#amFe)" stroke-width="13" stroke-linecap="round"/><path d="M212 930l14 -110" stroke="#5a3a22" stroke-width="22" stroke-linecap="round"/>
+ <circle cx="249" cy="660" r="6" fill="#3b4044"/></g>
+<!-- 銅銃 -->
+<g><rect x="200" y="880" width="200" height="34" rx="6" fill="#6b4529"/>
+ <path d="M190 846h190l20 10v26l-20 10h-190z" fill="url(#amBz)"/><rect x="232" y="842" width="12" height="54" rx="4" fill="#6f7d4c"/><rect x="300" y="842" width="12" height="54" rx="4" fill="#6f7d4c"/>
+ <circle cx="404" cy="869" r="10" fill="#2b2015"/></g>
+<!-- 彈丸 -->
+<g fill="#4a4f53" stroke="#2b2015" stroke-width="2"><circle cx="530" cy="910" r="17"/><circle cx="566" cy="912" r="17"/><circle cx="600" cy="910" r="17"/><circle cx="548" cy="884" r="17"/><circle cx="584" cy="884" r="17"/><circle cx="566" cy="858" r="17"/></g>
+<!-- 腿與鞋 -->
+<path d="M400 760l-18 140h40l14 -140zM458 760l16 140h40l-16 -140z" fill="#e8d8b4"/>
+<path d="M392 830h38v70h-46zM470 830h38l6 70h-44z" fill="#f3e8cf" stroke="#c9ab72" stroke-width="2"/>
+<path d="M372 900h56v18h-62zM470 900h60l10 18h-70z" fill="#2b2015"/>
+<!-- 袍 -->
+<path d="M388 520h92l26 245h-144z" fill="#2f5d62"/>
+<path d="M434 520l-8 245" stroke="#1f4347" stroke-width="4"/>
+<path d="M388 520l46 40l46 -40" fill="none" stroke="#f3e8cf" stroke-width="7"/>
+<rect x="378" y="618" width="116" height="20" fill="#b5301c"/><path d="M402 638l-10 50M414 638l0 46" stroke="#b5301c" stroke-width="8"/>
+<!-- 國姓瓶 -->
+<g><path d="M372 638v12" stroke="#5a3a22" stroke-width="4"/><path d="M362 652h20v8q14 8 14 26q0 22 -24 22q-24 0 -24 -22q0 -18 14 -26z" fill="#8a6b4a" stroke="#4a2f1d" stroke-width="3"/><path d="M360 676h24" stroke="#4a2f1d" stroke-width="3"/></g>
+<!-- 斬馬刀 -->
+<g><path d="M396 760l170 -300" stroke="#5a3a22" stroke-width="13" stroke-linecap="round"/>
+ <path d="M560 470q50 -110 120 -150q-14 70 -84 172z" fill="url(#amFe)" stroke="#3b4044" stroke-width="3"/>
+ <rect x="548" y="458" width="34" height="12" rx="4" fill="#d9b46a" transform="rotate(-60 565 464)"/></g>
+<!-- 手臂 -->
+<path d="M466 530q40 30 44 70l-18 6q-6 -30 -38 -54z" fill="#2f5d62"/><circle cx="500" cy="610" r="14" fill="#d9a77a"/>
+<path d="M398 530q-20 60 30 110l14 -12q-30 -40 -22 -90z" fill="#2f5d62"/><circle cx="440" cy="642" r="14" fill="#d9a77a"/>
+<!-- 頭 -->
+<rect x="420" y="500" width="28" height="24" fill="#d9a77a"/>
+<circle cx="434" cy="470" r="38" fill="#d9a77a"/>
+<path d="M396 466q0 -46 40 -46q36 0 38 40q-18 -14 -40 -14q-22 0 -38 20z" fill="#2b2015"/>
+<path d="M394 456q40 -26 82 0v-12q-40 -26 -82 0z" fill="#b5301c"/><path d="M398 452q-24 10 -30 34q14 -6 30 -22z" fill="#b5301c"/>
+<circle cx="452" cy="472" r="4" fill="#2b2015"/><path d="M444 460l16 -2" stroke="#2b2015" stroke-width="3"/><path d="M460 492q-8 4 -16 0" stroke="#7a4a2a" stroke-width="3" fill="none"/>
+
+<!-- ===== 荷蘭士兵（面向左） ===== -->
+<!-- 長矛 -->
+<path d="M1392 930v-560" stroke="#6b4529" stroke-width="10"/><path d="M1392 290l14 70h-28z" fill="url(#amFe)" stroke="#3b4044" stroke-width="2"/>
+<!-- 古砲 -->
+<g><path d="M890 836l200 -14l6 46l-200 14z" fill="url(#amFe)"/><rect x="888" y="830" width="14" height="56" rx="4" fill="#3b4044"/><rect x="980" y="824" width="12" height="54" rx="4" fill="#4a5054"/>
+ <circle cx="890" cy="858" r="10" fill="#1a1a1a"/><path d="M960 880h150l-14 30h-130z" fill="#6b4529"/>
+ <circle cx="990" cy="905" r="34" fill="none" stroke="#4a2f1d" stroke-width="10"/><path d="M990 871v68M956 905h68M966 881l48 48M1014 881l-48 48" stroke="#4a2f1d" stroke-width="5"/><circle cx="990" cy="905" r="8" fill="#2b2015"/></g>
+<!-- 腿 -->
+<path d="M1142 760l-6 140h34l6 -140zM1192 760l8 140h34l-10 -140z" fill="#f3e8cf" stroke="#c9ab72" stroke-width="2"/>
+<path d="M1120 900h52v18h-62zM1196 900h48l6 18h-54z" fill="#2b2015"/><rect x="1122" y="892" width="22" height="10" fill="#d9b46a"/>
+<!-- 燈籠褲 -->
+<path d="M1124 650h124q16 60 -4 118h-52l-8 -40l-8 40h-52q-20 -58 0 -118z" fill="#7a2a1f"/>
+<!-- 上身胸甲 -->
+<path d="M1124 520h112l10 132h-132z" fill="#3c4a5c"/>
+<path d="M1132 532h96l6 116q-54 22 -108 0z" fill="url(#amFe)" stroke="#3b4044" stroke-width="3"/><path d="M1180 536v108" stroke="#d6dadd" stroke-width="3" opacity=".7"/>
+<path d="M1118 516q62 34 124 0l-4 20q-58 26 -116 0z" fill="#f3e8cf"/>
+<rect x="1120" y="646" width="132" height="14" fill="#b5301c"/><path d="M1240 520l-120 140" stroke="#d9b46a" stroke-width="10"/>
+<!-- 火藥盒 -->
+<g><path d="M1134 660v10" stroke="#5a3a22" stroke-width="4"/><path d="M1124 672h20l10 30q0 18 -20 18q-20 0 -20 -18z" fill="#5a3a22" stroke="#d9b46a" stroke-width="3"/><rect x="1130" y="664" width="8" height="10" fill="#d9b46a"/></g>
+<!-- 荷蘭劍 -->
+<g><path d="M1236 660l52 140" stroke="#2b2015" stroke-width="12" stroke-linecap="round"/><path d="M1222 646l34 -12" stroke="#d9b46a" stroke-width="6"/><path d="M1230 650q-14 -6 -10 -24" stroke="#d9b46a" stroke-width="5" fill="none"/><circle cx="1226" cy="626" r="6" fill="#d9b46a"/></g>
+<!-- 火繩槍（扛在肩上） -->
+<g><path d="M1210 600l100 -220" stroke="url(#amFe)" stroke-width="10" stroke-linecap="round"/><path d="M1180 664l44 -92" stroke="#6b4529" stroke-width="24" stroke-linecap="round"/><path d="M1226 568l30 -66" stroke="#6b4529" stroke-width="12"/>
+ <path d="M1214 600q-12 6 -10 16" stroke="#c9452e" stroke-width="3" fill="none"/></g>
+<!-- 手臂 -->
+<path d="M1232 528q32 20 20 70l-18 -4q8 -36 -14 -54z" fill="#3c4a5c"/><circle cx="1240" cy="602" r="14" fill="#e2b48e"/>
+<path d="M1130 530q-30 40 -6 86l16 -6q-16 -36 6 -70z" fill="#3c4a5c"/><circle cx="1130" cy="620" r="13" fill="#e2b48e"/>
+<!-- 頭與龍蝦尾頭盔 -->
+<rect x="1166" y="498" width="26" height="24" fill="#e2b48e"/>
+<circle cx="1176" cy="472" r="36" fill="#e2b48e"/>
+<path d="M1162 498q14 14 30 0q-4 22 -16 24q-12 -2 -14 -24z" fill="#a0603a"/>
+<circle cx="1160" cy="472" r="4" fill="#2b2015"/><path d="M1152 462l14 -2" stroke="#2b2015" stroke-width="3"/>
+<path d="M1136 458q0 -50 44 -50q44 0 44 50z" fill="url(#amFe)" stroke="#3b4044" stroke-width="3"/>
+<path d="M1180 408v-8" stroke="#3b4044" stroke-width="6" stroke-linecap="round"/><path d="M1128 458h44l-6 10h-44z" fill="#6c7378"/>
+
+<path d="M1196 470q8 20 4 44l12 2q6 -26 -2 -48z" fill="#8b9196" stroke="#3b4044" stroke-width="2"/>
+<g fill="#8b9196" stroke="#3b4044" stroke-width="2"><path d="M1212 452q24 4 30 20l-6 10q-8 -14 -26 -18z"/><path d="M1220 470q22 6 26 22l-6 10q-6 -14 -22 -20z"/><path d="M1224 488q20 6 22 24l-8 8q-4 -16 -18 -22z"/></g>
+
+<!-- 標題與示意圖章 -->
+<g><rect x="610" y="34" width="380" height="60" rx="12" fill="rgba(13,34,48,.78)"/><text x="800" y="75" text-anchor="middle" class="amt">1661 鄭荷對陣・兵器圖解</text></g>
+<g transform="translate(1440 950)"><rect x="-120" y="-30" width="140" height="44" rx="8" fill="rgba(181,48,28,.9)"/><text x="-50" y="0" text-anchor="middle" class="ams">示意繪圖</text></g>
+<text x="434" y="968" text-anchor="middle" class="amside">明鄭軍</text><text x="1180" y="968" text-anchor="middle" class="amside">荷蘭東印度公司</text>
+${IT.map((o,i)=>`<g class="am-hs" data-arm="${i}" transform="translate(${o.x} ${o.y})" tabindex="0" role="button" aria-label="${o.t}"><circle class="hit" r="46"/><circle class="ring" r="20"/><circle class="dot" r="17"/><text y="5" text-anchor="middle" class="amn">${i+1}</text><text y="${o.y>800||o.up?-30:46}" text-anchor="middle" class="aml">${o.t}</text></g>`).join('')}
+</svg>`;
+const caps=(o)=>o.imgs.map(i=>{const e=(typeof ERA!=='undefined'&&ERA[i.k])||'';return i.c+'<span class="sy">圖片來源：鄭道聰講座簡報'+(e?'・'+e+(e.startsWith('現代')?'':'（推估）'):'')+'</span>'});
+function html(){return '<div class="mstage arm"><div class="armw">'+svg()+'</div><div class="armhint">輕觸圖上閃爍的光點，看文物原圖與介紹</div><div class="armpop" hidden></div></div>'}
+function show(st,i,j){j=j||0;const o=IT[i],pop=st.querySelector('.armpop'),c=caps(o);
+ st.querySelectorAll('.am-hs').forEach((g,k)=>g.classList.toggle('on',k===i));
+ pop.innerHTML='<button class="armx" aria-label="關閉">✕</button><div class="armimg"><img src="'+IMM(o.imgs[j].k)+'" alt="'+o.imgs[j].c+'"></div>'+
+  '<div class="armtx"><span class="armside">'+(o.side==='鄭'?'明鄭軍':'荷蘭／歐洲')+'</span><h4>'+o.t+'</h4><p>'+o.d+'</p>'+
+  (o.imgs.length>1?'<div class="armth">'+o.imgs.map((m,k)=>'<button data-armi="'+i+'" data-armj="'+k+'" class="'+(k===j?'on':'')+'"><img src="'+IMT(m.k)+'" alt=""><span>'+m.c+'</span></button>').join('')+'</div>':'')+
+  '<p class="armcap">'+c[j]+'</p></div>';
+ pop.hidden=false}
+function hide(st){st.querySelector('.armpop').hidden=true;st.querySelectorAll('.am-hs.on').forEach(g=>g.classList.remove('on'))}
+function tap(e){const st=e.target.closest('.mstage.arm');if(!st)return false;
+ const hs=e.target.closest('.am-hs');if(hs){const i=+hs.dataset.arm;if(hs.classList.contains('on'))hide(st);else show(st,i);return true}
+ const tb=e.target.closest('[data-armi]');if(tb){show(st,+tb.dataset.armi,+tb.dataset.armj);return true}
+ if(e.target.closest('.armx')){hide(st);return true}
+ if(!e.target.closest('.armpop'))hide(st);return true}
+return {html,tap,IT};
+})();
+{const i=KOXINGA.slides.findIndex(s=>s.nav==='鄭軍兵器');
+ KOXINGA.slides.splice(i,0,{nav:'兵器圖解',t:'鄭荷對陣：兵器圖解',arm:1,tag:'輕觸圖上的光點，看文物原圖與介紹',
+  body:P(`左邊是明鄭軍，右邊是荷蘭東印度公司的士兵。圖上每個閃爍的光點，都是講座簡報裡真實出現過的文物：鄭軍的斬馬刀、國姓瓶、鐵銃、銅銃、彈丸與中軍船，以及歐洲人的龍蝦尾頭盔、火繩槍、火藥盒、劍、長矛、古砲與帆船。
+輕觸光點會跳出該文物的原始照片與說明，再點一次或點空白處就會收起。`)+
+  '<div class="armlist">'+ARM.IT.map((o,i)=>'<button data-armgo="'+i+'"><b>'+(i+1)+'</b>'+o.t+'</button>').join('')+'</div>'+
+  P(`本圖為示意繪圖，人物服裝與場景為依時代概略重繪，並非真實比例或考證復原；文物外觀以簡報中的照片為準。`),
+  src:'示意繪圖（依鄭道聰講座簡報文物重繪，2026年）；文物照片：鄭道聰講座簡報'});}
+
 
 const TOPICS=GROUPS.flatMap(g=>g[2]);
 const NUM=['壹','貳','參','肆','伍','陸','柒','捌','玖','拾','拾壹','拾貳','拾參'];
@@ -1264,7 +1451,7 @@ function csSet(r){const v=+r.value/100,st=r.closest('.mstage');st.querySelectorA
 document.addEventListener('input',e=>{if(e.target.classList.contains('csr'))csSet(e.target)});
 function renderDeck(t,body,chips){
   body.innerHTML='<div class="track" id="track">'+t.slides.map((s,i)=>{const has=s.imgs&&s.imgs.length;
-    return '<section class="slide'+(has||s.cs||s.an?'':' noimg')+'">'+(s.an?AN.html():s.cs?csHTML(s):has?stageHTML(s,i):'')+noteHTML(s)+'</section>'}).join('')+'</div>'+
+    return '<section class="slide'+(has||s.cs||s.an||s.arm?'':' noimg')+'">'+(s.an?AN.html():s.arm?ARM.html():s.cs?csHTML(s):has?stageHTML(s,i):'')+noteHTML(s)+'</section>'}).join('')+'</div>'+
    '<button class="arrow prev" id="pv" aria-label="上一頁">'+SVG_L+'</button><button class="arrow next" id="nx" aria-label="下一頁">'+SVG_R+'</button>';
   body.querySelectorAll('.mstage.an').forEach(AN.init);
   if(t.timeline)chips.classList.add('tl');
@@ -1288,6 +1475,8 @@ function renderDeck(t,body,chips){
     const cb=e.target.closest('[data-ck]');if(cb){const s=t.slides[[...tr.children].indexOf(slide)];setStage(slide,cb.dataset.ck,'<b>'+(s.cmp?.[cb.dataset.ck]||'')+'</b>');slide.querySelectorAll('[data-ck]').forEach(b=>b.classList.toggle('on',b===cb));return}
     const zb=e.target.closest('.zctl button');if(zb){zbtn(zb);return}
     if(e.target.closest('.ntog')){toggleFull(slide);return}
+    if(ARM.tap(e))return;
+    const ag=e.target.closest('[data-armgo]');if(ag){const g=slide.querySelector('.am-hs[data-arm="'+ag.dataset.armgo+'"]');if(g){g.classList.remove('on');ARM.tap({target:g})}if(innerWidth<=900)slide.scrollTo({top:0,behavior:'smooth'});return}
     const ab=e.target.closest('[data-ans]');if(ab){AN.go(slide.querySelector('.mstage.an'),+ab.dataset.ans);return}
     if(e.target.closest('.anplay')){AN.toggle(e.target.closest('.anplay'));return}
     const qc=e.target.closest('.qc');if(qc){qc.classList.toggle('on');return}
