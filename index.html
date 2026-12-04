@@ -32,18 +32,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,34,48,.55) 0%,rgba(13,34,48,.25) 30%,rgba(13,34,48,.88) 62%,var(--sea) 100%)}
 @keyframes drift{from{transform:scale(1.04) translateX(-1%)}to{transform:scale(1.12) translateX(1.5%)}}
 @media (prefers-reduced-motion:reduce){.hbg{animation:none}}
-.hin{position:relative;flex:1;display:grid;grid-template-rows:1fr auto auto;padding:clamp(20px,3vw,56px) max(4vw,16px) clamp(16px,2.4vw,40px)}
+.hin{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:grid;grid-template-rows:1fr auto auto;padding:clamp(20px,3vw,56px) max(4vw,16px) clamp(16px,2.4vw,40px)}
 .htitle{align-self:center;max-width:60%}
 .seal{display:inline-block;background:var(--seal);color:#fff4e0;font:700 clamp(18px,1.3vw,26px)/1 var(--serif);border-radius:6px;padding:.45em .55em;letter-spacing:.12em;box-shadow:0 0 0 3px rgba(181,48,28,.35)}
-.htitle h1{font:900 clamp(48px,6.2vw,120px)/1.05 var(--serif);margin:.25em 0 .1em;letter-spacing:.04em;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.htitle h1{font:900 clamp(40px,4.8vw,96px)/1.05 var(--serif);margin:.25em 0 .1em;letter-spacing:.04em;text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .htitle p{font:500 clamp(20px,1.9vw,38px)/1.4 var(--serif);margin:0;color:var(--paper2)}
 .htitle .by{margin-top:.8em;font:400 clamp(15px,1.05vw,20px)/1.5 var(--sans);color:#cdbf9f}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.1vw,20px);margin-top:1em}
-.tile{position:relative;display:grid;grid-template-columns:clamp(70px,6.5vw,124px) 1fr;align-items:center;gap:.8em;text-align:left;background:rgba(243,232,207,.96);color:var(--ink);border-radius:14px;padding:.55em .9em .55em .55em;min-height:clamp(84px,9vh,128px);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .12s}
+.tile{position:relative;display:grid;grid-template-columns:clamp(70px,6.5vw,124px) 1fr;align-items:center;gap:.8em;text-align:left;background:rgba(243,232,207,.96);color:var(--ink);border-radius:14px;padding:.55em .9em .55em .55em;min-height:clamp(68px,8.4vh,112px);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .12s}
 .tile:active{transform:scale(.97);background:#fff6e2}
 .tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
 .tile b{display:block;font:700 1.12em/1.25 var(--serif)}
 .tile span{display:block;font-size:.78em;line-height:1.4;color:var(--ink2);margin-top:.2em}
+.tgrp{grid-column:1/-1;font:700 .85em/1.2 var(--serif);color:var(--gold);letter-spacing:.06em;margin-top:.3em}
+.cards.flow .card{border-top-color:var(--seal)}
 .tile i{position:absolute;top:.5em;right:.7em;font:700 .7em/1 var(--serif);font-style:normal;color:var(--seal)}
 .hfoot{display:flex;justify-content:space-between;align-items:center;gap:1em;margin-top:1em;font-size:.78em;color:#bfb293;flex-wrap:wrap}
 .pill{border:2px solid rgba(243,232,207,.5);border-radius:999px;padding:.45em 1.1em;min-height:56px;color:var(--paper)}
@@ -223,6 +225,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   <h3>關於本展</h3>
   <p>本互動說明內容整理自鄭道聰先生兩場講座之簡報：</p>
   <ul><li>〈台灣之門──談台江內海的歷史人文〉（2026年5月6日）</li><li>〈台江內海、運河與台南〉（2026年9月8日）</li></ul>
+  <p>「延伸探索」各主題，以及標示為（插畫）的圖片與標示「走進台江的風景」的段落，取自館方提供的「走進台江的風景」互動畫面素材。</p>
   <p>文字以講座原文為本，略作分段整理；圖像館藏與來源依簡報所載標示，未標示者為講座使用圖片。</p>
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
@@ -469,13 +472,174 @@ const FOLK={name:'港區民俗信仰',sub:'七娘媽、王船、水仙花',cover
 ]};
 
 
-const TOPICS=[MAPS,DUTCH,KOXINGA,STREET,PORTS,SAYINGS,POEMS,FOLK];
+/* ===== 第二批素材：「走進台江的風景」互動畫面 ===== */
+const NS='資料來源：「走進台江的風景」互動畫面素材';
+const cards=a=>'<div class="cards">'+a.map(([k,t,d])=>'<div class="card"><span class="k">'+k+'</span><br><b>'+t+'</b>'+(d?'<br>'+d:'')+'</div>').join('')+'</div>';
+const flow=a=>'<div class="cards flow">'+a.map(([k,t,d],i)=>'<div class="card"><span class="k">'+(i+1)+'　'+k+'</span><br><b>'+t+'</b>'+(d?'<br>'+d:'')+'</div>').join('')+'</div>';
+const IL=(k,c)=>({k,c:c+'（插畫）'});
+
+/* --- 古地名對照：互動選擇 --- */
+const PLACES=[
+ ['熱蘭遮城','安平古堡','荷蘭統治中心，見證了台灣與西方世界的首次接觸。','臺南市安平區國勝路82號'],
+ ['普羅民遮城','赤崁樓','荷蘭商業與行政中心，現為台南文化地標。','臺南市中西區民族路二段212號'],
+ ['北線尾沙洲','四草與周邊濕地','古戰場與現代生態保護區，見證了歷史轉變。','四草大眾廟：臺南市安南區大眾路360號'],
+ ['鹿耳門水道','鹿耳門天后宮周邊','鄭成功登陸點，現為信仰與經濟中心。','臺南市安南區媽祖宮一街136號'],
+ ['台江內海','台南市區・安南・七股','從汪洋內海到繁華都市的滄海桑田。','赤崁樓、四草大眾廟、七股潟湖']];
+const PICK={places:PLACES.map(([o,n,d,a])=>'<b style="font-family:var(--serif);font-size:1.2em">'+o+'</b>　→　<b style="font-family:var(--serif);font-size:1.2em;color:var(--seal)">'+n+'</b><br>'+d+'<br><span style="font-size:.85em;color:var(--ink2)">今日位置：'+a+'</span>')};
+
+/* --- 併入「古地圖裡的台江」 --- */
+MAPS.slides.unshift(
+{nav:'6000年前',yr:'6000年前–17世紀',t:'從古海灣到台江內海',imgs:[IL('n0110','四百年的滄海桑田')],
+ body:P(`台灣西南沿海嘉義到高雄一帶，約六千年前是一處大海灣，荷蘭人稱為「Groote Bay」。`)+
+ flow([['6,000年前','西南沿海大海灣','嘉義到高雄一帶是一處大海灣'],['3,500–6,000年前','泥沙堆積','三角洲逐漸形成'],['17世紀','廣闊的台江內海','沙洲環抱的內海，也就是古地圖上的「台江」']]),src:NS});
+MAPS.slides.push(
+{nav:'1823 陸浮',yr:'18–20世紀',t:'陸浮過程：海岸逐步向外推移',imgs:[IL('n0110','四百年的滄海桑田'),{k:'tainanbird',c:'臺南市鳥瞰圖'}],
+ body:flow([['18世紀前','陸化緩慢','陸化發展甚為緩慢，台江內海仍是重要的國際貿易港口'],['19世紀開始','海岸向外延伸',''],['1823年','大規模陸浮',''],['1911年','曾文溪再次改道',''],['20世紀中期','沙洲、溼地與魚塭','']]),src:NS},
+{nav:'今日潟湖',yr:'今日',t:'輸沙、沙洲與潟湖的連動',imgs:[IL('n0430','濕地上的生命律動')],
+ body:flow([['上游','水庫建立','曾文溪輸沙量減少'],['海岸','沙洲受侵蝕','潟湖外圍沙洲面臨侵蝕'],['今日','七股潟湖','古台江內海的地理遺存']])+P(`七股潟湖位於臺南市七股區，是古台江內海留存至今的地理痕跡。`),src:NS},
+{nav:'古今對照',t:'古地名對應現代地點',imgs:[IL('n0130','古地名對應現代地點')],
+ body:'<p class="tag">輕觸古地名，看它今天在哪裡</p><div class="ports">'+PLACES.map((p,i)=>'<button data-set="places" data-port="'+i+'" class="'+(i?'':'on')+'">'+p[0]+'<small>今：'+p[1]+'</small></button>').join('')+'</div><div class="pinfo">'+PICK.places[0]+'</div>',src:NS});
+
+/* --- 併入「大員：大航海時代」 --- */
+DUTCH.slides.splice(4,0,
+{nav:'貿易網絡',yr:'1624–1662',t:'台江連接世界的貿易網絡',imgs:[IL('n0120','多元文化的碰撞與融合'),{k:'m1680',c:'東印度及其附近島嶼新輿圖，約1680年'}],
+ body:cards([['日本','鹿皮・白銀','鹿皮外銷日本，日本白銀進入貿易網絡'],['中國','生絲・瓷器','中國商品經海上網絡交流'],['東南亞','香料','連接東南亞的香料貿易'],['波斯與歐洲','蔗糖・鹿皮','蔗糖銷往波斯、歐洲，鹿皮亦銷往歐洲']])+
+ '<p class="tag" style="margin-top:1em">歷史脈絡</p>'+flow([['1624–1662','荷蘭時期貿易',''],['鄭氏時期','延續海上貿易','鄭成功延續台江的國際貿易傳統'],['清代','茶・糖・樟腦','貿易傳統與文化持續交融']]),src:NS},
+{nav:'台語裡的外來語',t:'外來語如何留在日常語言裡',imgs:[{k:'coin2',c:'西班牙銀幣'},IL('n0120','多元文化的碰撞與融合')],
+ body:cards([['西班牙銀幣','Real → 鐳','銀幣的名稱延續為台語中的用語'],['荷蘭承包制度','Pacht → 贌','租賃與承包的概念融入台語']])+P(`大航海時代的貿易與制度，不只留在古地圖和文物裡，也留在今天的台語詞彙中。`),src:NS});
+
+/* --- 併入「五條港與運河」 --- */
+PORTS.slides.splice(PORTS.slides.findIndex(s=>s.nav==='大井頭'),0,
+{nav:'十字大街',t:'民權路：十字大街的商業延續',imgs:[IL('n0220','府城歷史街區'),{k:'sc3',c:'十字大街上的賣貨郎（康熙年間古地圖局部）'}],
+ meta:[['今日位置','大井頭：臺南市中西區民權路二段225號前']],
+ body:flow([['荷蘭時期','商業街道形成','民權路與忠義路構成十字大街'],['明清至日治','商業核心延續',''],['今日','傳統技藝聚集','']]),src:NS});
+PORTS.slides.push(
+{nav:'今日五條港',t:'五條港的城市轉化',imgs:[IL('n0220','府城歷史街區')],
+ meta:[['今日位置','神農街：臺南市中西區神農街']],
+ body:flow([['清初','港道與街市','內海浮覆、填海為宅，挖掘港道'],['港區繁榮','米糖與百貨貿易',''],['今日','街屋與文創聚落','']]),src:NS});
+
+/* --- 併入「港區民俗信仰」 --- */
+{const s=FOLK.slides.find(x=>x.nav==='做十六歲');s.imgs.unshift(IL('n0320','夏季：運河競渡，全台唯一的成年禮'));
+ s.body+='<p class="tag">今日的做十六歲（農曆七月初七）</p>'+flow([['農曆七月初七','滿16歲的青少年','參與成年禮'],['祭拜','七娘媽','感謝兒童守護神'],['核心儀式','鑽七娘媽亭','象徵長大成人與承擔責任']])+'<p class="src">開隆宮：臺南市中西區中山路79巷56號。'+NS+'</p>';}
+{const s=FOLK.slides.find(x=>x.nav==='扒龍船');s.imgs.push(IL('n0320','夏季：運河競渡'));
+ s.body+='<p class="tag">今日：臺南市國際龍舟錦標賽（農曆端午節）</p>'+flow([['農曆端午','台南運河','承接水上運輸文化的龍舟活動'],['下午至夜間','夜間龍舟競渡','常見競賽時段為16:00–22:00'],['運河兩岸','燈火與表演','結合市集與火舞等體驗']])+'<p class="src">安平港及運河周邊。'+NS+'</p>';}
+
+/* ===== 新分類 ===== */
+const DISTRICTS={name:'台南歷史街區',sub:'安平、府城、孔廟到鹽水',cover:'n0200',kind:'deck',slides:[
+{nav:'安平',t:'安平：大航海時代的門戶',imgs:[IL('n0210','安平歷史街區')],
+ meta:[['所在行政區','安平區（台南市西側海岸聚落）'],['歷史位置','台江內海南側，從海上門戶認識安平'],['地點','安平古堡：臺南市安平區國勝路82號；延平街古井']],
+ body:flow([['1624年','熱蘭遮城與貿易','荷蘭人建熱蘭遮城（Zeelandia）及商館開展貿易，開啟台灣與世界接軌'],['1661年','鄭氏統治中心',''],['1683年','清代水師駐地',''],['1865年','洋商與洋行','安平開港'],['1895年','產業與運河',''],['1945年','港運逐漸淤塞',''],['1975年','新港與觀光發展','']]),src:NS},
+{nav:'安平古堡',t:'安平古堡的空間轉變',imgs:[IL('n0210','安平歷史街區'),{k:'m1635',c:'熱蘭遮城與荷蘭長官官邸鳥瞰圖，1635年'}],
+ body:flow([['荷蘭時期','熱蘭遮城','發展貿易所建立的防禦城堡'],['日治時期','海關宿舍與展覽館',''],['1975年','瞭望台地標','']])+
+ '<p class="tag" style="margin-top:1em">從街巷看見安平文化</p>'+cards([['民宅','劍獅與避邪物','建築細節承載生活信仰'],['飲食','蝦捲與蚵仔煎','在地點心構成旅人的味覺記憶']])+
+ '<p class="tag" style="margin-top:1em">從港口記憶走向度假敘事</p>'+cards([['昔日','大航海港口聚落','安平與北線尾、鹿耳門共同見證台江變遷'],['今日','沿海度假生活','以歷史空間連結當代旅人的體驗']]),src:NS},
+{nav:'府城',t:'府城：文化資產密集的城市核心',imgs:[IL('n0220','府城歷史街區')],
+ meta:[['所在行政區','中西區（台南市中心的文化資產帶）'],['探索重點','赤崁・商街・港區，沿著聚落脈絡認識府城'],['地點','赤崁樓、大井頭、神農街']],
+ body:'<p class="tag">赤崁：從城堡到文化地標</p>'+flow([['1653年','普羅民遮城','荷蘭人建立防衛街市的城堡'],['清代','廟宇與書院',''],['今日','赤崁文化街區','']])+
+ '<p class="tag" style="margin-top:1em">府城的脈絡</p>'+flow([['荷蘭時期','街市形成',''],['明清與日治','城市商業延續',''],['今日','文化街區','']])+'<p class="q">鄭道聰講座簡報所引 1626 年大員港口圖說明則記為「1650年建普羅民遮城」，兩份資料年份不同，並列供參考。</p>',src:NS},
+{nav:'孔廟園區',t:'孔廟文化園區：以孔廟為中心的人文步行圈',imgs:[IL('n0230','孔廟文化園區')],
+ meta:[['地點','臺南孔子廟：臺南市中西區南門路2號；原台南州廳（國立台灣文學館）：中正路1號；原台南測候所：公園路21號']],
+ body:'<p class="tag">全台首學孔廟</p>'+flow([['1665年','鄭經建立孔廟','台灣最早的孔廟'],['每年9月28日','祭孔大典',''],['典禮之後','拔智慧毛','']])+
+ '<p class="tag" style="margin-top:1em">日治時期官署建築：一棟建築的多重身分</p>'+flow([['1916年','台南廳舍建成','官署建築的起點'],['1920年','台南州廳',''],['二戰及戰後','轟炸與改建',''],['今日','國立台灣文學館','']])+
+ '<p class="tag" style="margin-top:1em">台南測候所</p>'+flow([['1898年','台南測候所建成','當時台灣六座測候所之一'],['建築機能','監測與辦公',''],['文化保存','國定古蹟','']])+
+ '<p class="tag" style="margin-top:1em">府中街與中正路：末廣町的夜間商業生活</p>'+flow([['日治末期','末廣町與銀座通','中正路形成連棟商店街'],['街道照明','霓虹與路燈',''],['街區串連','商店・劇院・市場','']]),src:NS},
+{nav:'新化',t:'新化：大目降到巴洛克街屋',imgs:[IL('n0240','新化歷史街區')],
+ meta:[['所在行政區','新化區（距台南市中心約20公里）'],['地點','新化老街：臺南市新化區中正路336–441號']],
+ body:flow([['舊地名','大目降','台南東側淺山鄉鎮的交通樞紐'],['日治時期','新化郡商業中心',''],['街屋景觀','連棟巴洛克立面','以商業街屋認識山麓聚落']]),src:NS},
+{nav:'麻豆與鹽水',t:'麻豆與鹽水：港口、商街與信仰的雙城連結',imgs:[IL('n0250','麻豆與鹽水歷史街區')],
+ meta:[['地點','月津港親水公園：臺南市鹽水區橋南街4號；鹽水武廟；麻豆代天府']],
+ body:cards([['鹽水','月津港','倒風內海的重要港口，連結米糖與百貨貿易'],['麻豆','交通與商街','連結下營、官田、六甲與府城'],['信仰','麻豆代天府','五王信仰的重要廟宇']])+
+ '<p class="tag" style="margin-top:1em">歷史脈絡</p>'+flow([['明清','月津港商貿',''],['日治時期','麻豆街區發展',''],['今日','民俗信仰與慶典','']]),src:NS}
+]};
+
+const SEASONS={name:'四季節令',sub:'台南一年的祭典與節慶',cover:'n0300',kind:'deck',timeline:true,slides:[
+{nav:'春・鹽水蜂炮',yr:'春季・農曆正月十四至十五',t:'鹽水蜂炮：元宵的蜂炮與祈福',imgs:[IL('n0310','春季：蜂炮與光影交織，神明的大型嘉年華')],
+ meta:[['地點','鹽水武廟：臺南市鹽水區武廟路87號']],
+ body:flow([['農曆正月14–15','鹽水武廟起駕','神轎展開遶境'],['遶境過程','蜂炮交織','以炮蜂炮表達驅邪祈福'],['參與準備','完整防護裝備','安全帽、護目鏡與厚重衣物']]),src:NS},
+{nav:'春・月津港燈節',yr:'春季・約1月至3月',t:'月津港燈節：歷史水域化身水上美術館',imgs:[IL('n0310','春季')],
+ meta:[['地點','月津港親水公園：臺南市鹽水區橋南街4號']],
+ body:cards([['約1–3月','月津港水域','以當代光影藝術重新觀看小鎮'],['展覽形式','藝術・巷弄・超新星','不同展區串連水岸與街巷'],['夜間體驗','17:30–23:00','常見點燈時段']]),src:NS},
+{nav:'春・府城刈香',yr:'春季・不定期',t:'府城頂級刈香：刈香的信仰與陣頭',imgs:[IL('n0310','春季'),{k:'wangchuan',c:'西港慶安宮王船'}],
+ meta:[['地點','西港慶安宮（臺南市西港區慶安路32號）、學甲慈濟宮、佳里金唐殿、麻豆代天府']],
+ body:flow([['科期','三年或四年一科','各廟宇日期不同'],['遶境','八家將與官將首','傳統陣頭參與大型廟會'],['儀式','燒王船','刈香結束儀式']]),src:NS},
+{nav:'夏・龍舟競渡',yr:'夏季・農曆端午節',t:'臺南市國際龍舟錦標賽',imgs:[IL('n0320','夏季：運河競渡，全台唯一的成年禮'),{k:'dragon',c:'運河開通划龍船'}],
+ meta:[['地點','安平港及運河周邊（臺南市安平區安億路）']],
+ body:flow([['農曆端午','台南運河','承接水上運輸文化的龍舟活動'],['下午至夜間','夜間龍舟競渡','常見競賽時段為16:00–22:00'],['運河兩岸','燈火與表演','結合市集與火舞等體驗']]),src:NS},
+{nav:'夏・做十六歲',yr:'夏季・農曆七月初七',t:'做十六歲成年禮：由少年走向成人的儀式',imgs:[IL('n0320','夏季'),{k:'qi1',c:'台南七娘媽亭'}],
+ meta:[['地點','開隆宮：臺南市中西區中山路79巷56號']],
+ body:flow([['農曆七月初七','滿16歲的青少年','參與成年禮'],['祭拜','七娘媽','感謝兒童守護神'],['核心儀式','鑽七娘媽亭','象徵長大成人與承擔責任']]),src:NS},
+{nav:'夏・將軍吼',yr:'夏季・7月至8月',t:'將軍吼夏日音樂節：海港的夏日體驗',imgs:[IL('n0320','夏季')],
+ meta:[['地點','將軍漁港：臺南市將軍區平沙里156號']],
+ body:cards([['聽覺','音樂演出','海線音樂盛事'],['視覺','煙火秀','港灣夜色中的煙火'],['味覺','沿海美食','結合虱目魚等在地飲食']]),src:NS},
+{nav:'秋・關子嶺',yr:'秋季・9月至11月',t:'關子嶺溫泉美食節：山城溫泉與火王爺夜巡',imgs:[IL('n0330','秋季：泥漿溫泉聖典與孔廟祭孔大典')],
+ meta:[['地點','關子嶺風景區（泥漿溫泉）：臺南市白河區關嶺里28-3號']],
+ body:flow([['9–11月','關子嶺','泥漿溫泉與山城飲食文化'],['國華夜巡','火王爺花燈神轎','民眾著祭典短褂夜巡祈福'],['文化體驗','和風與在地信仰','溫泉、節慶與美食交融']]),src:NS},
+{nav:'秋・祭孔',yr:'秋季・9月28日',t:'台南孔廟祭孔大典：教師節的祭孔古禮',imgs:[IL('n0330','秋季')],
+ meta:[['地點','臺南孔子廟：臺南市中西區南門路2號']],
+ body:flow([['9月28日','清晨祭孔','於台南孔廟依古禮舉行'],['典禮中','六佾舞','六排六列的傳統祭祀舞蹈'],['典禮後','拔智慧毛','學子與家長祈求聰慧']]),src:NS},
+{nav:'秋・平安鹽祭',yr:'秋季・約10月至11月',t:'鯤鯓王平安鹽祭：鹽業文化與王爺信仰交會',imgs:[IL('n0330','秋季')],
+ meta:[['地點','南鯤鯓代天府：臺南市北門區鯤江村976號']],
+ body:cards([['產業','曬鹽文化','西南沿海的鹽業記憶'],['信仰','王爺信仰','南鯤鯓代天府的祈福活動'],['參與','平安鹽袋','年度祈福與民眾參與']]),src:NS},
+{nav:'冬・井仔腳',yr:'冬季・12月31日',t:'北門井仔腳送夕陽：在鹽田送走一年最後的夕陽',imgs:[IL('n0340','冬季：跨年送夕陽與魔幻山林藝術')],
+ meta:[['地點','井仔腳瓦盤鹽田：臺南市北門區永華里井仔腳興安宮旁']],
+ body:flow([['12月31日','井仔腳瓦盤鹽田','聚集鹽田畔迎接夕照'],['日落時分','金色倒影','弦樂、鼓聲與鹽田景觀交織'],['歲末心情','回顧與期許','讓傳統鹽業文化連結今日生活']]),src:NS},
+{nav:'冬・龍崎光節',yr:'冬季・12月至次年3月',t:'龍崎光節：空山祭',imgs:[IL('n0340','冬季')],
+ meta:[['地點','虎形山公園：臺南市龍崎區崎頂里龍崎國小旁']],
+ body:cards([['自然','虎形山公園','龍崎區的山林地景'],['創作','光影裝置','藝術家以當代創作點亮夜間景觀'],['體驗','生命與土地','在山林中觀看魔幻寓言']]),src:NS},
+{nav:'冬・普濟殿燈會',yr:'冬季・農曆年前至元宵',t:'普濟殿燈會：一條由市民共同完成的燈籠隧道',imgs:[IL('n0340','冬季')],
+ meta:[['地點','普濟殿：臺南市中西區普濟街79號']],
+ body:flow([['創作','市民與學童手繪','社區一起製作彩色燈籠'],['布置','普濟殿與周邊街廓','上千盞燈籠串連廟埕巷弄'],['農曆年前至元宵','府城年味','感受傳統年節與庶民美學']])+'<p class="q">鄭道聰講座中亦提及普濟殿：嘉慶二十四年〈普濟殿重興碑記〉載有「前埔蔡妥司捐艮十六元」。</p>',src:NS}
+]};
+
+const NATURE={name:'台江自然生態',sub:'黑琵、紅樹林與濕地',cover:'n0410',kind:'deck',slides:[
+{nav:'黑琵旅程',t:'黑面琵鷺的冬日之約',imgs:[IL('n0410','黑面琵鷺的冬日之約')],
+ meta:[['地點','黑面琵鷺保護區：臺南市七股區十份里海埔47號；七股潟湖']],
+ body:'<p class="tag">黑面琵鷺的年度旅程（循環往復）</p>'+flow([['秋季','南下遷徙','從朝鮮半島與中國東北部遠道而來'],['10月至隔年3月','台江度冬','在濕地度過冬季'],['春季','季節轉換','候鳥的年度循環持續展開']]),src:NS},
+{nav:'魚塭食堂',t:'生態友善養殖：魚塭如何成為候鳥的食堂',imgs:[IL('n0410','黑面琵鷺的冬日之約')],
+ body:flow([['清明','放養魚苗','淺坪式虱目魚養殖開始'],['秋冬','養殖收成','漁民收成後降低水位'],['度冬季','留下雜魚','不驅趕鳥類，提供覓食資源']])+
+ '<p class="tag" style="margin-top:1em">保育意義：人與候鳥共享濕地</p>'+cards([['棲地','台江濕地','提供度冬空間'],['社區','友善共生','漁民與鳥類共享資源'],['保育','國際連結','展現人與自然和諧共生的可能']]),src:NS},
+{nav:'鳥類夥伴',t:'冬季與過境的鳥類夥伴',imgs:[IL('n0410','黑面琵鷺的冬日之約'),IL('n0400','自然環境與生態')],
+ body:cards([['泥灘','鷸鴴科鳥類','紅胸濱鷸、彎嘴濱鷸、金斑鴴'],['水域','鷗與燕鷗','紅嘴鷗、裡海燕鷗、黑腹燕鷗'],['春秋','過境鳥群','春秋常見大量鷸鴴科鳥類過境']]),src:NS},
+{nav:'綠色隧道',t:'綠色隧道的紅樹林秘境',imgs:[IL('n0420','綠色隧道的紅樹林秘境')],
+ meta:[['地點','四草綠色隧道：臺南市安南區大眾路（四草大眾廟旁）']],
+ body:cards([['入口地標','四草大眾廟','隧道位於廟後方水道'],['景觀主角','紅樹林水道','沿著水面感受樹冠與倒影']])+
+ '<p class="tag" style="margin-top:1em">運河如何成為紅樹林秘境</p>'+flow([['清代','開鑿運河','全長約800公尺的河道'],['日治時期','水運角色轉變',''],['百年生長','紅樹林形成','']])+
+ '<p class="tag" style="margin-top:1em">天使之眼的光影組成</p>'+flow([['上方','交錯樹冠','陽光穿透樹葉灑入水道'],['下方','水面倒影','樹幹與倒影互相呼應'],['觀看','唇形意象','交織成被稱為天使之眼的景觀']]),src:NS},
+{nav:'紅樹林物種',t:'四種紅樹林的辨識線索',imgs:[IL('n0420','綠色隧道的紅樹林秘境')],
+ body:cards([['海茄苳','數量最多','耐鹽性強，樹幹粗壯'],['欖李','樹形優美','耐鹽性強'],['五梨跤','樹幹細長','分布於河道邊緣'],['水筆仔','適應力強','新近引入的物種']])+
+ '<p class="tag" style="margin-top:1em">保護措施</p>'+flow([['1988年（民國77年）','規劃為一級保護區',''],['保護行動','禁止砍伐與破壞','']]),src:NS},
+{nav:'濕地生物',t:'濕地上的生命律動',imgs:[IL('n0430','濕地上的生命律動')],
+ meta:[['地點','四草大眾廟周邊、黑面琵鷺保護區']],
+ body:'<p class="tag">彈塗魚（俗稱泥猴、石貼仔）</p>'+cards([['體長','約6–8公分','灰褐色或綠色的身體'],['移動','發達胸鰭','能在泥灘上跳躍行走'],['食物','微生物與有機物','連結泥灘底層的食物資源']])+
+ '<p class="tag" style="margin-top:1em">招潮蟹：一天隨潮汐轉動</p>'+flow([['漲潮','躲入洞穴','因應水位上升'],['退潮','出洞覓食','在露出的泥灘上活動'],['溝通','揮動大螯','雄蟹用於求偶與領地爭奪']])+
+ '<p class="tag" style="margin-top:1em">大白鷺</p>'+cards([['外型','全身白色','體型較小白鷺大'],['覓食','魚・蝦・蟹','在淺水區尋找食物'],['季節','全年可見','台江地區冬季數量增加']]),src:NS},
+{nav:'濕地再造',t:'內海、濕地與生命的接續',imgs:[IL('n0400','自然環境與生態'),{k:'m1629',c:'荷蘭人所測繪大員一帶海圖，1629年'}],
+ body:flow([['過去','廣闊內海','海陸隨自然條件變化'],['演變','沙洲與濕地','水陸交界逐步形成'],['今日','生命的搖籃','提供多樣生物的生活空間']])+P(`從古地圖上沙洲環抱的「內海仔」，到今天的四草、七股濕地，台江的水陸變化仍在延續。`),src:NS}
+]};
+
+const YIDIAN={name:'逸點亦旅',sub:'北線尾旁，與自然共生',cover:'n0140',kind:'deck',slides:[
+{nav:'地理位置',t:'看懂北線尾的地理關係',imgs:[IL('n0140','逸點亦旅：與自然共生的新地標')],
+ meta:[['周邊地標','四草大眾廟（臺南市安南區大眾路360號）、鹿耳門天后宮、安平古堡']],
+ body:flow([['歷史地形','北線尾沙洲','位於古台江內海南側'],['今日環境','濕地交界','四草一帶的海岸與濕地景觀'],['文化連結','鄰近安平與鹿耳門','在海岸地標之間認識台江']]),src:NS},
+{nav:'歷史背景',t:'從歷史記憶走向自然共生',imgs:[IL('n0140','逸點亦旅'),{k:'battle2',c:'鄭荷之戰版畫（局部）'}],
+ body:flow([['昔日','北線尾古戰場','鄭成功與荷蘭人交戰的歷史場域'],['數百年演變','沙洲與濕地交界',''],['今日','逸點亦旅','']]),src:NS},
+{nav:'設計理念',t:'建築與自然共同構成村落',imgs:[IL('n0140','逸點亦旅')],
+ body:cards([['建築','村落式配置','建築如村落自然生長'],['水道','保留自然律動','與濕地、紅樹林融為一體'],['生態','低密度開發','維護台江國家公園旁的在地生態']]),src:NS},
+{nav:'品牌特色',t:'三種品牌感受',imgs:[IL('n0140','逸點亦旅')],
+ body:cards([['語氣','簡潔與詩意','保持呼吸感與錯落有致的斷句'],['步調','慢下來','放鬆身心，感受時間與自然'],['景觀','不完美的平衡','建築與自然和諧共生']]),src:NS},
+{nav:'文化使命',t:'文化記憶的傳承',imgs:[IL('n0140','逸點亦旅')],
+ body:flow([['回望','四百年台江','見證內海的滄桑變遷'],['共生','人與自然','展現和諧共生的可能'],['延續','北線尾記憶','保存並傳承古戰場歷史']]),src:NS}
+]};
+
+
+const TOPICS=[MAPS,DUTCH,KOXINGA,STREET,PORTS,SAYINGS,POEMS,FOLK,DISTRICTS,SEASONS,NATURE,YIDIAN];
+const NUM=['壹','貳','參','肆','伍','陸','柒','捌','玖','拾','拾壹','拾貳'];
 const $=id=>document.getElementById(id);
 
 
 /* ---------- home ---------- */
 $('hbg').style.backgroundImage='url('+IMM('m1644c')+')';
-$('tiles').innerHTML=TOPICS.map((t,i)=>'<button class="tile" data-i="'+i+'"><img src="'+IMT(t.cover)+'" alt=""><div><b>'+t.name+'</b><span>'+t.sub+'</span></div><i>'+'壹貳參肆伍陸柒捌'[i]+'</i></button>').join('');
+$('tiles').innerHTML=TOPICS.map((t,i)=>(i===0?'<div class="tgrp">台江內海的歷史人文・鄭道聰講座</div>':i===8?'<div class="tgrp">延伸探索・台南的街區、節令與自然</div>':'')+'<button class="tile" data-i="'+i+'"><img src="'+IMT(t.cover)+'" alt=""><div><b>'+t.name+'</b><span>'+t.sub+'</span></div><i>'+NUM[i]+'</i></button>').join('');
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openTopic(+b.dataset.i)});
 $('aboutBtn').onclick=()=>$('about').hidden=false;
 $('aboutX').onclick=()=>$('about').hidden=true;
@@ -538,7 +702,7 @@ function renderDeck(t,body,chips){
     const ms=e.target.closest('.mstage');
     if(ms){const s=t.slides[+ms.dataset.s];openLB(s.imgs,+ms.dataset.j);return}
     const pb=e.target.closest('[data-port]');
-    if(pb){const box=pb.closest('.note');box.querySelectorAll('[data-port]').forEach(b=>b.classList.toggle('on',b===pb));box.querySelector('.pinfo').innerHTML=PORTINFO[+pb.dataset.port]}
+    if(pb){const box=pb.closest('.note');box.querySelectorAll('[data-port]').forEach(b=>b.classList.toggle('on',b===pb));box.querySelector('.pinfo').innerHTML=(pb.dataset.set?PICK[pb.dataset.set]:PORTINFO)[+pb.dataset.port]}
   };
   tr.scrollLeft=0;mark();
 }
