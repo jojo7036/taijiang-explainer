@@ -48,7 +48,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
 .tile b{display:block;font:700 1.12em/1.25 var(--serif)}
 .tile span{display:block;font-size:.78em;line-height:1.4;color:var(--ink2);margin-top:.2em}
-.tgrp{grid-column:1/-1;font:700 .85em/1.2 var(--serif);color:var(--gold);letter-spacing:.06em;margin-top:.3em}
+.tcol{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px);min-width:0}
+.tgrp{font:500 .78em/1.3 var(--sans);color:#cdbf9f;margin-bottom:.1em}.tgrp b{display:block;font:900 1.45em/1.2 var(--serif);color:var(--gold);letter-spacing:.08em}
+.tgrp.ap{margin-top:.6em}.tgrp.ap b{font-size:1.1em}
+.tile[data-i="0"]{outline:3px solid var(--gold);outline-offset:2px}
 .cards.flow .card{border-top-color:var(--seal)}
 .tile i{position:absolute;top:.5em;right:.7em;font:700 .7em/1 var(--serif);font-style:normal;color:var(--seal)}
 .hfoot{display:flex;justify-content:space-between;align-items:center;gap:1em;margin-top:1em;font-size:.78em;color:#bfb293;flex-wrap:wrap}
@@ -302,7 +305,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
       <p>台江內海、運河與台南的歷史人文</p>
       <div class="by">內容整理自鄭道聰先生講座簡報與台江文化館展板</div>
     </div>
-    <div class="feat" id="feat"></div></div>
+    </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
       <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」</span>
@@ -331,7 +334,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   <h3>關於本展</h3>
   <p>本互動說明內容整理自鄭道聰先生兩場講座之簡報：</p>
   <ul><li>〈台灣之門──談台江內海的歷史人文〉（2026年5月6日）</li><li>〈台江內海、運河與台南〉（2026年9月8日）</li></ul>
-  <p>「延伸探索」各主題，以及標示為（插畫）的圖片與標示「走進台江的風景」的段落，取自館方提供的「走進台江的風景」互動畫面素材。</p>
+  <p>主題分為台江歷史、台江文化、地理地貌、生態四大類；不在台江範圍的大台南街區與節慶收在「附錄」。</p>
+  <p>「台江自然生態」「附錄」及部分節令頁，以及標示為（插畫）的圖片與標示「走進台江的風景」的段落，取自館方提供的「走進台江的風景」互動畫面素材。</p>
   <p>「鄭荷時代的台江」主題，以及標示「展板翻拍」的圖片，取自台江文化館「走過台江四百年」常設展展板，原圖來源依展板所載標示。</p>
   <p>文字以講座原文為本，略作分段整理；圖像館藏與來源依簡報所載標示，未標示者為講座使用圖片。</p>
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
@@ -1038,8 +1042,34 @@ TJ.slides.splice(2,0,
  {nav:'書頁原圖',yr:'原圖',t:'《歷史柔波》第13頁原圖',imgs:[{k:'bkpage',c:BK}],
   body:P(`用兩指放大，可以看清楚四張圖的圖例，以及曾文溪在 1823、1871、1904、1911、1928 年前後的河道。上一頁的動畫，曾文溪改道的順序就是依這張圖繪製。`),src:BK});}
 
+/* ===== 依 JO 要求重新分類：台江歷史／台江文化／地理地貌／生態（＋附錄） ===== */
+const take=(t,navs)=>navs.map(n=>{const i=t.slides.findIndex(s=>s.nav===n);return i<0?null:t.slides.splice(i,1)[0]}).filter(Boolean);
+/* 地理地貌：從「鄭荷時代的台江」移出地貌相關頁 */
+const GEO={name:'台江地貌變遷',sub:'從海灣、內海到陸地',cover:'cs17',kind:'deck',slides:take(TJ,['地貌演進動畫','書頁對照','書頁原圖','海岸滑桿'])};
+GEO.slides.forEach(s=>{if(s.body)s.body=s.body.replace('上一頁的動畫','本主題第一頁的動畫')});
+GEO.quiz=[
+ Qz('約 6000 年前，今天的四草、安平一帶是什麼樣子？','還在海裡',['是一座山','是一片森林','已經是鹽田'],'當時海水直抵台南台地邊緣，安平、四草都還在海裡。'),
+ Qz('荷蘭人來的時候，北線尾是什麼？','環抱內海的沙洲',['一座高山','府城的大街','一條大河'],'北線尾是圍住台江內海的沙洲之一，鹿耳門港道就在它的北邊。'),
+ Qz('台江內海北半部在哪一年大風雨後迅速陸浮？','1823 年',['1624 年','1661 年','1926 年'],'道光三年（1823）大風雨，曾文溪改道注入台江，北半部迅速浮覆成陸。'),
+ Qz('1928 年以後，曾文溪為什麼不再四處改道？','築堤固定了河道',['河水乾掉了','改成地下水道','被填平了'],'1928 年起築堤固定河道，曾文溪從今天的位置出海。')];
+/* 歷史：安平相關頁併入「大員」 */
+DUTCH.slides.push(...take(DISTRICTS,['安平','安平古堡']));
+/* 文化：台江一帶的節令併入港區民俗；其餘重複的頁面不再收錄 */
+FOLK.sub='七娘媽、王船、刈香與燈會';
+FOLK.slides.push(...take(SEASONS,['春・府城刈香','冬・普濟殿燈會']));
+take(SEASONS,['夏・龍舟競渡','夏・做十六歲']); /* 港區民俗已有「扒龍船」「做十六歲」 */
+FOLK.quiz.push(Qz('台江北岸西港的刈香，最後用什麼儀式結束？','燒王船',['放天燈','搶孤','蜂炮'],'刈香三年或四年一科，以燒王船作為結束儀式。'));
+/* 附錄：不在台江範圍的大台南延伸內容 */
+const APPX={name:'附錄：大台南延伸',sub:'府城街區與各地節慶（非台江範圍）',cover:'n0300',kind:'deck',slides:[...DISTRICTS.slides,...SEASONS.slides],
+ quiz:[...(DISTRICTS.quiz||[]),...(SEASONS.quiz||[])]};
+const GROUPS=[
+ ['台江歷史','明末荷鄭為主・北線尾周邊',[TJ,DUTCH,KOXINGA,PORTS]],
+ ['台江文化','民俗、俗語、詩詞與市井',[FOLK,SAYINGS,POEMS,STREET]],
+ ['地理地貌','內海如何變成陸地',[GEO,MAPS]],
+ ['生態','濕地裡的生命',[NATURE]]];
 
-const TOPICS=[TJ,MAPS,DUTCH,KOXINGA,STREET,PORTS,SAYINGS,POEMS,FOLK,DISTRICTS,SEASONS,NATURE];
+
+const TOPICS=[...GROUPS.flatMap(g=>g[2]),APPX];
 const NUM=['壹','貳','參','肆','伍','陸','柒','捌','玖','拾','拾壹','拾貳','拾參'];
 const $=id=>document.getElementById(id);
 const SRC=k=>'data-k="'+k+'" src="'+IMM(k)+'"'+(IMM(k)!==IML(k)?' srcset="'+IMM(k)+' 1000w, '+IML(k)+' 1900w" sizes="100vw"':'');
@@ -1047,9 +1077,10 @@ const SRC=k=>'data-k="'+k+'" src="'+IMM(k)+'"'+(IMM(k)!==IML(k)?' srcset="'+IMM(
 /* ---------- home ---------- */
 $('hbg').style.backgroundImage='url('+IMM('m1644c')+')';
 const tileH=(t,i)=>'<button class="tile" data-i="'+i+'"><img src="'+IMT(t.cover)+'" alt=""><div><b>'+t.name+'</b><span>'+t.sub+'</span></div><i>'+NUM[i]+'</i></button>';
-$('feat').innerHTML='<div class="tgrp">從北線尾看台江・台江文化館展板</div>'+tileH(TOPICS[0],0);
-$('feat').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openTopic(+b.dataset.i)});
-$('tiles').innerHTML=TOPICS.map((t,i)=>i===0?'':((i===1?'<div class="tgrp">台江內海的歷史人文・鄭道聰講座</div>':i===9?'<div class="tgrp">延伸探索・台南的街區、節令與自然</div>':'')+tileH(t,i))).join('');
+{let n=0;const col=g=>'<div class="tcol"><div class="tgrp"><b>'+g[0]+'</b>'+g[1]+'</div>'+g[2].map(x=>tileH(x,n++)).join('')+'</div>';
+ const cols=GROUPS.map(col);n=TOPICS.length-1;
+ cols[3]=cols[3].replace(/<\/div>$/,'<div class="tgrp ap"><b>附錄</b>非台江範圍的延伸內容</div>'+tileH(APPX,n)+'</div>');
+ $('tiles').innerHTML=cols.join('');}
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openTopic(+b.dataset.i)});
 $('aboutBtn').onclick=()=>$('about').hidden=false;
 $('aboutX').onclick=()=>$('about').hidden=true;
