@@ -67,15 +67,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .slide.noimg .note{position:static;width:100%;max-width:1200px;max-height:100%}
 .mstage{position:absolute;inset:0;right:calc(var(--nw) + var(--ar));background:#081822;overflow:hidden;transition:right .4s ease}
 .slide.full .mstage{right:0}
-.mstage>img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;animation:kb 18s ease-out both}
-.mstage>img.fit{object-fit:contain;animation:none}
-.mstage>img.small{left:50%;top:50%;width:auto;height:auto;transform:translate(-50%,-50%);object-fit:contain;animation:none;box-shadow:0 10px 40px rgba(0,0,0,.6);border-radius:6px}
+.mstage>img{position:absolute;left:50%;top:50%;max-width:none;transform-origin:50% 50%;display:block}
+.mstage{touch-action:none;cursor:grab}
+.mstage.drag>img{will-change:transform}
+.mstage.ease>img{transition:transform .3s ease}
 .mstage::before{content:"";position:absolute;inset:-60px;background:var(--bg) center/cover;filter:blur(30px) brightness(.45) saturate(1.1);opacity:0;transition:opacity .3s}
 .mstage.lb::before{opacity:1}
-.mstage>img.pan{object-fit:cover;animation:pan 16s ease-in-out .8s infinite alternate;will-change:transform}
-@keyframes pan{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
-@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.mstage>img,.mstage>img.pan{animation:none}}
+.zctl{position:absolute;z-index:2;top:var(--pad);right:12px;display:flex;gap:8px}
+.zctl button{min-width:64px;min-height:56px;padding:0 .9em;border-radius:12px;background:rgba(13,34,48,.85);color:var(--paper);font:700 .9em var(--serif);border:1px solid rgba(243,232,207,.3)}
+.zctl button:active{background:var(--teal)}
+.zctl .zall{background:var(--seal);color:#fff4e0;border-color:transparent}
+.ghint{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(13,34,48,.82);color:var(--paper);border-radius:14px;padding:.6em 1.1em;font-size:.85em;text-align:center;pointer-events:none;animation:fadeo 4s 2.5s forwards}
 .mover{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:3.2em 1.2em var(--pad) var(--ar);background:linear-gradient(rgba(8,24,34,0),rgba(8,24,34,.88));pointer-events:none}
 .mcap{font-size:.85em;color:#fff4e0;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:.5em;pointer-events:auto}
@@ -90,7 +92,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .ntog::before{content:"▶";writing-mode:horizontal-tb;color:var(--seal);font-size:.9em}
 .slide.full .ntog{right:var(--ar)}
 .slide.full .ntog::before{content:"◀"}
-.tapme{position:absolute;left:var(--ar);top:var(--pad);background:rgba(13,34,48,.8);color:var(--paper);border-radius:999px;padding:.3em .9em;font-size:.78em;pointer-events:none;animation:fadeo 5s 2s forwards}
+.tapme{position:absolute;z-index:2;left:var(--ar);top:var(--pad);background:rgba(13,34,48,.8);color:var(--paper);border-radius:999px;padding:.3em .9em;font-size:.78em;pointer-events:none;animation:fadeo 5s 2s forwards}
 @keyframes fadeo{to{opacity:0}}
 .note{background:var(--paper);color:var(--ink);border-radius:12px;padding:clamp(16px,1.6vw,34px) clamp(18px,1.8vw,38px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;box-shadow:inset 0 0 0 1px rgba(90,70,48,.15),0 10px 30px rgba(0,0,0,.25);background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%)}
 .note .yr{display:inline-block;background:var(--seal);color:#fff4e0;font:700 .9em/1 var(--serif);padding:.45em .8em;border-radius:6px;letter-spacing:.06em}
@@ -220,6 +222,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
  .mstage{position:relative;right:0!important;height:min(50vh,62vw);min-height:220px}
  .slide>.note{position:static;width:auto;margin:12px 16px;transform:none!important;opacity:1!important;pointer-events:auto!important;overflow:visible}
  .ntog,.tapme{display:none}
+ .zctl{top:8px;right:8px;gap:6px}.zctl button{min-width:48px;min-height:48px;font-size:.8em;padding:0 .6em}
  .mover{padding-left:16px}
  .qopts{grid-template-columns:1fr}
  .qopts.qimg{grid-template-columns:1fr 1fr}
@@ -243,7 +246,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 輕觸圖片可收合說明 · 每個主題都有「考考你」</span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」</span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -741,23 +744,59 @@ $('quizBtn').onclick=()=>cur&&startQuiz(cur);
 function goHome(){$('topic').hidden=true;$('home').hidden=false;$('quiz').hidden=true;$('about').hidden=true;cur=null}
 
 /* ---------- full-bleed image fitting ---------- */
-function fitImg(img){
-  const st=img.parentElement,W=st.clientWidth,H=st.clientHeight,w=img.naturalWidth,h=img.naturalHeight;
-  if(!w||!W||!H)return;
-  const r=(w/h)/(W/H),cover=Math.max(W/w,H/h),cont=Math.min(W/w,H/h);
-  img.classList.remove('fit','small','pan');['max-width','max-height','width','height','--dx','--dy','animation-duration'].forEach(p=>img.style.removeProperty(p));
+/* each image: drag to pan, pinch / wheel / double-tap to zoom, 全圖 = whole picture */
+function geo(img){const st=img.parentElement,W=st.clientWidth,H=st.clientHeight,w=img.naturalWidth,h=img.naturalHeight;
+  const cover=Math.max(W/w,H/h),cont=Math.min(W/w,H/h);return{st,W,H,w,h,cover,cont,fill:Math.min(cover,3),min:Math.min(cont,cover,3),max:Math.max(cover,cont)*4}}
+function draw(img){const v=img._v;if(!v)return;const g=v.g;
+  const sw=g.w*v.s,sh=g.h*v.s;const mx=Math.max(0,(sw-g.W)/2),my=Math.max(0,(sh-g.H)/2);
+  v.x=Math.max(-mx,Math.min(mx,v.x));v.y=Math.max(-my,Math.min(my,v.y));
+  img.style.transform='translate(-50%,-50%) translate('+v.x+'px,'+v.y+'px) scale('+v.s+')';
+  g.st.classList.toggle('lb',sw<g.W-2||sh<g.H-2);
+  const b=g.st.querySelector('.zall');if(b)b.textContent=v.s<=g.min*1.01?'滿版':'全圖'}
+function fitImg(img,whole){
+  const st=img.parentElement;if(!img.naturalWidth||!st.clientWidth)return;
   if(img.dataset.k)st.style.setProperty('--bg','url('+IMT(img.dataset.k)+')');
-  let mode='fit';
-  if(cover>3.2)mode=cont>2.2?'small':'fit';               /* tiny crops: show sharp, not blown up */
-  else if(r>.86&&r<1.17)mode='cover';                      /* same shape: fill edge to edge */
-  else if(r>=1.17&&r<3.6)mode='panx';                      /* wider than the screen: fill and glide sideways */
-  else if(r<=.86&&r>.3)mode='pany';                        /* taller: fill and glide up and down */
-  st.classList.toggle('lb',mode==='fit'||mode==='small');
-  if(mode==='small'){const s=Math.min(W*.9/w,H*.8/h,3);img.classList.add('small');img.style.width=w*s+'px';img.style.height=h*s+'px'}
-  else if(mode==='fit')img.classList.add('fit');
-  else if(mode==='panx'){const iw=H*w/h;img.classList.add('pan');img.style.width=iw+'px';img.style.height=H+'px';img.style.setProperty('--dx',(W-iw)+'px');img.style.setProperty('--dy','0px');img.style.animationDuration=Math.max(8,(iw-W)/40)+'s'}
-  else if(mode==='pany'){const ih=W*h/w;img.classList.add('pan');img.style.width=W+'px';img.style.height=ih+'px';img.style.setProperty('--dx','0px');img.style.setProperty('--dy',(H-ih)+'px');img.style.animationDuration=Math.max(8,(ih-H)/40)+'s'}
+  const g=geo(img);img.style.width=g.w+'px';img.style.height=g.h+'px';
+  img._v={g,s:whole?g.min:g.fill,x:0,y:0};draw(img);
 }
+function zoomTo(img,ns,cx,cy){const v=img._v;if(!v)return;const g=v.g;ns=Math.max(g.min,Math.min(g.max,ns));
+  const px=cx-g.W/2,py=cy-g.H/2;v.x=px-(px-v.x)*ns/v.s;v.y=py-(py-v.y)*ns/v.s;v.s=ns;draw(img)}
+function easeDo(st,f){st.classList.add('ease');f();setTimeout(()=>st.classList.remove('ease'),320)}
+let G=null;  /* active gesture */
+document.addEventListener('pointerdown',e=>{
+  const st=e.target.closest('.mstage');if(!st||e.target.closest('button'))return;
+  const img=st.querySelector(':scope>img');if(!img||!img._v)return;
+  const r=st.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];
+  if(!G||G.st!==st)G={st,img,r,pts:new Map(),t0:Date.now(),p0:p,moved:0,x0:img._v.x,y0:img._v.y,s0:img._v.s};
+  try{st.setPointerCapture(e.pointerId)}catch(_){}
+  G.pts.set(e.pointerId,p);st.classList.add('drag');
+  if(G.pts.size===2){const[a,b]=[...G.pts.values()];G.pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,s:img._v.s};G.moved=99}
+  else{G.p0=p;G.x0=img._v.x;G.y0=img._v.y}
+});
+document.addEventListener('pointermove',e=>{
+  if(!G||!G.pts.has(e.pointerId))return;const p=[e.clientX-G.r.left,e.clientY-G.r.top];G.pts.set(e.pointerId,p);const v=G.img._v;
+  if(G.pinch&&G.pts.size===2){const[a,b]=[...G.pts.values()];zoomTo(G.img,G.pinch.s*Math.hypot(a[0]-b[0],a[1]-b[1])/G.pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2);return}
+  const dx=p[0]-G.p0[0],dy=p[1]-G.p0[1];G.moved=Math.max(G.moved,Math.hypot(dx,dy));G.dx=dx;
+  v.x=G.x0+dx;v.y=G.y0+dy;draw(G.img);
+});
+let lastTap=0,tapT=0;
+function endG(e){
+  if(!G||!G.pts.has(e.pointerId))return;G.pts.delete(e.pointerId);if(G.pts.size<2)G.pinch=null;
+  if(G.pts.size){const p=[...G.pts.values()][0];G.p0=p;G.x0=G.img._v.x;G.y0=G.img._v.y;return}
+  const g=G,v=g.img._v;g.st.classList.remove('drag');G=null;
+  if(g.moved<10&&Date.now()-g.t0<400){const now=Date.now();
+    if(now-lastTap<320){clearTimeout(tapT);lastTap=0;easeDo(g.st,()=>v.s>g.img._v.g.fill*1.3?fitImg(g.img):zoomTo(g.img,v.s*2.2,g.p0[0],g.p0[1]));return}
+    lastTap=now;const sl=g.st.closest('.slide');tapT=setTimeout(()=>{if(sl)toggleFull(sl)},330);return}
+  /* swipe past the picture's edge: go to the next / previous page */
+  const mx=Math.max(0,(v.g.w*v.s-v.g.W)/2);
+  if(g.moved>90&&Math.abs(g.dx)>90&&window.deckGo){if(g.dx<0&&v.x<=-mx+1&&g.x0<=-mx+1)deckGo(1);else if(g.dx>0&&v.x>=mx-1&&g.x0>=mx-1)deckGo(-1)}
+}
+document.addEventListener('pointerup',endG);document.addEventListener('pointercancel',endG);
+document.addEventListener('wheel',e=>{const st=e.target.closest('.mstage');if(!st)return;const img=st.querySelector(':scope>img');if(!img||!img._v)return;e.preventDefault();
+  const r=st.getBoundingClientRect();zoomTo(img,img._v.s*(e.deltaY<0?1.15:1/1.15),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+function zbtn(b){const st=b.closest('.mstage'),img=st.querySelector(':scope>img');if(!img||!img._v)return;const v=img._v;
+  easeDo(st,()=>{if(b.classList.contains('zall'))fitImg(img,v.s>v.g.min*1.01);else zoomTo(img,v.s*(b.dataset.z==='+'?1.6:1/1.6),v.g.W/2,v.g.H/2)})}
+const ZCTL='<div class="zctl"><button class="zall" aria-label="看全圖或滿版">全圖</button><button data-z="+" aria-label="放大">＋</button><button data-z="-" aria-label="縮小">－</button></div>';
 function hookImg(img){if(img.complete&&img.naturalWidth)fitImg(img);img.onload=()=>fitImg(img)}
 function refitIn(el){el.querySelectorAll('.mstage>img').forEach(fitImg)}
 addEventListener('resize',()=>{const b=$('tBody');if(b)refitIn(b)});
@@ -779,10 +818,10 @@ function openTopic(i){
 
 function stageHTML(s,si){
   const f=s.imgs[0];
-  return '<div class="mstage" data-s="'+si+'"><img loading="'+(si<2?'eager':'lazy')+'" decoding="async" '+SRC(f.k)+' alt="'+(f.c||'')+'">'+
+  return '<div class="mstage" data-s="'+si+'"><img loading="'+(si<2?'eager':'lazy')+'" decoding="async" '+SRC(f.k)+' alt="'+(f.c||'')+'">'+ZCTL+
    '<div class="mover"><div class="mcap">'+(f.c||'')+'</div>'+
    (s.imgs.length>1?'<div class="thumbs">'+s.imgs.map((m,j)=>'<button class="'+(j?'':'on')+'" data-s="'+si+'" data-j="'+j+'" aria-label="'+(m.c||'')+'"><img loading="lazy" decoding="async" src="'+IMT(m.k)+'" alt=""></button>').join('')+'</div>':'')+'</div></div>'+
-   '<button class="ntog" aria-label="收合或展開說明">說明</button>'+(si===0?'<span class="tapme">輕觸圖片可收起說明，看完整畫面</span>':'');
+   '<button class="ntog" aria-label="收合或展開說明">說明</button>'+(si===0?'<span class="tapme">手指拖曳看全圖・兩指放大・輕觸收起說明</span>':'');
 }
 function noteHTML(s){
   let h='<div class="note">';
@@ -797,7 +836,6 @@ function noteHTML(s){
 }
 function setStage(slide,k,c){
   const img=slide.querySelector('.mstage>img');img.removeAttribute('srcset');
-  img.style.animation='none';void img.offsetWidth;img.style.animation='';
   img.dataset.k=k;img.src=IMM(k);if(IMM(k)!==IML(k))img.srcset=IMM(k)+' 1000w, '+IML(k)+' 1900w';
   hookImg(img);slide.querySelector('.mcap').innerHTML=c||'';
 }
@@ -817,14 +855,15 @@ function renderDeck(t,body,chips){
     const sl=tr.children[i];if(sl){sl.querySelector('.note')?.scrollTo(0,0);sl.scrollTo?.(0,0);refitIn(sl)}};
   delete chips.dataset.ready;
   let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(mark,60)},{passive:true});
-  $('pv').onclick=()=>go(idx-1);$('nx').onclick=()=>go(idx+1);
+  $('pv').onclick=()=>go(idx-1);$('nx').onclick=()=>go(idx+1);window.deckGo=d=>go(idx+d);
   chips.onclick=e=>{const c=e.target.closest('.chip');if(c)go(+c.dataset.i)};
   tr.onclick=e=>{
     const slide=e.target.closest('.slide');
     const th=e.target.closest('.thumbs button');
     if(th){const s=t.slides[+th.dataset.s],j=+th.dataset.j;setStage(slide,s.imgs[j].k,s.imgs[j].c);
       slide.querySelectorAll('.thumbs button').forEach((b,k)=>b.classList.toggle('on',k===j));return}
-    if(e.target.closest('.ntog')||e.target.closest('.mstage')){toggleFull(slide);return}
+    const zb=e.target.closest('.zctl button');if(zb){zbtn(zb);return}
+    if(e.target.closest('.ntog')){toggleFull(slide);return}
     if(e.target.closest('.match'))return matchTap(e);
     if(e.target.closest('.mreset'))return matchReset(slide);
     const pb=e.target.closest('[data-port]');
@@ -850,11 +889,12 @@ function matchReset(slide){slide.querySelectorAll('.match button').forEach(b=>b.
 
 /* ---------- gallery: big stage + scene picker ---------- */
 function renderGallery(t,body,chips){
+  window.deckGo=null;
   chips.hidden=true;$('tCount').textContent=t.items.length+' 個場景';
   const all=t.items.map(it=>({k:it.k,c:'<b>'+it.t+'</b>　'+it.c})).concat(t.intro.maps);
   const f=all[0];
   body.innerHTML='<section class="slide" style="position:absolute;inset:0">'+
-   '<div class="mstage"><img decoding="async" '+SRC(f.k)+' alt=""><div class="mover"><div class="mcap">'+f.c+'</div></div></div>'+
+   '<div class="mstage"><img decoding="async" '+SRC(f.k)+' alt="">'+ZCTL+'<div class="mover"><div class="mcap">'+f.c+'</div></div></div>'+
    '<button class="ntog" aria-label="收合或展開說明">說明</button>'+
    noteHTML(t.intro).replace(/<\/div>$/,'<p class="gh">輕觸場景，在左邊大畫面觀看</p><div class="grid">'+
    all.map((it,i)=>'<button class="gi'+(i?'':' on')+'" data-i="'+i+'"><img loading="lazy" decoding="async" src="'+IMT(it.k)+'" alt=""><span>'+(i<t.items.length?t.items[i].t:'古地圖')+'</span></button>').join('')+'</div></div>')+'</section>';
@@ -862,9 +902,11 @@ function renderGallery(t,body,chips){
   sl.onclick=e=>{const g=e.target.closest('.gi');
     if(g){const it=all[+g.dataset.i];setStage(sl,it.k,it.c);sl.querySelectorAll('.gi').forEach(x=>x.classList.toggle('on',x===g));
       if(matchMedia('(max-width:900px),(orientation:portrait)').matches)sl.scrollTo({top:0,behavior:'smooth'});return}
-    if(e.target.closest('.ntog')||e.target.closest('.mstage'))toggleFull(sl)};
+    const zb=e.target.closest('.zctl button');if(zb){zbtn(zb);return}
+    if(e.target.closest('.ntog'))toggleFull(sl)};
 }
 function renderFlips(t,body,chips){
+  window.deckGo=null;
   chips.hidden=true;$('tCount').textContent='輕觸卡片看解答';
   body.innerHTML='<div class="flips" style="position:absolute;inset:0">'+t.items.map(it=>'<button class="flip"><div class="fin"><div class="face front"><div class="s">'+it.s+'</div><div class="h">輕觸翻面　這句話是什麼意思？</div></div><div class="face back"><b>'+it.s.replace(/<br>/g,'')+'</b><ul>'+it.m.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div></button>').join('')+'</div>';
   body.querySelector('.flips').onclick=e=>{const f=e.target.closest('.flip');if(f)f.classList.toggle('on')};
