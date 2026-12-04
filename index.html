@@ -383,7 +383,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/4 16:56</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/4 17:05</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -417,7 +417,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12040856",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12040905",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1341,6 +1341,32 @@ const FOLKX=(()=>{let l='<path d="M0 120Q400 190 800 130T1600 130" stroke="#3a26
  const boat=`<g transform="translate(470 800)"><path d="M0 20h320l20 -18l-10 30h-320z" fill="#2f7a4a"/><path d="M330 2q30 -30 50 -10q-10 20 -40 18z" fill="#d9a34a"/>${[40,90,140,190,240].map(x=>`<circle cx="${x}" cy="6" r="9" fill="#d9a77a"/><path d="M${x} 14l-18 24" stroke="#5a3a22" stroke-width="4"/>`).join('')}<circle cx="290" cy="0" r="12" fill="#b5301c"/></g>`;
  const flags=[600,660,720,780].map((x,i)=>`<g transform="translate(${x} ${700-i*4})"><path d="M0 0v-90" stroke="#3a2614" stroke-width="4"/><path d="M0 -90l46 14l-46 22z" fill="${['#b5301c','#f3c35b','#2c4f8a','#b5301c'][i]}"/></g>`).join('');
  return l+boat+flags})();
+
+/* ---- 場景：古地圖長廊（畫框內為原圖縮圖） ---- */
+const galS=ks=>{const W=250,H=170,pos=ks.map((k,i)=>{const r=i<8?0:1,c=r?i-8:i;return [70+c*(r?212:188)+(r?60:0),r?560:200,k]});
+ return `<rect width="1600" height="1000" fill="#3b2a1f"/><rect y="0" width="1600" height="900" fill="#5a3f2c"/><path d="M0 900h1600v100h-1600z" fill="#2b1d14"/>
+ ${[...Array(16)].map((_,i)=>`<rect x="${i*100}" y="0" width="2" height="900" fill="#4a3324"/>`).join('')}
+ <path d="M60 470H1540" stroke="#d9b46a" stroke-width="6"/><path d="M60 850H1540" stroke="#d9b46a" stroke-width="6"/>
+ ${pos.map(([x,y,k])=>`<g><rect x="${x-10}" y="${y-10}" width="${170+20}" height="${H+20}" fill="#c9a35a" stroke="#7a5a2b" stroke-width="4"/><image href="${IMT(k)}" x="${x}" y="${y}" width="170" height="${H}" preserveAspectRatio="xMidYMid slice"/></g>`).join('')}
+ <text x="800" y="960" text-anchor="middle" class="amside" style="fill:#f3e8cf;stroke:#2b1d14">輕觸畫框下的光點，看每張古地圖的故事</text><g class="aw-fx"></g>`};
+/* ---- 場景：魚塭與候鳥 ---- */
+const spoon=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${(f||1)*s} ${s})"><ellipse cx="0" cy="0" rx="34" ry="18" fill="#fbfbf6"/><path d="M22 -8q18 -40 30 -40q10 0 8 12" stroke="#fbfbf6" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M58 -36q22 4 34 18q-4 6 -12 2q-10 -10 -22 -12z" fill="#1d1d1d"/><circle cx="58" cy="-38" r="6" fill="#1d1d1d"/><path d="M-6 16l-4 30M8 16l4 30" stroke="#1d1d1d" stroke-width="3"/></g>`;
+const egret=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="26" ry="14" fill="#fff"/><path d="M18 -6q10 -36 22 -36" stroke="#fff" stroke-width="7" fill="none"/><path d="M40 -42l26 6l-26 2z" fill="#e8b33a"/><path d="M-4 12l-2 30M6 12l2 30" stroke="#2b2015" stroke-width="3"/></g>`;
+const SVG_BIRD=(()=>{let ponds='';[[80,520,420,180],[540,500,460,200],[1040,520,480,180]].forEach(([x,y,w,h])=>ponds+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#5aa3a8" stroke="#c9ab72" stroke-width="14"/>`);
+ return `<rect width="1600" height="1000" fill="url(#amSky)"/><path d="M0 420q200 -30 400 -10t400 -10t400 10t400 -10v600h-1600z" fill="#b7b88a"/>${ponds}
+ <path d="M0 760h1600v240h-1600z" fill="#9aa66e"/><path d="M640 520v-80h60v80" fill="#efe2c2" stroke="#8a6b3a" stroke-width="3"/><path d="M630 440l40 -30l40 30z" fill="#b5452e"/>
+ <g class="bd-fly">${[[300,170],[380,140],[460,180],[540,150],[620,190]].map(([x,y])=>`<path d="M${x} ${y}q20 -18 40 0q20 -18 40 0" stroke="#fbfbf6" stroke-width="6" fill="none"/>`).join('')}</g>
+ ${spoon(700,600,1,-1)}${spoon(800,620,1)}${spoon(880,590,.9,-1)}${spoon(960,630,1)}${spoon(760,660,.9)}${egret(1200,600,1)}${egret(1320,630,.9)}${egret(250,620,.9)}
+ ${lbl(300,800,'魚塭')}${lbl(820,800,'淺坪魚塭（冬季放水）')}${lbl(1300,800,'魚塭')}${lbl(800,260,'從北方飛來過冬')}<g class="aw-fx"></g>`})();
+/* ---- 場景：紅樹林與濕地 ---- */
+const mangrove=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 0q10 -40 30 -60q20 20 30 60M-14 0q6 -30 14 -60M14 0q-6 -30 -14 -60" stroke="#6b4a2a" stroke-width="5" fill="none"/><ellipse cx="0" cy="-90" rx="70" ry="50" fill="#3f7a3a"/><ellipse cx="-30" cy="-110" rx="40" ry="30" fill="#4f8f45"/><ellipse cx="34" cy="-104" rx="40" ry="30" fill="#4f8f45"/></g>`;
+const SVG_MG=(()=>{let tr='';for(let x=-40;x<1700;x+=150)tr+=mangrove(x,520,1.3);let tr2='';[40,200,1300,1480].forEach(x=>tr2+=mangrove(x,690,1.1));
+ return `<rect width="1600" height="1000" fill="url(#amSky)"/>${tr}<rect y="520" width="1600" height="120" fill="#4f8f8c"/>
+ <g transform="translate(620 560)"><path d="M0 30h260l-24 26h-212z" fill="#7a4a2a"/>${man(80,30,'#d9442e','cap',1,.55)}${man(150,30,'#2c4f8a','cap',1,.55)}${man(220,30,'#f3c35b','none',-1,.55)}</g>
+ ${tr2}<path d="M0 640h1600v360h-1600z" fill="#8a7a5a"/><path d="M0 700q400 30 800 0t800 10" stroke="#6f6248" stroke-width="10" fill="none"/>
+ <g class="mg-crab" transform="translate(420 820)"><ellipse rx="34" ry="20" fill="#d9442e"/><path d="M30 -6q34 -30 50 -10q-10 14 -40 16z" fill="#f3c35b"/><path d="M-30 -6q-14 -16 -22 -4" stroke="#d9442e" stroke-width="7" fill="none"/>${[-20,-6,8,22].map(x=>`<path d="M${x} 16l${x>0?10:-10} 18" stroke="#d9442e" stroke-width="4"/>`).join('')}<circle cx="-8" cy="-22" r="5" fill="#2b2015"/><circle cx="8" cy="-22" r="5" fill="#2b2015"/></g>
+ <g class="mg-fish" transform="translate(1000 860)"><ellipse rx="50" ry="16" fill="#6b6650"/><circle cx="-36" cy="-14" r="8" fill="#e9e3cc"/><circle cx="-36" cy="-14" r="3" fill="#2b2015"/><path d="M48 0l26 -14v28z" fill="#6b6650"/><path d="M-10 -14q10 -20 30 -12" fill="#8a8466"/></g>
+ ${lbl(420,890,'招潮蟹')}${lbl(1000,920,'彈塗魚')}${lbl(1200,960,'泥灘地')}<g class="aw-fx"></g>`})();
 /* ---- 場景二：大員市鎮（依1644年鳥瞰圖重繪） ---- */
 const SVG_T=(()=>{let st='';const rows=[[600,215,700],[628,195,720],[656,180,700]];
  rows.forEach(([y,x0,x1],r)=>{for(let x=x0+(r%2)*14;x<x1;x+=34)st+=house(x,y,26,15)});
@@ -1479,6 +1505,9 @@ const SC={
  poems:{title:'詩裡的街市與廟宇',svg:SVG_S,items:[]},
  kxport:{title:'康熙古地圖・渡頭的人',svg:SVG_P,items:[]},
  kxtown:{title:'康熙古地圖・府城街市',svg:SVG_S,items:[]},
+ maps:{title:'古地圖長廊',svg:'',items:[]},
+ birds:{title:'魚塭是候鳥的冬日食堂',svg:SVG_BIRD,items:[]},
+ mangrove:{title:'紅樹林與濕地',svg:SVG_MG,items:[]},
  canal:{title:'台南運河・1926年以後',svg:SVG_C,items:[]},
  tayouan:{title:'1644 大員市鎮・建築與人物圖解',svg:SVG_T,items:[
  {x:1040,y:600,up:1,side:'建築',t:'熱蘭遮城（上城）',imgs:[{k:'c44fort',c:'熱蘭遮城'},{k:'m1635',c:'熱蘭遮城與荷蘭長官官邸鳥瞰圖，1635年'},{k:'m1630',c:'熱蘭遮城（臺灣城）圖'}],d:'熱蘭遮城建在一鯤身的沙丘上。1635年左右仍在興建中，上面的四方稜堡後來稱為「上城」或「內城」。初建之時（約1630年）外面用木柵圍住，旁邊的房子分別為公司商館、倉庫，尚無外城。'},
@@ -1609,6 +1638,9 @@ const ACT={
  fleet(sv){const f=q(sv,'bw-fleet');A(f,[{transform:'translate(0,0)'},{transform:'translate(170px,-160px) scale(.85)',offset:.6},{transform:'translate(170px,-160px) scale(.85)',offset:.8},{transform:'translate(0,0)'}],{duration:3200});S('wave',0);
   const r=q(sv,'bw-route');A(r,[{strokeDashoffset:0},{strokeDashoffset:-280}],{duration:3200,easing:'linear'})},
  trade(sv){rock(sv,'bw-trade',800,820,0);S('wave',0)},
+ fly(sv){A(q(sv,'bd-fly'),[{transform:'translate(0,0)'},{transform:'translate(260px,40px)'},{transform:'translate(0,0)'}],{duration:2400})},
+ crab(sv){A(q(sv,'mg-crab'),[{transform:'translate(420px,820px)'},{transform:'translate(470px,816px)'},{transform:'translate(390px,822px)'},{transform:'translate(420px,820px)'}],{duration:1600})},
+ fish(sv){A(q(sv,'mg-fish'),[{transform:'translate(1000px,860px)'},{transform:'translate(1030px,800px)'},{transform:'translate(1060px,860px)'},{transform:'translate(1000px,860px)'}],{duration:1200})},
  boats(sv){rock(sv,'cn-boats',900,640,0);S('wave',0)},
  fort(sv){S('cannon',0);puff(sv,1110,520,'#d6d0c2',0,30)},
  dship(sv){A(q(sv,'aw-dship'),[{transform:'translate(0,0)'},{transform:'translate(-110px,4px)',offset:.5},{transform:'translate(0,0)'}],{duration:1800});S('wave',0);
@@ -1636,7 +1668,7 @@ function tap(e){const slide=e.target.closest('.slide');const st=slide&&slide.que
  if(e.target.closest('.armback')){hide(slide);return true}
  return !!e.target.closest('.mstage.arm')}
 function list(id){const s=SC[id];return '<div class="armlist">'+s.items.map((o,i)=>'<button data-armgo="'+i+'"'+(o.dir?' class="dir"':'')+'><b>'+(i+1)+'</b>'+(o.dir?'<span><small>'+o.dir+'</small>'+o.t+'</span>':(o.lab?'<span><small>'+o.lab+'</small>'+o.t+'</span>':o.t))+'</button>').join('')+'</div>'}
-return {html,note,tap,SC,SFX,list};
+return {html,note,tap,SC,SFX,list,galS};
 })();
 TJ.slides.forEach(x=>{if(x.bodyFn){x.body=x.bodyFn();delete x.bodyFn}});
 /* 把多頁合併成一張場景插畫：每頁變成一個熱點，點了在右欄顯示原頁的圖文與出處 */
@@ -1702,6 +1734,17 @@ mergeScene(POEMS,'poems',[['媽祖宮前',1450,320,{up:1}],['水仙宮',1175,330
  STREET.kind='deck';STREET.slides=[
   {nav:'渡頭的人',arm:'kxport',t:'康熙古地圖裡的渡頭',tag:'輕觸圖上的光點，右邊會出現古地圖局部與說明',body:ARM.note('kxport',P(`三百年前的古地圖畫下了渡頭的人：挑夫、牛車、過磅、搭船赴汛的官兵。輕觸光點，看古地圖上的原圖局部。`),''),src:'示意繪圖（依康熙年間古地圖重繪，2026年）'},
   {nav:'府城街市',arm:'kxtown',t:'康熙古地圖裡的府城街市',tag:'輕觸圖上的光點，右邊會出現古地圖局部與說明',body:ARM.note('kxtown',P(`十字大街上有鞋舖、帽舖、箭舖，官署前有巡防的官爺，媽祖廟前人來人往。輕觸光點，看古地圖上的原圖局部。`),''),src:'示意繪圖（依康熙年間古地圖重繪，2026年）'}]}
+
+/* ---- 地理地貌與生態：古地圖、候鳥、紅樹林 ---- */
+{const navs=MAPS.slides.filter(x=>x.imgs&&x.imgs.length).map(x=>x.nav).slice(0,16);const ks=navs.map(n=>MAPS.slides.find(x=>x.nav===n).imgs[0].k);
+ ARM.SC.maps.svg=ARM.galS(ks);
+ mergeScene(MAPS,'maps',navs.map((n,i)=>{const r=i<8?0:1,c=r?i-8:i;return [n,70+c*(r?212:188)+(r?60:0)+85,(r?560:200)+215,{}]}),0,
+  {nav:'古地圖長廊',yr:'6000年前→今日',t:'古地圖裡的台江：一幅幅看',tag:'輕觸畫框下的光點，右邊會出現原圖與介紹',
+   intro:P(`從荷蘭人的海圖、康熙年間的輿圖到日治的鳥瞰圖，每一張都畫下了當時的台江。依年代排在長廊上，輕觸光點看原圖與說明。`),outro:'',src:'畫框內為各圖縮圖；原圖出處見各張說明'})}
+mergeScene(BIRDS,'birds',[['黑琵旅程',540,230,{act:'fly'}],['魚塭食堂',820,560],['鳥類夥伴',1260,540]],0,
+ {nav:'候鳥圖解',t:'魚塭是候鳥的冬日食堂',tag:'輕觸圖上的光點，右邊會出現照片與介紹',intro:P(`每年冬天，黑面琵鷺從北方飛來台江過冬。冬季放水的淺坪魚塭，成了牠們和其他候鳥的食堂。`),outro:P(`本圖為示意繪圖。`),src:'示意繪圖（2026年）'});
+mergeScene(NATURE,'mangrove',[['綠色隧道',760,560,{up:1}],['紅樹林物種',260,380],['濕地生物',420,760,{act:'crab'}],['濕地再造',1360,700]],0,
+ {nav:'濕地圖解',t:'紅樹林與濕地生物',tag:'輕觸圖上的光點，右邊會出現照片與介紹',intro:P(`搭著竹筏穿過紅樹林綠色隧道，泥灘上有招潮蟹揮著大螯、彈塗魚跳來跳去。輕觸光點認識牠們。`),outro:P(`本圖為示意繪圖。`),src:'示意繪圖（2026年）'});
 
 {const b=document.getElementById('sndBtn');if(b){const L=[[.55,'🔊','音量：中'],[1,'🔊','音量：大'],[0,'🔇','靜音']];
  const cur=()=>{const v=ARM.SFX.vol;return v<=0?2:v>=1?1:0};const draw=()=>{const l=L[cur()];b.innerHTML='<span aria-hidden="true">'+l[1]+'</span><small>'+l[2].replace('音量：','')+'</small>';b.setAttribute('aria-label',l[2])};
