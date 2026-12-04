@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,34,48,.55) 0%,rgba(13,34,48,.25) 30%,rgba(13,34,48,.88) 62%,var(--sea) 100%)}
 @keyframes drift{from{transform:scale(1.04) translateX(-1%)}to{transform:scale(1.12) translateX(1.5%)}}
 @media (prefers-reduced-motion:reduce){.hbg{animation:none}}
-.hin{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:grid;grid-template-rows:1fr auto auto;padding:clamp(20px,3vw,56px) max(4vw,16px) clamp(16px,2.4vw,40px)}
+.hin{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(20px,3vw,56px) max(4vw,16px) clamp(16px,2.4vw,40px)}
 .htop{align-self:center;display:flex;align-items:flex-end;justify-content:space-between;gap:2vw}
 .htitle{max-width:60%}
 .feat{flex:0 0 min(30vw,560px)}
@@ -42,15 +42,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .htitle h1{font:900 clamp(36px,3.8vw,76px)/1.05 var(--serif);margin:.2em 0 .05em;letter-spacing:.04em;text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .htitle p{font:500 clamp(20px,1.9vw,38px)/1.4 var(--serif);margin:0;color:var(--paper2)}
 .htitle .by{margin-top:.8em;font:400 clamp(15px,1.05vw,20px)/1.5 var(--sans);color:#cdbf9f}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.1vw,20px);margin-top:1em}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,32px);margin:1.2em 0 .8em;min-height:0}
 .tile{position:relative;display:grid;grid-template-columns:clamp(64px,5.6vw,108px) 1fr;align-items:center;gap:.8em;text-align:left;background:rgba(243,232,207,.96);color:var(--ink);border-radius:14px;padding:.55em .9em .55em .55em;min-height:clamp(64px,7.6vh,104px);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .12s}
 .tile:active{transform:scale(.97);background:#fff6e2}
 .tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
 .tile b{display:block;font:700 1.12em/1.25 var(--serif)}
 .tile span{display:block;font-size:.78em;line-height:1.4;color:var(--ink2);margin-top:.2em}
-.tcol{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px);min-width:0}
+.tcol{display:flex;flex-direction:column;gap:clamp(8px,1.1vh,16px);min-width:0}.tcol .tile{flex:1 1 0}
 .tgrp{font:500 .78em/1.3 var(--sans);color:#cdbf9f;margin-bottom:.1em}.tgrp b{display:block;font:900 1.45em/1.2 var(--serif);color:var(--gold);letter-spacing:.08em}
-.tgrp.ap{margin-top:.6em}.tgrp.ap b{font-size:1.1em}
 .tile[data-i="0"]{outline:3px solid var(--gold);outline-offset:2px}
 .cards.flow .card{border-top-color:var(--seal)}
 .tile i{position:absolute;top:.5em;right:.7em;font:700 .7em/1 var(--serif);font-style:normal;color:var(--seal)}
@@ -271,7 +270,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
  body{overflow:auto}
  .htitle{max-width:100%}
  .htop{display:block}.feat{margin-top:1em}
- .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .tile{grid-template-columns:clamp(48px,7vw,90px) 1fr;gap:.5em}
  .slide{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;--ar:16px}
  .slide.noimg{display:block;padding:12px 16px}
  .mstage{position:relative;right:0!important;height:min(50vh,62vw);min-height:220px}
@@ -293,7 +293,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
  .bar h2 small{display:none}
  .meta{grid-template-columns:1fr}
 }
-@media (max-width:520px){.tiles{grid-template-columns:1fr}.tile{min-height:76px}}
+@media (orientation:portrait) and (min-width:701px){.tcol .tile{display:flex;flex-direction:column;align-items:stretch;gap:.4em;padding:.5em .5em .7em}.tcol .tile img{flex:1 1 0;min-height:0;aspect-ratio:auto;height:auto}.tcol .tile b{font-size:1.25em}}
+@media (max-width:700px){.tiles{grid-template-columns:1fr}.tcol .tile{flex:none;min-height:76px}}
 </style>
 
 <div id="home" class="view">
@@ -334,8 +335,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   <h3>關於本展</h3>
   <p>本互動說明內容整理自鄭道聰先生兩場講座之簡報：</p>
   <ul><li>〈台灣之門──談台江內海的歷史人文〉（2026年5月6日）</li><li>〈台江內海、運河與台南〉（2026年9月8日）</li></ul>
-  <p>主題分為台江歷史、台江文化、地理地貌、生態四大類；不在台江範圍的大台南街區與節慶收在「附錄」。</p>
-  <p>「台江自然生態」「附錄」及部分節令頁，以及標示為（插畫）的圖片與標示「走進台江的風景」的段落，取自館方提供的「走進台江的風景」互動畫面素材。</p>
+  <p>主題分為台江歷史、台江文化、地理地貌與生態三大類。</p>
+  <p>「黑面琵鷺與候鳥」「紅樹林與濕地生物」及部分節令頁，以及標示為（插畫）的圖片與標示「走進台江的風景」的段落，取自館方提供的「走進台江的風景」互動畫面素材。</p>
   <p>「鄭荷時代的台江」主題，以及標示「展板翻拍」的圖片，取自台江文化館「走過台江四百年」常設展展板，原圖來源依展板所載標示。</p>
   <p>文字以講座原文為本，略作分段整理；圖像館藏與來源依簡報所載標示，未標示者為講座使用圖片。</p>
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
@@ -1059,17 +1060,21 @@ FOLK.sub='七娘媽、王船、刈香與燈會';
 FOLK.slides.push(...take(SEASONS,['春・府城刈香','冬・普濟殿燈會']));
 take(SEASONS,['夏・龍舟競渡','夏・做十六歲']); /* 港區民俗已有「扒龍船」「做十六歲」 */
 FOLK.quiz.push(Qz('台江北岸西港的刈香，最後用什麼儀式結束？','燒王船',['放天燈','搶孤','蜂炮'],'刈香三年或四年一科，以燒王船作為結束儀式。'));
-/* 附錄：不在台江範圍的大台南延伸內容 */
-const APPX={name:'附錄：大台南延伸',sub:'府城街區與各地節慶（非台江範圍）',cover:'n0300',kind:'deck',slides:[...DISTRICTS.slides,...SEASONS.slides],
- quiz:[...(DISTRICTS.quiz||[]),...(SEASONS.quiz||[])]};
+/* 生態拆成兩張卡，讓三大塊各四張 */
+const BIRDS={name:'黑面琵鷺與候鳥',sub:'魚塭是候鳥的冬日食堂',cover:'n0410',kind:'deck',slides:take(NATURE,['黑琵旅程','魚塭食堂','鳥類夥伴']),
+ quiz:[NATURE.quiz[0],
+  Qz('秋冬魚塭收成後，漁民怎麼幫候鳥？','降低水位、留下雜魚',['把水抽乾填平','放鞭炮趕走鳥','撒飼料餵鳥'],'收成後降低水位、留下雜魚，不驅趕鳥類，魚塭就成了候鳥的食堂。'),
+  Qz('在泥灘上常見、會成群過境的是哪一類鳥？','鷸鴴科鳥類',['老鷹','麻雀','企鵝'],'紅胸濱鷸、彎嘴濱鷸、金斑鴴等鷸鴴科鳥類，春秋常大量過境。')]};
+NATURE.name='紅樹林與濕地生物';NATURE.sub='綠色隧道、彈塗魚、招潮蟹';NATURE.cover='n0420';
+NATURE.quiz=[...NATURE.quiz.slice(1),
+ Qz('四草一帶數量最多的紅樹林是哪一種？','海茄苳',['欖李','五梨跤','水筆仔'],'海茄苳數量最多，耐鹽性強、樹幹粗壯。')];
 const GROUPS=[
  ['台江歷史','明末荷鄭為主・北線尾周邊',[TJ,DUTCH,KOXINGA,PORTS]],
  ['台江文化','民俗、俗語、詩詞與市井',[FOLK,SAYINGS,POEMS,STREET]],
- ['地理地貌','內海如何變成陸地',[GEO,MAPS]],
- ['生態','濕地裡的生命',[NATURE]]];
+ ['地理地貌與生態','內海變陸地，濕地生生不息',[GEO,MAPS,BIRDS,NATURE]]];
 
 
-const TOPICS=[...GROUPS.flatMap(g=>g[2]),APPX];
+const TOPICS=GROUPS.flatMap(g=>g[2]);
 const NUM=['壹','貳','參','肆','伍','陸','柒','捌','玖','拾','拾壹','拾貳','拾參'];
 const $=id=>document.getElementById(id);
 const SRC=k=>'data-k="'+k+'" src="'+IMM(k)+'"'+(IMM(k)!==IML(k)?' srcset="'+IMM(k)+' 1000w, '+IML(k)+' 1900w" sizes="100vw"':'');
@@ -1078,9 +1083,7 @@ const SRC=k=>'data-k="'+k+'" src="'+IMM(k)+'"'+(IMM(k)!==IML(k)?' srcset="'+IMM(
 $('hbg').style.backgroundImage='url('+IMM('m1644c')+')';
 const tileH=(t,i)=>'<button class="tile" data-i="'+i+'"><img src="'+IMT(t.cover)+'" alt=""><div><b>'+t.name+'</b><span>'+t.sub+'</span></div><i>'+NUM[i]+'</i></button>';
 {let n=0;const col=g=>'<div class="tcol"><div class="tgrp"><b>'+g[0]+'</b>'+g[1]+'</div>'+g[2].map(x=>tileH(x,n++)).join('')+'</div>';
- const cols=GROUPS.map(col);n=TOPICS.length-1;
- cols[3]=cols[3].replace(/<\/div>$/,'<div class="tgrp ap"><b>附錄</b>非台江範圍的延伸內容</div>'+tileH(APPX,n)+'</div>');
- $('tiles').innerHTML=cols.join('');}
+ $('tiles').innerHTML=GROUPS.map(col).join('');}
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openTopic(+b.dataset.i)});
 $('aboutBtn').onclick=()=>$('about').hidden=false;
 $('aboutX').onclick=()=>$('about').hidden=true;
