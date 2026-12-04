@@ -217,6 +217,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .anlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(10em,1fr));gap:8px;margin:.8em 0}
 .anlist button{text-align:left;border-radius:10px;padding:.5em .8em;background:#efe2c4;color:var(--ink);font-size:.85em;min-height:56px}
 .anlist button b{display:block;color:var(--seal);font-family:var(--serif)}
+.mcap .sy{display:block;font-size:.82em;opacity:.85;margin-top:.15em}
+.cmp{margin:1.2em 0 0 auto;width:min(100%,24em);background:#efe2c4;border-radius:12px;padding:.6em .7em;font-size:.85em}
+.cmp>b{display:block;font-family:var(--serif);color:var(--seal);margin-bottom:.4em}
+.cmp>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp button{border-radius:8px;background:#fff8e8;border:3px solid transparent;padding:4px;text-align:left;font-size:.85em;color:var(--ink)}
+.cmp button.on{border-color:var(--seal)}
+.cmp img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;display:block;margin-bottom:3px}
+.cmp small{display:block;margin-top:.4em;color:var(--ink2)}
 .qcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:12px}
 .qc{position:relative;min-height:150px;border-radius:12px;background:#5a4a45;color:#f3e8cf;text-align:left;padding:1em 1.1em;font-size:.9em;line-height:1.55;transition:background .3s}
 .qc b{display:block;font:900 1.6em/1 var(--serif);color:var(--gold);margin-bottom:.3em}
@@ -257,6 +265,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 @keyframes pop{50%{transform:scale(1.05)}}
 .qwhy{margin-top:1em;padding:.8em 1em;border-radius:12px;background:#fff8e8;border-left:6px solid var(--teal);font-size:.95em}
 .qwhy b{color:var(--teal);font-family:var(--serif);font-size:1.15em}
+.qwhy.hp{display:grid;grid-template-columns:auto 1fr;gap:1em;align-items:center;animation:pop .4s}
+.qpic{width:clamp(160px,18vw,340px);max-height:30vh;object-fit:contain;border-radius:8px;background:#e9d9b4}
 .qwhy.no{border-left-color:var(--seal)}.qwhy.no b{color:var(--seal)}
 .qnext{text-align:right;margin-top:.8em}
 .qnext .btn{background:var(--seal);color:#fff4e0}
@@ -286,6 +296,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
  .zctl{top:8px;right:8px;gap:6px}.zctl button{min-width:48px;min-height:48px;font-size:.8em;padding:0 .6em}
  .mover{padding-left:16px}
  .qopts{grid-template-columns:1fr}
+ .qwhy.hp{grid-template-columns:1fr}.qpic{width:100%;max-height:34vh}
  .qopts.qimg{grid-template-columns:1fr 1fr}
  .arrow{display:none}
  .grid{overflow:visible}
@@ -1072,6 +1083,43 @@ const GROUPS=[
  ['台江歷史','明末荷鄭為主・北線尾周邊',[TJ,DUTCH,KOXINGA,PORTS]],
  ['台江文化','民俗、俗語、詩詞與市井',[FOLK,SAYINGS,POEMS,STREET]],
  ['地理地貌與生態','內海變陸地，濕地生生不息',[GEO,MAPS,BIRDS,NATURE]]];
+/* 考考你：每題解答配一張說明版裡現有的圖 */
+[[TJ,['tj_here','tj_zeelmap','tj_dutchcoast','tj_siraya','tj_salt']],
+ [DUTCH,['m1630','hirado2','n0120']],
+ [KOXINGA,['battle','battle2','w5']],
+ [PORTS,['well1','fucheng','open1926']],
+ [FOLK,['qi1','shuishou','nar1','wangchuan']],
+ [SAYINGS,['westgate','m1635','shuixian']],
+ [POEMS,['m1727d','junkpc','wangchuan']],
+ [GEO,['n0110','tj_here','bk19','bk20']],
+ [MAPS,['m1625','m1625','m1644c','m1727d']],
+ [BIRDS,['n0410','n0400','n0410']],
+ [NATURE,['n0430','n0430','n0420','n0420']]].forEach(([t,ks])=>t.quiz.forEach((q,i)=>{if(ks[i])q.p=ks[i]}));
+/* 生態卡不放古海圖（1629 大員海圖已在「古地圖裡的台江」） */
+NATURE.slides.forEach(x=>{if(x.imgs)x.imgs=x.imgs.filter(i=>i.k!=='m1629')});
+/* 人物圖片：預設對焦臉部（x, y 為 0–1 的比例位置） */
+const FOC={kx1:[.5,.2],kx2:[.5,.2],kx3:[.5,.22],kx4:[.5,.2],kx5:[.5,.15],tj_koxinga:[.45,.12],tj_formosan:[.5,.45],
+ dutchart0:[.5,.25],dutchart1:[.45,.25],dutchart2:[.5,.25],dutchart3:[.45,.25],dutchart4:[.5,.35],meet2:[.6,.4],hamb:[.5,.4],hamb2:[.5,.45],shuishou:[.5,.4]};
+const OPOS=k=>FOC[k]?' style="object-position:'+FOC[k][0]*100+'% '+FOC[k][1]*100+'%"':'';
+
+/* 每張圖、每則資訊都標來源與年代；查不到年代的寫「年代不詳」 */
+{const LS='資料來源：鄭道聰講座簡報（2026年）';
+ const YR=/\d{3,4}|世紀|康熙|雍正|乾隆|嘉慶|道光|同治|光緒|明治|大正|昭和|日治|日本時代|清代|清初|荷蘭時期|鄭氏|今日|現代|年間|民國/;
+ const SRCOF=(k,c)=>/^tj_/.test(k)?'台江文化館「走過台江四百年」展板翻拍':/^cs\d/.test(k)?'台江文化館燈箱翻拍':/^bk/.test(k)?'《歷史柔波》第13頁翻拍':
+   /（插畫）/.test(c)?'「走進台江的風景」互動畫面插畫':'鄭道聰講座簡報';
+ const lect=new Set([DUTCH,KOXINGA,PORTS,SAYINGS,POEMS,STREET,MAPS,FOLK]);
+ GROUPS.flatMap(g=>g[2]).forEach(t=>(t.slides||[]).forEach(s=>{
+   (s.imgs||[]).forEach(i=>{const c=i.c||'';const y=YR.test(c)?'':'・年代不詳';
+     i.cap=c+'<span class="sy">圖片來源：'+SRCOF(i.k,c)+y+'</span>'});
+   if(!s.src&&s.body!==undefined)s.src=lect.has(t)?LS:t===TJ?MS:NS;}));}
+
+/* 五條港：說明區右下角，當年與今日位置對照 */
+{const s=PORTS.slides.find(x=>x.nav==='五馬朝江');
+ s.body+='<div class="cmp"><b>當年與今日位置對照</b><div>'+
+  '<button data-ck="fucheng"><img src="'+IMT('fucheng')+'" alt=""><span>當年：府城街道與港道圖</span></button>'+
+  '<button data-ck="n0220"><img src="'+IMT('n0220')+'" alt=""><span>今日：府城歷史街區</span></button></div>'+
+  '<small>輕觸切換左邊大圖・地圖為示意藝術表現</small></div>';
+ s.cmp={fucheng:'府城街道與港道圖',n0220:'府城歷史街區（插畫）'};}
 
 
 const TOPICS=GROUPS.flatMap(g=>g[2]);
@@ -1081,7 +1129,7 @@ const SRC=k=>'data-k="'+k+'" src="'+IMM(k)+'"'+(IMM(k)!==IML(k)?' srcset="'+IMM(
 
 /* ---------- home ---------- */
 $('hbg').style.backgroundImage='url('+IMM('m1644c')+')';
-const tileH=(t,i)=>'<button class="tile" data-i="'+i+'"><img src="'+IMT(t.cover)+'" alt=""><div><b>'+t.name+'</b><span>'+t.sub+'</span></div><i>'+NUM[i]+'</i></button>';
+const tileH=(t,i)=>'<button class="tile" data-i="'+i+'"><img src="'+IMT(t.cover)+'"'+OPOS(t.cover)+' alt=""><div><b>'+t.name+'</b><span>'+t.sub+'</span></div><i>'+NUM[i]+'</i></button>';
 {let n=0;const col=g=>'<div class="tcol"><div class="tgrp"><b>'+g[0]+'</b>'+g[1]+'</div>'+g[2].map(x=>tileH(x,n++)).join('')+'</div>';
  $('tiles').innerHTML=GROUPS.map(col).join('');}
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openTopic(+b.dataset.i)});
@@ -1107,7 +1155,8 @@ function fitImg(img,whole){
   const st=img.parentElement;if(!img.naturalWidth||!st.clientWidth)return;
   if(img.dataset.k)st.style.setProperty('--bg','url('+IMT(img.dataset.k)+')');
   const g=geo(img);img.style.width=g.w+'px';img.style.height=g.h+'px';
-  img._v={g,s:whole?g.min:g.fill,x:0,y:0};draw(img);
+  const fc=!whole&&FOC[img.dataset.k],s0=whole?g.min:g.fill;
+  img._v={g,s:s0,x:fc?(.5-fc[0])*g.w*s0:0,y:fc?(.38-.5)*g.H+(.5-fc[1])*g.h*s0:0};draw(img);
 }
 function zoomTo(img,ns,cx,cy){const v=img._v;if(!v)return;const g=v.g;ns=Math.max(g.min,Math.min(g.max,ns));
   const px=cx-g.W/2,py=cy-g.H/2;v.x=px-(px-v.x)*ns/v.s;v.y=py-(py-v.y)*ns/v.s;v.s=ns;draw(img)}
@@ -1169,8 +1218,8 @@ function openTopic(i){
 function stageHTML(s,si){
   const f=s.imgs[0];
   return '<div class="mstage" data-s="'+si+'"><img loading="'+(si<2?'eager':'lazy')+'" decoding="async" '+SRC(f.k)+' alt="'+(f.c||'')+'">'+ZCTL+
-   '<div class="mover"><div class="mcap">'+(f.c||'')+'</div>'+
-   (s.imgs.length>1?'<div class="thumbs">'+s.imgs.map((m,j)=>'<button class="'+(j?'':'on')+'" data-s="'+si+'" data-j="'+j+'" aria-label="'+(m.c||'')+'"><img loading="lazy" decoding="async" src="'+IMT(m.k)+'" alt=""></button>').join('')+'</div>':'')+'</div></div>'+
+   '<div class="mover"><div class="mcap">'+(f.cap||f.c||'')+'</div>'+
+   (s.imgs.length>1?'<div class="thumbs">'+s.imgs.map((m,j)=>'<button class="'+(j?'':'on')+'" data-s="'+si+'" data-j="'+j+'" aria-label="'+(m.c||'')+'"><img loading="lazy" decoding="async" src="'+IMT(m.k)+'"'+OPOS(m.k)+' alt=""></button>').join('')+'</div>':'')+'</div></div>'+
    '<button class="ntog" aria-label="收合或展開說明">說明</button>'+(si===0?'<span class="tapme">手指拖曳看全圖・兩指放大・輕觸收起說明</span>':'');
 }
 function noteHTML(s){
@@ -1218,8 +1267,9 @@ function renderDeck(t,body,chips){
   tr.onclick=e=>{
     const slide=e.target.closest('.slide');
     const th=e.target.closest('.thumbs button');
-    if(th){const s=t.slides[+th.dataset.s],j=+th.dataset.j;setStage(slide,s.imgs[j].k,s.imgs[j].c);
+    if(th){const s=t.slides[+th.dataset.s],j=+th.dataset.j;setStage(slide,s.imgs[j].k,s.imgs[j].cap||s.imgs[j].c);
       slide.querySelectorAll('.thumbs button').forEach((b,k)=>b.classList.toggle('on',k===j));return}
+    const cb=e.target.closest('[data-ck]');if(cb){const s=t.slides[[...tr.children].indexOf(slide)];setStage(slide,cb.dataset.ck,'<b>'+(s.cmp?.[cb.dataset.ck]||'')+'</b>');slide.querySelectorAll('[data-ck]').forEach(b=>b.classList.toggle('on',b===cb));return}
     const zb=e.target.closest('.zctl button');if(zb){zbtn(zb);return}
     if(e.target.closest('.ntog')){toggleFull(slide);return}
     const ab=e.target.closest('[data-ans]');if(ab){AN.go(slide.querySelector('.mstage.an'),+ab.dataset.ans);return}
@@ -1289,7 +1339,7 @@ $('qbody').onclick=e=>{
   const b=e.target.closest('.qopts button');
   if(b&&!b.disabled){const ok=b.dataset.ok==='1',q=QZ[qi];res[qi]=ok;if(ok)score++;
     b.closest('.qopts').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ok')});if(!ok)b.classList.add('no');
-    $('qfb').innerHTML='<div class="qwhy'+(ok?'':' no')+'"><b>'+(ok?'答對了！':'差一點！答案是：'+(typeof q.a==='string'?q.a:'亮綠框的那一張'))+'</b><br>'+q.why+'</div><div class="qnext"><button class="btn" id="qgo">'+(qi<QZ.length-1?'下一題 ▶':'看成績')+'</button></div>';
+    $('qfb').innerHTML='<div class="qwhy'+(ok?'':' no')+(q.p?' hp':'')+'">'+(q.p?'<img class="qpic" src="'+IMM(q.p)+'" alt="">':'')+'<div><b>'+(ok?'答對了！':'差一點！答案是：'+(typeof q.a==='string'?q.a:'亮綠框的那一張'))+'</b><br>'+q.why+'</div></div><div class="qnext"><button class="btn" id="qgo">'+(qi<QZ.length-1?'下一題 ▶':'看成績')+'</button></div>';
     qi++;dots();return}
   if(e.target.closest('#qgo')){if(qi<QZ.length)showQ();else endQ();return}
   if(e.target.closest('#qagain')){startQuiz(cur);return}
