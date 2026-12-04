@@ -383,7 +383,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/4 16:49</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/4 16:54</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -417,7 +417,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12040849",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12040854",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1335,6 +1335,12 @@ ${man(700,820,'#2c4f8a','cap',1,.8)}${man(740,822,'#efe2c2','none',-1,.8)}${man(
 <g transform="translate(1300 770)"><path d="M0 0h230l30 30l-30 30h-230z" fill="#f3e8cf" stroke="#8a6b3a" stroke-width="3"/><text x="115" y="40" text-anchor="middle" class="amside">今日五條港</text><path d="M120 60v60" stroke="#5a3a22" stroke-width="8"/></g>
 ${lbl(150,700,'← 安平')}${lbl(1480,700,'府城 →')}${lbl(800,660,'台南運河')}
 <g class="aw-fx"></g>`})();
+
+/* ---- 民俗場景的加筆：燈籠、龍舟、刈香陣頭 ---- */
+const FOLKX=(()=>{let l='<path d="M0 120Q400 190 800 130T1600 130" stroke="#3a2614" stroke-width="3" fill="none"/>';for(let x=60;x<1600;x+=90){const y=120+Math.sin(x/250)*24+30;l+=`<g transform="translate(${x} ${y})"><path d="M0 -14v-8" stroke="#3a2614" stroke-width="2"/><ellipse rx="18" ry="22" fill="#d9442e"/><rect x="-10" y="-24" width="20" height="5" fill="#f3c35b"/><rect x="-10" y="19" width="20" height="5" fill="#f3c35b"/></g>`}
+ const boat=`<g transform="translate(470 800)"><path d="M0 20h320l20 -18l-10 30h-320z" fill="#2f7a4a"/><path d="M330 2q30 -30 50 -10q-10 20 -40 18z" fill="#d9a34a"/>${[40,90,140,190,240].map(x=>`<circle cx="${x}" cy="6" r="9" fill="#d9a77a"/><path d="M${x} 14l-18 24" stroke="#5a3a22" stroke-width="4"/>`).join('')}<circle cx="290" cy="0" r="12" fill="#b5301c"/></g>`;
+ const flags=[600,660,720,780].map((x,i)=>`<g transform="translate(${x} ${700-i*4})"><path d="M0 0v-90" stroke="#3a2614" stroke-width="4"/><path d="M0 -90l46 14l-46 22z" fill="${['#b5301c','#f3c35b','#2c4f8a','#b5301c'][i]}"/></g>`).join('');
+ return l+boat+flags})();
 /* ---- 場景二：大員市鎮（依1644年鳥瞰圖重繪） ---- */
 const SVG_T=(()=>{let st='';const rows=[[600,215,700],[628,195,720],[656,180,700]];
  rows.forEach(([y,x0,x1],r)=>{for(let x=x0+(r%2)*14;x<x1;x+=34)st+=house(x,y,26,15)});
@@ -1468,6 +1474,11 @@ const SC={
  {act:'armor',bx:385,by:560,x:385,y:590,r:70,side:'鄭軍',t:'著甲步兵（頭盔與鱗甲）',imgs:[{k:'wpming',c:'插畫中的鄭軍著甲步兵'}],d:'插畫將鄭軍畫成戴頭盔、穿鱗甲的步兵，屬復原示意，服裝色彩與細節為推定。講座簡報與展板中沒有鄭軍盔甲的實物或圖像資料，因此這裡只有插畫本身，沒有對照的文物照片。'}]},
  tjbay:{title:'17世紀台江內海鳥瞰',svg:SVG_B,items:[]},
  battle:{title:'1661–1662 鄭荷之戰經過',svg:SVG_BT,items:[]},
+ folk:{title:'府城港區・一年的民俗',svg:()=>SVG_S+FOLKX,items:[]},
+ poemp:{title:'詩裡的渡頭與海',svg:SVG_P,items:[]},
+ poems:{title:'詩裡的街市與廟宇',svg:SVG_S,items:[]},
+ kxport:{title:'康熙古地圖・渡頭的人',svg:SVG_P,items:[]},
+ kxtown:{title:'康熙古地圖・府城街市',svg:SVG_S,items:[]},
  canal:{title:'台南運河・1926年以後',svg:SVG_C,items:[]},
  tayouan:{title:'1644 大員市鎮・建築與人物圖解',svg:SVG_T,items:[
  {x:1040,y:600,up:1,side:'建築',t:'熱蘭遮城（上城）',imgs:[{k:'c44fort',c:'熱蘭遮城'},{k:'m1635',c:'熱蘭遮城與荷蘭長官官邸鳥瞰圖，1635年'},{k:'m1630',c:'熱蘭遮城（臺灣城）圖'}],d:'熱蘭遮城建在一鯤身的沙丘上。1635年左右仍在興建中，上面的四方稜堡後來稱為「上城」或「內城」。初建之時（約1630年）外面用木柵圍住，旁邊的房子分別為公司商館、倉庫，尚無外城。'},
@@ -1611,7 +1622,7 @@ function show(slide,i,j,noplay){const st=slide.querySelector('.mstage.arm'),s=SC
  st.querySelectorAll('.am-hs').forEach((g,k)=>g.classList.toggle('on',k===i));st.dataset.cur=i;
  const det=slide.querySelector('.armdet'),intro=slide.querySelector('.armintro');
  det.innerHTML='<button class="armback">← 全部物件</button><span class="armside">'+o.side+'</span><h3><b class="armno">'+(i+1)+'</b>'+o.t+'</h3>'+
-  '<div class="armimg"><img src="'+IMM(o.imgs[j].k)+'" alt="'+o.imgs[j].c+'"></div><p class="armcap">'+capOf(o.imgs[j])+'</p>'+
+  (o.imgs.length?'<div class="armimg"><img src="'+IMM(o.imgs[j].k)+'" alt="'+o.imgs[j].c+'"></div><p class="armcap">'+capOf(o.imgs[j])+'</p>':'')+
   (o.imgs.length>1?'<div class="armth">'+o.imgs.map((m,k)=>'<button data-armj="'+k+'" class="'+(k===j?'on':'')+'"><img src="'+IMT(m.k)+'" alt=""></button>').join('')+'</div>':'')+
   (/^\s*</.test(o.d)?'<div class="armd">'+o.d+'</div>':'<p>'+o.d+'</p>')+(o.src?'<p class="src">'+o.src+'</p>':'')+'<div class="armnav"><button data-armgo="'+((i+n-1)%n)+'">‹ 上一個</button><button data-armgo="'+((i+1)%n)+'">下一個 ›</button></div>';
  det.hidden=false;intro.hidden=true;if(!noplay)play(st,o);if(s.map){st.querySelector('svg').setAttribute('data-on',i);zoomTo(st,o.z)}const nt=det.closest('.note');if(nt)nt.scrollTo({top:0});
@@ -1630,7 +1641,7 @@ return {html,note,tap,SC,SFX,list};
 TJ.slides.forEach(x=>{if(x.bodyFn){x.body=x.bodyFn();delete x.bodyFn}});
 /* 把多頁合併成一張場景插畫：每頁變成一個熱點，點了在右欄顯示原頁的圖文與出處 */
 function mergeScene(T,id,pos,at,slide){const take=[];pos.forEach(([nav,x,y,o])=>{const i=T.slides.findIndex(s=>s.nav===nav);if(i<0)return;const s=T.slides[i];
-  take.push(Object.assign({x,y,lab:nav,t:s.t,side:s.yr||'',imgs:s.imgs||[],d:s.body||'',src:s.src||''},o||{}));T.slides.splice(i,1)});
+  take.push(Object.assign({x,y,lab:nav,t:s.t,side:s.yr||'',imgs:s.imgs||[],d:(s.lines?'<div class="poem">'+s.lines.map(l=>l+'<br>').join('')+'</div>':'')+(s.meta?meta(s.meta):'')+(s.body||''),src:s.src||''},o||{}));T.slides.splice(i,1)});
  ARM.SC[id].items=take;slide.arm=id;slide.body=ARM.note(id,slide.intro,slide.outro||'');delete slide.intro;delete slide.outro;T.slides.splice(at,0,slide)}
 mergeScene(TJ,'tjbay',[['走過四百年',220,150,{nol:1}],['西拉雅',470,250],['貿易中心',880,760,{act:'trade'}],['1624 北線尾',1080,470,{act:'fort'}],['1653 赤崁',1040,215,{up:1}],
  ['沙洲港道',880,640],['1661 鹿耳門',280,700,{act:'fleet'}],['東寧',1370,280,{up:1}],['清代以後',1405,760,{nol:1}]],2,
@@ -1672,6 +1683,25 @@ mergeInto(PORTS,'port',[['帆船與船員',0],['大井頭',11]]);
  {nav:'運河圖解',yr:'1874→今日',t:'台南運河：從安平到府城',tag:'輕觸圖上的光點，右邊會出現原圖與介紹',
   intro:P(`五條港淤塞之後，1926年開通的台南運河重新把府城和安平連起來。輕觸光點，看橋、運河開通典禮、日治時期的運河風景，以及今天的五條港。`),
   outro:P(`本圖為示意繪圖，並非真實比例。`),src:'示意繪圖（依鄭道聰講座簡報重繪，2026年）'})}
+
+/* ---- 台江文化：民俗、詩詞、清代街景改成場景插畫 ---- */
+mergeScene(FOLK,'folk',[['做十六歲',1420,600],['迎媽祖',1450,320,{up:1}],['送王船',1080,690,{up:1}],['水仙花',1300,440],['水仙宮',1175,330,{up:1}],['扒龍船',640,770,{up:1}],['春・府城刈香',700,560,{up:1}],['冬・普濟殿燈會',800,215]],0,
+ {nav:'民俗圖解',t:'府城港區：一年的民俗',tag:'輕觸圖上的光點，右邊會出現照片與介紹',
+  intro:P(`港區的一年從春天刈香、三月迎媽祖，到端午扒龍船、七夕做十六歲、送王船，冬天還有普濟殿燈會。輕觸光點，看每個節慶的由來與照片。`),
+  outro:P(`本圖為示意繪圖，並非真實比例。`),src:'示意繪圖（依鄭道聰講座簡報重繪，2026年）'});
+mergeScene(POEMS,'poemp',[['鐵板沙',1400,250,{up:1}],['牛車渡頭',880,560,{up:1}],['唐人渡海',600,250,{up:1}],['安平晚渡',720,500,{up:1}],['舊蹟大井頭',560,760,{up:1}],['烏魚',260,480],['夜行牛車',1000,470],['檳榔待客',1300,770,{up:1}]],0,
+ {nav:'渡頭與海',t:'詩裡的台江：渡頭與海',tag:'輕觸圖上的光點，右邊會出現詩句與註解',
+  intro:P(`清代來臺的文人，把台江的沙洲、渡頭、牛車與渡海寫成竹枝詞。輕觸光點讀詩，看看詩裡寫的是哪個地方。`),outro:'',src:'示意繪圖（2026年）；詩作出處見各首'});
+mergeScene(POEMS,'poems',[['媽祖宮前',1450,320,{up:1}],['水仙宮',1175,330,{up:1}],['送王爺',1080,690,{up:1}],['佛頭港龍舟',640,800],['避債戲',873,360,{up:1}],['五大姓',340,250,{up:1}],['鷹爪花',1420,600]],1,
+ {nav:'街市與廟宇',t:'詩裡的台江：街市與廟宇',tag:'輕觸圖上的光點，右邊會出現詩句與註解',
+  intro:P(`廟前的熱鬧、送王爺的場面、佛頭港的龍舟，也都寫進了詩裡。輕觸光點讀詩。`),outro:'',src:'示意繪圖（2026年）；詩作出處見各首'});
+{const it=STREET.items,F=(k,x,y,o)=>{const m=it.find(e=>e.k===k);return m?Object.assign({x,y,lab:m.t,t:m.t,side:'康熙古地圖',imgs:[{k:m.k,c:m.t}],d:m.c,src:''},o||{}):null};
+ const maps={x:150,y:110,nol:1,t:'古地圖原圖',side:'原圖',imgs:STREET.intro.maps||[],d:STREET.intro.body,src:''};
+ ARM.SC.kxport.items=[maps,...[['sc0',1300,770],['sc8',1460,790],['sc10',1420,200],['sc12',1220,330],['sc13',880,560],['sc14',1060,690],['sc15',720,500],['sc16',560,760],['sc18',220,680],['sc20',380,860]].map(a=>F(...a,{up:1})).filter(Boolean)];
+ ARM.SC.kxtown.items=[maps,...[['sc5',340,250],['sc9',873,360],['sc17',1450,320],['sc2',615,540],['sc6',720,610],['sc4',500,610],['sc1',420,720],['sc3',800,720],['sc7',960,620],['sc11',200,640],['sc19',1260,640]].map(a=>F(...a,{up:1})).filter(Boolean)];
+ STREET.kind='deck';STREET.slides=[
+  {nav:'渡頭的人',arm:'kxport',t:'康熙古地圖裡的渡頭',tag:'輕觸圖上的光點，右邊會出現古地圖局部與說明',body:ARM.note('kxport',P(`三百年前的古地圖畫下了渡頭的人：挑夫、牛車、過磅、搭船赴汛的官兵。輕觸光點，看古地圖上的原圖局部。`),''),src:'示意繪圖（依康熙年間古地圖重繪，2026年）'},
+  {nav:'府城街市',arm:'kxtown',t:'康熙古地圖裡的府城街市',tag:'輕觸圖上的光點，右邊會出現古地圖局部與說明',body:ARM.note('kxtown',P(`十字大街上有鞋舖、帽舖、箭舖，官署前有巡防的官爺，媽祖廟前人來人往。輕觸光點，看古地圖上的原圖局部。`),''),src:'示意繪圖（依康熙年間古地圖重繪，2026年）'}]}
 
 {const b=document.getElementById('sndBtn');if(b){const L=[[.55,'🔊','音量：中'],[1,'🔊','音量：大'],[0,'🔇','靜音']];
  const cur=()=>{const v=ARM.SFX.vol;return v<=0?2:v>=1?1:0};const draw=()=>{const l=L[cur()];b.innerHTML='<span aria-hidden="true">'+l[1]+'</span><small>'+l[2].replace('音量：','')+'</small>';b.setAttribute('aria-label',l[2])};
