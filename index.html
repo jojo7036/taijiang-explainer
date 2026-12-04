@@ -383,7 +383,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/4 16:54</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/4 16:56</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -417,7 +417,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12040854",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12040856",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1621,7 +1621,7 @@ function zoomTo(st,z){const sv=st.querySelector('svg');if(!SC[st.dataset.sc].map
 function show(slide,i,j,noplay){const st=slide.querySelector('.mstage.arm'),s=SC[st.dataset.sc],o=s.items[i];j=j||0;const n=s.items.length;
  st.querySelectorAll('.am-hs').forEach((g,k)=>g.classList.toggle('on',k===i));st.dataset.cur=i;
  const det=slide.querySelector('.armdet'),intro=slide.querySelector('.armintro');
- det.innerHTML='<button class="armback">← 全部物件</button><span class="armside">'+o.side+'</span><h3><b class="armno">'+(i+1)+'</b>'+o.t+'</h3>'+
+ det.innerHTML='<button class="armback">← 全部物件</button>'+(o.side?'<span class="armside">'+o.side+'</span>':'')+'<h3><b class="armno">'+(i+1)+'</b>'+o.t+'</h3>'+
   (o.imgs.length?'<div class="armimg"><img src="'+IMM(o.imgs[j].k)+'" alt="'+o.imgs[j].c+'"></div><p class="armcap">'+capOf(o.imgs[j])+'</p>':'')+
   (o.imgs.length>1?'<div class="armth">'+o.imgs.map((m,k)=>'<button data-armj="'+k+'" class="'+(k===j?'on':'')+'"><img src="'+IMT(m.k)+'" alt=""></button>').join('')+'</div>':'')+
   (/^\s*</.test(o.d)?'<div class="armd">'+o.d+'</div>':'<p>'+o.d+'</p>')+(o.src?'<p class="src">'+o.src+'</p>':'')+'<div class="armnav"><button data-armgo="'+((i+n-1)%n)+'">‹ 上一個</button><button data-armgo="'+((i+1)%n)+'">下一個 ›</button></div>';
