@@ -33,13 +33,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 @keyframes drift{from{transform:scale(1.04) translateX(-1%)}to{transform:scale(1.12) translateX(1.5%)}}
 @media (prefers-reduced-motion:reduce){.hbg{animation:none}}
 .hin{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:grid;grid-template-rows:1fr auto auto;padding:clamp(20px,3vw,56px) max(4vw,16px) clamp(16px,2.4vw,40px)}
-.htitle{align-self:center;max-width:60%}
+.htop{align-self:center;display:flex;align-items:flex-end;justify-content:space-between;gap:2vw}
+.htitle{max-width:60%}
+.feat{flex:0 0 min(30vw,560px)}
+.feat .tgrp{margin:0 0 .5em}
+.feat .tile{width:100%;outline:3px solid var(--gold);outline-offset:3px}
 .seal{display:inline-block;background:var(--seal);color:#fff4e0;font:700 clamp(18px,1.3vw,26px)/1 var(--serif);border-radius:6px;padding:.45em .55em;letter-spacing:.12em;box-shadow:0 0 0 3px rgba(181,48,28,.35)}
-.htitle h1{font:900 clamp(40px,4.8vw,96px)/1.05 var(--serif);margin:.25em 0 .1em;letter-spacing:.04em;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.htitle h1{font:900 clamp(36px,3.8vw,76px)/1.05 var(--serif);margin:.2em 0 .05em;letter-spacing:.04em;text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .htitle p{font:500 clamp(20px,1.9vw,38px)/1.4 var(--serif);margin:0;color:var(--paper2)}
 .htitle .by{margin-top:.8em;font:400 clamp(15px,1.05vw,20px)/1.5 var(--sans);color:#cdbf9f}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.1vw,20px);margin-top:1em}
-.tile{position:relative;display:grid;grid-template-columns:clamp(70px,6.5vw,124px) 1fr;align-items:center;gap:.8em;text-align:left;background:rgba(243,232,207,.96);color:var(--ink);border-radius:14px;padding:.55em .9em .55em .55em;min-height:clamp(68px,8.4vh,112px);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .12s}
+.tile{position:relative;display:grid;grid-template-columns:clamp(64px,5.6vw,108px) 1fr;align-items:center;gap:.8em;text-align:left;background:rgba(243,232,207,.96);color:var(--ink);border-radius:14px;padding:.55em .9em .55em .55em;min-height:clamp(64px,7.6vh,104px);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .12s}
 .tile:active{transform:scale(.97);background:#fff6e2}
 .tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
 .tile b{display:block;font:700 1.12em/1.25 var(--serif)}
@@ -171,6 +175,21 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .ovc.about{text-align:left}
 .ovc.about li{margin:.3em 0}
 
+.mstage.cs{cursor:default;touch-action:pan-y}
+.csw{position:absolute;inset:0 0 130px 0}
+.csw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .15s}
+.csbar{position:absolute;left:var(--ar);right:24px;bottom:16px;z-index:2}
+.cslab{display:flex;justify-content:space-between;margin-bottom:6px}
+.cslab span{min-height:52px;display:flex;align-items:center;padding:0 1em;border-radius:999px;background:rgba(13,34,48,.8);color:var(--paper2);font:700 .95em var(--serif);cursor:pointer}
+.cslab span.on{background:var(--seal);color:#fff4e0}
+.csr{width:100%;height:56px;accent-color:var(--seal);touch-action:pan-y}
+.qcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:12px}
+.qc{position:relative;min-height:150px;border-radius:12px;background:#5a4a45;color:#f3e8cf;text-align:left;padding:1em 1.1em;font-size:.9em;line-height:1.55;transition:background .3s}
+.qc b{display:block;font:900 1.6em/1 var(--serif);color:var(--gold);margin-bottom:.3em}
+.qc .qa1{display:none}
+.qc.on{background:var(--teal)}
+.qc.on .qq1{display:none}.qc.on .qa1{display:block}
+.qc.on b{color:#fff4e0}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:0 0 1em}
 .mcol{display:flex;flex-direction:column;gap:10px}
 .match button{min-height:64px;border-radius:10px;padding:.4em .7em;background:var(--paper2);color:var(--ink);font:700 .95em/1.3 var(--serif);text-align:left;border:3px solid transparent;transition:transform .12s,background .2s}
@@ -216,12 +235,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 @media (max-width:900px),(orientation:portrait){
  body{overflow:auto}
  .htitle{max-width:100%}
+ .htop{display:block}.feat{margin-top:1em}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
  .slide{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;--ar:16px}
  .slide.noimg{display:block;padding:12px 16px}
  .mstage{position:relative;right:0!important;height:min(50vh,62vw);min-height:220px}
  .slide>.note{position:static;width:auto;margin:12px 16px;transform:none!important;opacity:1!important;pointer-events:auto!important;overflow:visible}
  .ntog,.tapme{display:none}
+ .mstage.cs{height:min(80vh,120vw)}
  .zctl{top:8px;right:8px;gap:6px}.zctl button{min-width:48px;min-height:48px;font-size:.8em;padding:0 .6em}
  .mover{padding-left:16px}
  .qopts{grid-template-columns:1fr}
@@ -238,12 +259,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 <div id="home" class="view">
   <div class="hbg" id="hbg"></div>
   <div class="hin">
-    <div class="htitle">
+    <div class="htop"><div class="htitle">
       <span class="seal">台江</span>
       <h1>台灣之門</h1>
       <p>台江內海、運河與台南的歷史人文</p>
-      <div class="by">內容整理自 鄭道聰 先生講座簡報</div>
+      <div class="by">內容整理自鄭道聰先生講座簡報與台江文化館展板</div>
     </div>
+    <div class="feat" id="feat"></div></div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
       <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」</span>
@@ -273,6 +295,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   <p>本互動說明內容整理自鄭道聰先生兩場講座之簡報：</p>
   <ul><li>〈台灣之門──談台江內海的歷史人文〉（2026年5月6日）</li><li>〈台江內海、運河與台南〉（2026年9月8日）</li></ul>
   <p>「延伸探索」各主題，以及標示為（插畫）的圖片與標示「走進台江的風景」的段落，取自館方提供的「走進台江的風景」互動畫面素材。</p>
+  <p>「鄭荷時代的台江」主題，以及標示「展板翻拍」的圖片，取自台江文化館「走過台江四百年」常設展展板，原圖來源依展板所載標示。</p>
   <p>文字以講座原文為本，略作分段整理；圖像館藏與來源依簡報所載標示，未標示者為講座使用圖片。</p>
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
@@ -725,15 +748,79 @@ NATURE.quiz=[
  Qz('雄招潮蟹揮動大螯，是為了什麼？','求偶與爭奪領地',['挖洞','抓魚','趕走鳥'],'雄蟹揮動大螯，用於求偶與領地爭奪。'),
  Qz('綠色隧道紅樹林的入口地標是哪裡？','四草大眾廟',['安平古堡','赤崁樓','鹿耳門天后宮'],'綠色隧道位於四草大眾廟後方的水道。')];
 
+/* ===== 第四批：台江文化館展板「走過台江四百年」，聚焦明末荷鄭時期・北線尾周邊 ===== */
+const MS='資料來源：台江文化館「走過台江四百年」展板';
+const IMS=(k,c,src)=>({k,c:c+'（展板翻拍'+(src?'，原圖：'+src:'')+'）'});
+const TJ={name:'鄭荷時代的台江',sub:'北線尾周邊・明末荷蘭到鄭氏',cover:'tj_zeelbird',kind:'deck',timeline:true,slides:[
+{nav:'你在這裡',yr:'今日',t:'從北線尾出發，看懂鄭荷時代的台江',imgs:[IMS('tj_here','17世紀台江的環境變遷示意圖，紅圈為逸點亦旅周邊的北線尾一帶')],
+ body:P(`逸點亦旅位在古北線尾沙洲旁、今四草一帶。四百年前，這裡是台江內海西側的一道沙洲，也是荷蘭人在台灣最早落腳、鄭成功大軍決戰的地方。`)+
+ cards([['北邊','鹿耳門水道','1661 年鄭成功船隊從這裡進入台江內海'],['腳下','北線尾沙洲','1624 年荷蘭人在南端蓋商館，中部建海堡'],['南邊','大員港與熱蘭遮城','隔著水道，就是今天的安平古堡'],['東邊','台江內海與普羅民遮城','渡過內海，就是今天的赤崁樓']])+
+ '<p class="src">紅圈位置為依展板地圖所標示的北線尾大致範圍。</p>',src:MS},
+{nav:'走過四百年',yr:'前言',t:'走過台江四百年',imgs:[IMS('tj_1646','1646年大員熱蘭遮城圖','國立臺灣歷史博物館')],
+ body:P(`過去台江內海是一片點綴著沙洲的汪洋，曾經繁盛的港口貿易風光，受到曾文溪改道、淤積陸浮的影響，漸漸地轉變成以曬鹽、漁業、養殖業為主的鹽田海岸。
+這裡原本是平埔族西拉雅人自給自足的美麗大地，在大航海時期登上歷史舞臺，成為荷蘭人、鄭氏時期與清朝的政權交替中心。西拉雅人、漢人、荷蘭人、日本人交織的故事堆疊了四百年。`),src:MS},
+{nav:'西拉雅',yr:'16、17世紀前',t:'海汊港文化與西拉雅四大社',imgs:[IMS('tj_siraya','臺南地區西拉雅族四大社分佈圖'),IMS('tj_formosan','荷蘭人眼中福爾摩沙島上的人','國立臺灣歷史博物館')],
+ body:P(`「海汊（港）」是臺灣西南沿海史前文化的遺址分布地點，以河川併入台江及倒風內海的海汊交匯處最為密集。
+海汊遺址大多分布在台江古海岸線較高且平坦的河岸地，並伴隨著大量的貝塚：當時的人類沿著水路建立聚落，也利用海汊作為族群之間交換玉器、鐵器、石器等物品的交通動線。`)+
+ cards([['蕭壠社','今佳里',''],['麻豆社','今麻豆',''],['新港社','今新市',''],['目加溜灣社','今善化','']]),src:MS},
+{nav:'貿易中心',yr:'17世紀前葉',t:'亞洲的航運貿易中心',imgs:[IMS('tj_trade','17世紀中葉歐洲各國在亞洲的貿易路線與據點'),IMS('tj_zeelmap','17世紀熱蘭遮城與周邊環境分布圖','荷蘭海牙博物館'),IMS('tj_harbor','荷蘭人描述的福爾摩沙島港口','國立臺灣博物館')],
+ body:P(`早在荷蘭人來臺以前，台江內海周圍已出現漢人與西拉雅平埔族四大社接觸的情形。漢人漁民攜帶瑪瑙、瓷器、布、鹽、銅簪等，與原住民交換魚肉、鹿脯、鹿皮、鹿角等物產，西拉雅人稱之為「Maviri」（以物易物）。
+荷蘭人自1602年積極派遣船隊前往亞洲，運用台江內海的大員港將中國運來的生絲轉售日本換取白銀，再用白銀向中國購買絲綢及瓷器，運往印度換取棉布及胡椒、香料。台江因地處航線要津，成為東亞轉口貿易的「會船處」（Rendezvous）。`),src:MS},
+{nav:'1624 北線尾',yr:'1624–1627',t:'荷蘭人登陸北線尾，興築熱蘭遮城',imgs:[IMS('tj_zeelbird','熱蘭遮城與荷蘭長官官邸鳥瞰圖','荷蘭海牙國家檔案館'),IMS('tj_model','大員市鎮與熱蘭遮城模型')],
+ body:P(`荷蘭人初始登陸臺灣的地點應為北汕尾島（即今台江四草地區），其位於北有鹿耳門港、南有大員港的要塞位置。1624年荷蘭人在北汕尾島南端建立臺灣第一棟西洋式的商館建築，供外國人交易、停留與居住，成為荷蘭東印度公司設立商館的起源之地。
+同年10月，首任長官在一鯤鯓（北汕尾島的對岸）興築熱蘭遮城（今安平古堡位置），作為統治中樞；並在北汕尾島中部建立熱勿律非堡（即海堡），作為鹿耳門港的防禦設施。`)+
+ flow([['1624年10月','奧倫治城','重建大員島上的奧倫治城，1627年更名熱蘭遮城'],['1625年','普羅民遮街','與熱蘭遮街並為商業發展重心'],['1627年','熱勿律非堡','北線尾中部高地築堡，1633年更名海堡']]),src:MS},
+{nav:'1653 赤崁',yr:'1628–1653',t:'大員市鎮與普羅民遮城',imgs:[IMS('tj_zeel17','17世紀中葉的台江內海與熱蘭遮城景象','國立臺灣博物館'),IMS('tj_dutchmap','17世紀荷蘭人所繪福爾摩沙島與台江沿海局部圖','國立臺灣歷史博物館')],
+ body:P(`荷蘭人自1628年到1652年間積極發展熱蘭遮城周邊的大員市鎮，並在西南方高地興建烏特勒支碉堡（今安平第一公墓附近）。
+1625年前後建立普羅民遮街（今民權路一帶），為臺灣本島第一條有計畫興建的歐式街道；漢人於今忠義路一帶聚居形成禾寮港街，與普羅民遮街交會形成十字大街，成為台江內陸地區城市的發展開始。
+直到1653年遭受郭懷一事件影響，逐步興建普羅民遮城（今赤崁樓），以防禦當時農民的武裝反抗。`)+
+ '<p class="q">年份小註：展板記普羅民遮城建於1653年；鄭道聰講座簡報的1626年大員港口圖說明記為1650年，兩說並列。</p>',src:MS},
+{nav:'沙洲港道',yr:'1624–1662',t:'沙洲之間的港道',imgs:[IMS('tj_seas','台江內海與倒風內海分布圖'),IMS('tj_dutchcoast','17世紀荷蘭人所繪福爾摩沙島與台江沿海局部圖','國立臺灣歷史博物館')],
+ body:P(`荷蘭治理臺灣約38年（1624年至1662年），期間以臺灣為亞洲貿易樞紐。當時台江沿海地區沙洲與沙丘密布，區隔了外海與台江內海，各地而來的商船透過沙洲間的大員港、鹿耳門港等港道出入台江內海。
+商船轉運來自日本、中國大陸、東南亞的白銀、絲綢、香料等貨物，並將臺灣的蔗糖、鹿皮、硫磺等外銷世界各國。`),src:MS},
+{nav:'1661 鹿耳門',yr:'1656–1662',t:'海堡傾毀，國姓爺從鹿耳門進港',imgs:[IMS('tj_koxinga','國姓爺的開創與基業展區')],
+ body:P(`北線尾的海堡在1656年毀於暴風雨後未再重建，也給了鄭成功順利由鹿耳門港道進入的機會。
+17世紀前葉活躍於東亞海域的海商中，最具影響力的莫過於顏思齊、鄭芝龍二人。1661年4月鄭成功率軍由鹿耳門港道進入台江內海、攻下普羅民遮城，並於1662年1月進圍熱蘭遮城迫降荷軍，在雙方和議後，荷蘭人全數撤離臺灣。`)+
+ '<p class="q">連結：「鄭成功與鄭荷之戰」主題有北汕尾之戰與2008年古戰場碑的詳細介紹。</p>',src:MS},
+{nav:'東寧',yr:'1662–1683',t:'東都明京：鄭氏的開創與基業',imgs:[IMS('tj_salt','台江內海鹽田地圖（含荷鄭時期瀨口鹽田）')],
+ body:P(`鄭氏改赤崁為東都明京，設承天府和天興、萬年兩縣，將大員改稱安平鎮，開啟臺灣史上第一個由漢人建立的王朝政權。
+鄭經以十字大街（今民權路與忠義路交會一帶）為界劃分府治街坊，將赤崁一帶作為主要商業中心。在諮議參軍陳永華的督導下，鼓勵居民開墾土地、種植甘蔗製糖、種稻取米、開闢鹽埕。1665年興建孔廟、設立社學，開啟了臺灣漢文書寫先河。`)+
+ flow([['1648年','荷蘭人試開鹽田','自中國進口建鹽埕格所需碎石，史稱「瀨口鹽田」'],['1665年','陳永華修築瀨口鹽田','引入大陸沿海曬鹽法，臺灣鹽業漸能自給'],['1683年','鄭氏時期終結','清將施琅擊敗鄭軍']]),src:MS},
+{nav:'海岸滑桿',yr:'17世紀→20世紀',t:'拖曳滑桿，看台江變成陸地',cs:[['cs17','17世紀'],['cs18','18世紀'],['cs20','19–20世紀']],
+ body:P(`左邊三張是展場燈箱的環境變遷示意圖。用手指拖曳下方滑桿，看看台江內海如何一步步淤積成陸地。
+找找看：北線尾、海堡、鹿耳門港道在每個世紀的位置有什麼變化？`)+
+ cards([['17世紀','內海與沙洲','北線尾、加老灣等沙洲環抱內海'],['18世紀','陸化擴大','大員港淤淺，改以北邊的鹿耳門為主要出入口'],['19–20世紀','曾文溪四次改道','1823、1871、1904、1911年，海岸線趨近現況']]),src:MS},
+{nav:'清代以後',yr:'延伸',t:'清代以後的台江（簡述）',imgs:[IMS('tj_strait','清領前期臺灣與中國大陸的對渡口'),IMS('tj_forts','台南地區航照圖：四草砲臺、安平小砲臺、二鯤鯓砲臺','Google'),IMS('tj_canal2','20世紀臺南運河的景象','國家圖書館')],
+ body:flow([['1684年','鹿耳門成為唯一對渡口','福建廈門—臺南鹿耳門航道；「唐山過臺灣，心肝結歸丸」'],['18世紀','府城三郊興貿易','北郊、南郊、糖郊；1784、1788年增開鹿港、八里坌'],['1823年','曾文溪改道','台江大量淤積，鹿耳門港道淤塞'],['1840–1876年','砲臺與開港','四草砲臺、安平開港、億載金城'],['1926年','臺南運河開通','貿易商船直接進入府城']])+P(`今天逸點亦旅旁的四草砲臺（鎮海國小旁），就是1840年鴉片戰爭時為防英軍所建。`),src:MS},
+{nav:'台江大事 Q',t:'你不可不知的台江大事',tag:'輕觸問題卡，翻開答案',
+ body:'<div class="qcs">'+[
+  ['台江海岸線的變遷，和當地的歷史人文發展有什麼關係？','沙洲環抱的內海讓台江成為大航海時代的貿易港；後來曾文溪改道、淤積陸浮，內海變成鹽田、漁業與養殖為主的海岸，聚落與產業也跟著更迭。'],
+  ['什麼是「海汊（港）」文化？','河川併入台江及倒風內海的海汊交匯處，是史前遺址最密集的地方。人們沿水路建立聚落，也用海汊交換玉器、鐵器、石器。'],
+  ['台江發生過哪些重要的歷史事件？','1624年荷蘭人登陸北線尾、築熱蘭遮城；1661年鄭成功由鹿耳門進入台江；1684年鹿耳門成為唯一對渡口；1823年曾文溪改道；2009年成立台江國家公園。'],
+  ['為什麼台江曾經是東亞至東南亞的貿易核心？','臺灣位於日本、華南與呂宋之間的航線要津，大員港可轉運生絲、白銀、瓷器與香料，成為東亞轉口貿易的「會船處」。'],
+  ['昔日「熱蘭遮城」的功能是什麼？它在現今台江的哪裡？','荷蘭長官統治的中樞城堡，也是貿易據點；位置在一鯤鯓沙丘上，就是今天的安平古堡。'],
+  ['歷史上對台江地區重要影響的人物有哪些？','海商顏思齊、鄭芝龍；鄭成功、鄭經與陳永華；清將施琅；興建砲臺的姚瑩等人。']
+ ].map(([q,a])=>'<button class="qc"><span class="qq1"><b>Q</b>'+q+'</span><span class="qa1"><b>A</b>'+a+'</span></button>').join('')+'</div>',src:MS}
+]};
+TJ.quiz=[
+ Qz('荷蘭人最早在臺灣蓋商館的地方是哪裡？','北線尾（北汕尾）島南端',['赤崁','鹿港','淡水'],'1624年荷蘭人在北汕尾島南端建立臺灣第一棟西洋式商館。'),
+ Qz('北線尾中部的「熱勿律非堡」後來改叫什麼？','海堡',['紅毛城','億載金城','普羅民遮城'],'1627年建熱勿律非堡，1633年更名為海堡，1656年毀於暴風雨。'),
+ Qz('海堡毀壞後，給了鄭成功從哪條港道進入台江的機會？','鹿耳門港道',['大員港','打狗港','笨港'],'海堡毀於暴風雨後未再重建，1661年鄭成功順利由鹿耳門港道進入台江內海。'),
+ Qz('西拉雅人用哪個詞稱呼與漢人的以物易物？','Maviri',['Pacht','Real','Tayowan'],'漢人漁民以瑪瑙、瓷器、布、鹽交換鹿皮、鹿角等，西拉雅人稱為「Maviri」。'),
+ Qz('鄭氏時期，誰督導開闢鹽埕、興建孔廟？','陳永華',['施琅','揆一','姚瑩'],'諮議參軍陳永華修築瀨口鹽田，1665年興建孔廟、設立社學。')];
 
-const TOPICS=[MAPS,DUTCH,KOXINGA,STREET,PORTS,SAYINGS,POEMS,FOLK,DISTRICTS,SEASONS,NATURE];
-const NUM=['壹','貳','參','肆','伍','陸','柒','捌','玖','拾','拾壹','拾貳'];
+
+const TOPICS=[TJ,MAPS,DUTCH,KOXINGA,STREET,PORTS,SAYINGS,POEMS,FOLK,DISTRICTS,SEASONS,NATURE];
+const NUM=['壹','貳','參','肆','伍','陸','柒','捌','玖','拾','拾壹','拾貳','拾參'];
 const $=id=>document.getElementById(id);
 const SRC=k=>'data-k="'+k+'" src="'+IMM(k)+'"'+(IMM(k)!==IML(k)?' srcset="'+IMM(k)+' 1000w, '+IML(k)+' 1900w" sizes="100vw"':'');
 
 /* ---------- home ---------- */
 $('hbg').style.backgroundImage='url('+IMM('m1644c')+')';
-$('tiles').innerHTML=TOPICS.map((t,i)=>(i===0?'<div class="tgrp">台江內海的歷史人文・鄭道聰講座</div>':i===8?'<div class="tgrp">延伸探索・台南的街區、節令與自然</div>':'')+'<button class="tile" data-i="'+i+'"><img src="'+IMT(t.cover)+'" alt=""><div><b>'+t.name+'</b><span>'+t.sub+'</span></div><i>'+NUM[i]+'</i></button>').join('');
+const tileH=(t,i)=>'<button class="tile" data-i="'+i+'"><img src="'+IMT(t.cover)+'" alt=""><div><b>'+t.name+'</b><span>'+t.sub+'</span></div><i>'+NUM[i]+'</i></button>';
+$('feat').innerHTML='<div class="tgrp">從北線尾看台江・台江文化館展板</div>'+tileH(TOPICS[0],0);
+$('feat').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openTopic(+b.dataset.i)});
+$('tiles').innerHTML=TOPICS.map((t,i)=>i===0?'':((i===1?'<div class="tgrp">台江內海的歷史人文・鄭道聰講座</div>':i===9?'<div class="tgrp">延伸探索・台南的街區、節令與自然</div>':'')+tileH(t,i))).join('');
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openTopic(+b.dataset.i)});
 $('aboutBtn').onclick=()=>$('about').hidden=false;
 $('aboutX').onclick=()=>$('about').hidden=true;
@@ -840,9 +927,16 @@ function setStage(slide,k,c){
   hookImg(img);slide.querySelector('.mcap').innerHTML=c||'';
 }
 function toggleFull(slide){slide.classList.toggle('full');setTimeout(()=>refitIn(slide),420)}
+function csHTML(s){
+  return '<div class="mstage cs"><div class="csw">'+s.cs.map(([k,l],j)=>'<img decoding="async" src="'+IMM(k)+'" alt="'+l+'" style="opacity:'+(j?0:1)+'">').join('')+'</div>'+
+   '<div class="csbar"><div class="cslab">'+s.cs.map(([k,l],j)=>'<span class="'+(j?'':'on')+'">'+l+'</span>').join('')+'</div><input type="range" class="csr" min="0" max="'+((s.cs.length-1)*100)+'" value="0" aria-label="拖曳切換世紀"></div></div>';
+}
+function csSet(r){const v=+r.value/100,st=r.closest('.mstage');st.querySelectorAll('.csw img').forEach((im,j)=>im.style.opacity=Math.max(0,1-Math.abs(v-j)));
+  st.querySelectorAll('.cslab span').forEach((s,j)=>s.classList.toggle('on',Math.round(v)===j))}
+document.addEventListener('input',e=>{if(e.target.classList.contains('csr'))csSet(e.target)});
 function renderDeck(t,body,chips){
   body.innerHTML='<div class="track" id="track">'+t.slides.map((s,i)=>{const has=s.imgs&&s.imgs.length;
-    return '<section class="slide'+(has?'':' noimg')+'">'+(has?stageHTML(s,i):'')+noteHTML(s)+'</section>'}).join('')+'</div>'+
+    return '<section class="slide'+(has||s.cs?'':' noimg')+'">'+(s.cs?csHTML(s):has?stageHTML(s,i):'')+noteHTML(s)+'</section>'}).join('')+'</div>'+
    '<button class="arrow prev" id="pv" aria-label="上一頁">'+SVG_L+'</button><button class="arrow next" id="nx" aria-label="下一頁">'+SVG_R+'</button>';
   if(t.timeline)chips.classList.add('tl');
   chips.innerHTML=t.slides.map((s,i)=>'<button class="chip" data-i="'+i+'">'+(s.nav||s.t)+'</button>').join('');
@@ -864,6 +958,8 @@ function renderDeck(t,body,chips){
       slide.querySelectorAll('.thumbs button').forEach((b,k)=>b.classList.toggle('on',k===j));return}
     const zb=e.target.closest('.zctl button');if(zb){zbtn(zb);return}
     if(e.target.closest('.ntog')){toggleFull(slide);return}
+    const qc=e.target.closest('.qc');if(qc){qc.classList.toggle('on');return}
+    const cl=e.target.closest('.cslab span');if(cl){const r=slide.querySelector('.csr');r.value=[...cl.parentNode.children].indexOf(cl)*100;csSet(r);return}
     if(e.target.closest('.match'))return matchTap(e);
     if(e.target.closest('.mreset'))return matchReset(slide);
     const pb=e.target.closest('[data-port]');
