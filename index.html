@@ -119,7 +119,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .tbl th{color:var(--seal);white-space:nowrap}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);width:clamp(56px,4vw,76px);height:clamp(96px,14vh,150px);border-radius:12px;background:rgba(13,34,48,.78);color:var(--paper);display:grid;place-items:center;z-index:3;border:1px solid rgba(243,232,207,.2)}
 .arrow:active{background:var(--teal)}
-.arrow[disabled]{opacity:.2}
+.arrow[disabled]{display:none}
 .arrow svg{width:60%;height:60%}
 .prev{left:max(.6vw,4px)}.next{right:max(.6vw,4px)}
 .chips{display:flex;gap:10px;overflow-x:auto;padding:clamp(8px,1.1vh,16px) max(2vw,16px);background:var(--sea);scrollbar-width:none;border-top:1px solid rgba(243,232,207,.12);position:relative}
@@ -386,7 +386,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/7 15:14</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/7 15:23</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -420,7 +420,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12070714",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12070723",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1421,6 +1421,10 @@ const temple=(x,y,w,wall,roof)=>`<g transform="translate(${x} ${y})"><rect x="0"
  <path d="M-30 50q${w/2+30} -30 ${w+60} 0l-14 -40q${-w/2-16} -20 ${-w-32} 0z" fill="${roof}"/><path d="M-30 10q-10 -24 -24 -30M${w+30} 10q10 -24 24 -30" stroke="${roof}" stroke-width="8" fill="none" stroke-linecap="round"/>
  <path d="M${w*.2} 20q${w*.3} -40 ${w*.6} 0" fill="${roof}"/><rect x="${w/2-34}" y="90" width="68" height="100" fill="#7a1d10"/><path d="M${w/2} 90v100" stroke="#d9b46a" stroke-width="3"/>
  <rect x="20" y="100" width="40" height="50" fill="#5a3a22"/><rect x="${w-60}" y="100" width="40" height="50" fill="#5a3a22"/><circle cx="${w/2-12}" cy="140" r="3" fill="#d9b46a"/><circle cx="${w/2+12}" cy="140" r="3" fill="#d9b46a"/></g>`;
+const SVG_FC='<image href="'+IML('fucheng')+'" width="1800" height="1011"/>'+
+ '<g><rect x="1210" y="14" width="576" height="84" rx="12" fill="rgba(13,34,48,.82)"/><text x="1498" y="52" text-anchor="middle" class="amt" style="font-size:30px">府城街道與港道圖</text><text x="1498" y="84" text-anchor="middle" class="ams" style="font-size:21px">描繪清代中葉府城（約18世紀後半，推估）・現代繪製</text></g>'+
+ '<g><rect x="8" y="8" width="360" height="38" rx="8" fill="rgba(13,34,48,.8)"/><text x="188" y="35" text-anchor="middle" class="ams" style="font-size:19px">原圖沒有畫出的城門與碑記</text></g>'+
+ '<g><rect x="1352" y="850" width="434" height="38" rx="8" fill="rgba(13,34,48,.8)"/><text x="1569" y="877" text-anchor="middle" class="ams" style="font-size:19px">民俗器物（圖上沒有固定位置）</text></g>';
 const SVG_S=`<rect width="1600" height="1000" fill="url(#amSky)"/>
 <rect x="0" y="400" width="720" height="170" fill="#b99a62" stroke="#8a6b3a" stroke-width="2"/>
 <path d="M0 400${Array.from({length:18},(_,i)=>'h20v-16h20v16').join('')}" fill="#b99a62" stroke="#8a6b3a" stroke-width="2"/>
@@ -1530,17 +1534,17 @@ const SC={
  {x:1300,y:770,up:1,side:'人物',t:'販夫走卒',imgs:[{k:'sc0',c:'販夫走卒（康熙年間古地圖局部）'}],d:'在渡頭邊挑貨的販夫走卒，右為原住民的挑夫。'},
  {x:1460,y:790,up:1,side:'器物',t:'糖間的粗糖',imgs:[{k:'sc8',c:'糖間（康熙年間古地圖局部）'}],d:'將城外製作的粗糖運至城內的糖間，經過再熬製成細糖。左側布袋是粗糖，右側是糖熬煮後經過糖漏過濾雜質。'},
  {x:560,y:760,up:1,side:'建築',t:'大井頭',imgs:[{k:'sc16',c:'大井頭（康熙年間古地圖局部）'},{k:'well1',c:'古蹟大井頭舊照'},{k:'well2',c:'今日大井頭'}],d:'「大井，在西定坊。來台之人，在此登岸，名曰大井頭是也。」（《臺灣縣志》）大井頭是府城最初的渡口，旁邊有舖戶，官爺在此商談、用布袋裝米。'}]},
- street:{title:'府城港區・街屋與廟宇圖解',svg:SVG_S,items:[
- {x:340,y:250,up:1,side:'建築',t:'大西門（鎮海門）',imgs:[{k:'westgate',c:'大西門舊照'}],d:'大西門位在現今民權路和西門路口，又名「鎮海門」。從鹿耳門向東航行，以大西門城為指標。1904年日人為改善交通，拓寬道路，拆除西門城垣以及大西門。'},
- {x:873,y:360,up:1,side:'建築',t:'接官亭石坊',imgs:[{k:'arch',c:'接官亭石坊'},{k:'jg2',c:'接官亭石坊圖'},{k:'jg1',c:'接官亭古圖'},{k:'jg3',c:'接官亭一帶圖'}],d:'乾隆四年（1739），台灣道鄂善於鎮渡頭建接官亭。乾隆四十一年（1777），臺灣知府蔣元樞重修，建石坊、鐘鼓樓、峴山亭、官廳、公館、風神位、大士殿。'},
- {x:280,y:690,up:1,side:'建築',t:'安瀾橋',imgs:[{k:'anlan',c:'重建安瀾橋碑記'}],d:'接官亭左前方是安瀾橋，跨南河港。橋「亘古造創，行人接踵，船艇出入」；乾隆甲午年（1774）北郊蘇萬利立〈重建安瀾橋碑記〉。'},
- {x:528,y:660,up:1,side:'器物',t:'重建安瀾橋碑記',imgs:[{k:'anlan',c:'重建安瀾橋碑記'}],d:'乾隆甲午仲春穀旦，北郊蘇萬利立石（乾隆三十九年，1774），記錄董事侯宗興等募南濠、南勢行眾重建安瀾橋的經過。'},
- {x:615,y:540,up:1,side:'建築',t:'十字大街的店舖',imgs:[{k:'sc6',c:'帽舖（康熙年間古地圖局部）'},{k:'sc2',c:'鞋舖（康熙年間古地圖局部）'},{k:'sc3',c:'賣貨郎（康熙年間古地圖局部）'}],d:'十字大街有鞋街、帽街、草花街、竹子街等街道。古地圖畫下了帽舖、鞋舖裡試鞋的人，以及路邊叫賣的貨郎。'},
- {x:1175,y:330,up:1,side:'廟宇',t:'水仙宮',imgs:[{k:'shuixian',c:'日本時代明信片：水仙宮'}],d:'上帝廟是城內街道的中心，水仙宮是港區的中心。午後漲潮，水船都泊水仙宮；年終避債的人，也到水仙宮看戲。'},
- {x:1450,y:320,up:1,side:'廟宇',t:'媽祖廟',imgs:[{k:'sc17',c:'媽祖廟（康熙年間古地圖局部）'},{k:'mazu',c:'林園鳳芸宮媽祖海巡'}],d:'康熙年間古地圖畫出媽祖廟的主持僧人和官爺，以及千里眼塑像。海舶商人崇敬媽祖，各行商會皆以媽祖聖誕為祭祀日；每逢三月府城尤為熱鬧，港區為盛。'},
- {x:1420,y:600,up:1,side:'民俗器物',t:'七娘媽亭',imgs:[{k:'qi1',c:'台南七娘媽亭'},{k:'qi2',c:'石井七娘媽亭'},{k:'qi4',c:'泉州七娘媽亭、七娘媽轎'}],d:'府城民俗「七娘媽生，做十六歲」。從台南、石井、安海到泉州，七娘媽亭與七娘媽燈，可見兩岸港市共同的民俗。'},
- {x:1080,y:690,up:1,side:'民俗器物',t:'王船',imgs:[{k:'wangchuan',c:'西港慶安宮王船'}],d:'府城境內有燒王船，皆至台江內海邊送王；1926年運河開通之後，各廟送王即巡至運河邊燒王船。'},
- {x:1170,y:770,side:'民俗器物',t:'水手爺',imgs:[{k:'shuishou',c:'東港東隆宮王船上的水手爺'}],d:'王船上以紙糊的水手，稱為「水手爺」。'}]}
+ street:{title:'府城港區・街屋與廟宇圖解',img:1,vb:[1800,1011],svg:()=>SVG_FC,items:[
+ {x:70,y:92,side:'建築',lab:'大西門',t:'大西門（鎮海門）',imgs:[{k:'westgate',c:'大西門舊照'}],d:'大西門位在現今民權路和西門路口，又名「鎮海門」。從鹿耳門向東航行，以大西門城為指標。1904年日人為改善交通，拓寬道路，拆除西門城垣以及大西門。'},
+ {x:930,y:800,up:1,side:'建築',t:'接官亭石坊',imgs:[{k:'arch',c:'接官亭石坊'},{k:'jg2',c:'接官亭石坊圖'},{k:'jg1',c:'接官亭古圖'},{k:'jg3',c:'接官亭一帶圖'}],d:'乾隆四年（1739），台灣道鄂善於鎮渡頭建接官亭。乾隆四十一年（1777），臺灣知府蔣元樞重修，建石坊、鐘鼓樓、峴山亭、官廳、公館、風神位、大士殿。'},
+ {x:1110,y:885,up:1,side:'建築',t:'安瀾橋',imgs:[{k:'anlan',c:'重建安瀾橋碑記'}],d:'接官亭左前方是安瀾橋，跨南河港。橋「亘古造創，行人接踵，船艇出入」；乾隆甲午年（1774）北郊蘇萬利立〈重建安瀾橋碑記〉。'},
+ {x:1245,y:918,side:'器物',t:'重建安瀾橋碑記',imgs:[{k:'anlan',c:'重建安瀾橋碑記'}],d:'乾隆甲午仲春穀旦，北郊蘇萬利立石（乾隆三十九年，1774），記錄董事侯宗興等募南濠、南勢行眾重建安瀾橋的經過。'},
+ {x:930,y:262,up:1,side:'建築',t:'十字大街的店舖',imgs:[{k:'sc6',c:'帽舖（康熙年間古地圖局部）'},{k:'sc2',c:'鞋舖（康熙年間古地圖局部）'},{k:'sc3',c:'賣貨郎（康熙年間古地圖局部）'}],d:'十字大街有鞋街、帽街、草花街、竹子街等街道。古地圖畫下了帽舖、鞋舖裡試鞋的人，以及路邊叫賣的貨郎。'},
+ {x:790,y:715,up:1,side:'廟宇',t:'水仙宮',imgs:[{k:'shuixian',c:'日本時代明信片：水仙宮'}],d:'上帝廟是城內街道的中心，水仙宮是港區的中心。午後漲潮，水船都泊水仙宮；年終避債的人，也到水仙宮看戲。'},
+ {x:712,y:555,up:1,side:'廟宇',t:'媽祖廟',imgs:[{k:'sc17',c:'媽祖廟（康熙年間古地圖局部）'},{k:'mazu',c:'林園鳳芸宮媽祖海巡'}],d:'康熙年間古地圖畫出媽祖廟的主持僧人和官爺，以及千里眼塑像。海舶商人崇敬媽祖，各行商會皆以媽祖聖誕為祭祀日；每逢三月府城尤為熱鬧，港區為盛。'},
+ {x:1450,y:960,up:1,side:'民俗器物',t:'七娘媽亭',imgs:[{k:'qi1',c:'台南七娘媽亭'},{k:'qi2',c:'石井七娘媽亭'},{k:'qi4',c:'泉州七娘媽亭、七娘媽轎'}],d:'府城民俗「七娘媽生，做十六歲」。從台南、石井、安海到泉州，七娘媽亭與七娘媽燈，可見兩岸港市共同的民俗。'},
+ {x:1590,y:960,up:1,side:'民俗器物',t:'王船',imgs:[{k:'wangchuan',c:'西港慶安宮王船'}],d:'府城境內有燒王船，皆至台江內海邊送王；1926年運河開通之後，各廟送王即巡至運河邊燒王船。'},
+ {x:1720,y:960,up:1,side:'民俗器物',t:'水手爺',imgs:[{k:'shuishou',c:'東港東隆宮王船上的水手爺'}],d:'王船上以紙糊的水手，稱為「水手爺」。'}]}
 };
 const DG='二○○○年，福建東山縣冬古海域水下發現鄭成功古戰船沈船遺址，打撈出銅銃、鐵炮、戰丸和瓷器等文物。',EU='十七世紀歐洲人在東亞海域使用的兵器之一。';
 Object.values(SC).forEach(s=>s.items.forEach(o=>o.d=o.d.replace('DG',DG).replace('EU',EU)));
@@ -1553,9 +1557,9 @@ const capOf=i=>{const c=i.c;let src='鄭道聰講座簡報',y='';
  return c+'<span class="sy">圖片來源：'+src+(y?'・'+y:'')+'</span>'};
 function html(id){const s=SC[id],vb=s.vb||[1600,1000],sv=typeof s.svg==='function'?s.svg():s.svg;
  const hs=s.items.map((o,i)=>s.raw?'<g class="am-hs raw" data-arm="'+i+'" role="button" aria-label="'+o.t+'"><circle class="hit" cx="'+o.x+'" cy="'+o.y+'" r="'+(o.r||50)+'"/><circle class="hit" cx="'+o.bx+'" cy="'+o.by+'" r="36"/><g transform="translate('+o.bx+' '+o.by+')"><circle class="ring" r="22"/><circle class="sel" r="26"/></g></g>':
-  '<g class="am-hs" data-arm="'+i+'" transform="translate('+o.x+' '+o.y+')" role="button" aria-label="'+o.t+'"><circle class="hit" r="46"/><circle class="ring" r="20"/><circle class="dot" r="17"/><text y="6" text-anchor="middle" class="amn">'+(i+1)+'</text>'+(o.nol?'':'<text y="'+(o.up?-30:48)+'" text-anchor="middle" class="aml">'+(o.lab||o.t)+'</text>')+'</g>').join('');
+  '<g class="am-hs" data-arm="'+i+'" transform="translate('+o.x+' '+o.y+')'+(s.img?' scale(1.45)':'')+'" role="button" aria-label="'+o.t+'"><circle class="hit" r="46"/><circle class="ring" r="20"/><circle class="dot" r="17"/><text y="6" text-anchor="middle" class="amn">'+(i+1)+'</text>'+(o.nol?'':'<text y="'+(o.up?-30:48)+'" text-anchor="middle" class="aml">'+(o.lab||o.t)+'</text>')+'</g>').join('');
  return '<div class="mstage arm'+(s.raw?' raw':'')+'" data-sc="'+id+'"><div class="armw"><svg viewBox="0 0 '+vb[0]+' '+vb[1]+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+(s.title||'鄭荷交戰兵器與裝備示意')+'（示意繪圖）">'+DEFS+sv+
-  (s.raw?'':'<g><rect x="520" y="30" width="560" height="60" rx="12" fill="rgba(13,34,48,.78)"/><text x="800" y="71" text-anchor="middle" class="amt">'+s.title+'</text></g>'+
+  (s.raw||s.img?'':'<g><rect x="520" y="30" width="560" height="60" rx="12" fill="rgba(13,34,48,.78)"/><text x="800" y="71" text-anchor="middle" class="amt">'+s.title+'</text></g>'+
   '<g transform="translate(1440 950)"><rect x="-120" y="-30" width="140" height="44" rx="8" fill="rgba(181,48,28,.9)"/><text x="-50" y="0" text-anchor="middle" class="ams">示意繪圖</text></g>')+hs+
   '</svg></div><div class="armhint">輕觸圖上閃爍的光點，說明欄會出現原圖與介紹</div></div>'}
 function note(id,intro,outro){const s=SC[id];
@@ -1688,8 +1692,8 @@ mergeScene(TJ,'tjbay',[['走過四百年',220,150,{nol:1}],['西拉雅',470,250]
   body:ARM.note('port',P(`台江逐漸浮覆後的府城渡頭：帆船停在外海，船員各司其職，人與貨物要靠竹筏、牛車接駁上岸，再過磅、挑運進城。`),OUT),
   src:'示意繪圖（依鄭道聰講座簡報與康熙年間古地圖重繪，2026年）'});
  ins(PORTS,'港口守護廟',{nav:'街屋廟宇圖解',t:'府城港區：街屋與廟宇圖解',arm:'street',tag:'輕觸圖上的光點，這裡會出現原圖與介紹',
-  body:ARM.note('street',P(`府城港區的城門、石坊、橋與碑、店舖、廟宇與民俗器物，集合在同一張圖裡。`),OUT),
-  src:'示意繪圖（依鄭道聰講座簡報重繪，2026年）'});}
+  body:ARM.note('street',P(`底圖是「府城街道與港道圖」（現代繪製，描繪清代府城）。光點標在圖上對應的街巷、廟宇與渡頭；城門、碑記與民俗器物另外標在圖邊。`),P(`地名與建築位置以原圖為準。原圖沒有畫出的大西門、碑記與民俗器物，光點只是放在圖邊，方便點選。`)),
+  src:'府城街道與港道圖（現代繪製，描繪清代府城），鄭道聰講座簡報'});}
 
 /* ---- 台江歷史：其餘各頁併入場景插畫 ---- */
 function mergeInto(T,id,lst){const S=ARM.SC[id];lst.forEach(([nav,w,o])=>{const i=T.slides.findIndex(s=>s.nav===nav);if(i<0)return;const s=T.slides.splice(i,1)[0];
@@ -1704,7 +1708,7 @@ mergeInto(DUTCH,'tayouan',[['熱蘭遮城圖',0],['1635 鳥瞰',1],['畫中的�
  {nav:'鄭荷之戰經過',yr:'1661–1662',t:'鄭荷之戰：一步步看懂',tag:'輕觸圖上的光點，右邊會出現原圖與介紹',
   intro:P(`1661年4月30日鄭軍從鹿耳門進入台江，到1662年2月荷蘭人撤出台灣，前後約九個月。依時間順序輕觸光點，看每一步發生在哪裡。`),
   outro:P(`本圖為示意繪圖，依展板、版畫與歷史地圖概略重繪，並非真實比例。`),src:'示意繪圖（依鄭道聰講座簡報與古戰場碑記重繪，2026年）'})}
-mergeInto(PORTS,'street',[['大西門',0],['接官亭',1],['安瀾橋',3],['十字大街',4],['港口守護廟',[1223,440]],['蔡拚蔡',[600,700]],['五馬朝江',[170,90,{up:0}]]]);
+mergeInto(PORTS,'street',[['大西門',0],['接官亭',1],['安瀾橋',3],['十字大街',4],['港口守護廟',[1180,560,{up:1}]],['蔡拚蔡',[250,92,{lab:'蔡拚蔡'}]],['五馬朝江',[620,770,{up:1}]]]);
 mergeInto(PORTS,'port',[['帆船與船員',0],['大井頭',11]]);
 {const at=PORTS.slides.findIndex(x=>x.nav==='渡頭圖解')+1;
  mergeScene(PORTS,'canal',[['安平第一橋',300,450,{up:1}],['1926 運河開通',800,300,{up:1}],['運河舊影',1060,560,{act:'boats'}],['今日五條港',1415,800,{nol:1}]],at,
