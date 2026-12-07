@@ -316,7 +316,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
  body{overflow:auto}
  .htitle{max-width:100%}
  .htop{display:block}.feat{margin-top:1em}
- .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .tile{grid-template-columns:clamp(48px,7vw,90px) 1fr;gap:.5em}
  .slide{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;--ar:16px}
  .slide.noimg{display:block;padding:12px 16px}
@@ -325,7 +325,8 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
  .ntog,.tapme{display:none}
  .mstage.cs{height:min(80vh,120vw)}
  .mstage.an{height:auto;min-height:0}
- .mstage.arm{height:auto;min-height:0}.arm .armw{position:relative;inset:auto;aspect-ratio:1600/1000}.armhint{display:none}
+ .mstage.arm{height:auto;min-height:0}.arm .armw{position:relative;inset:auto;aspect-ratio:var(--vr,1600/1000)}
+.armhint{display:none}
 
  .an .anw{position:relative;inset:auto;aspect-ratio:1000/811}
  .ancap{position:relative;left:auto;bottom:auto;max-width:none;margin:8px 12px;font-size:.85em}
@@ -341,6 +342,31 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
  .flips{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));grid-auto-rows:minmax(220px,auto)}
  .bar h2 small{display:none}
  .meta{grid-template-columns:1fr}
+}
+@media (max-width:700px),(max-height:500px) and (orientation:landscape){
+ .bar{gap:8px;padding:6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left))}
+ .bar .btn{min-height:44px;min-width:44px;padding:0 .7em;font-size:15px;border-radius:10px}
+ #homeBtn{font-size:0;gap:0;padding:0}#homeBtn svg{width:24px;height:24px}
+ .bar h2{font-size:clamp(16px,4.6vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;letter-spacing:.02em}
+ .sndbtn{margin-right:0}.sndbtn small{display:none}
+ .bar .count{font-size:12px}
+ .chips{gap:6px;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+ .chips.tl{padding-top:22px}.chips.tl::before{top:14px}.chips.tl .chip::before{top:-12px;width:14px;height:14px;margin-left:-7px}
+ .chip{min-height:44px;font-size:.82em;padding:.2em .9em}
+ .slide>.note{margin:10px 12px}
+}
+@media (max-width:700px),(max-height:500px) and (orientation:landscape){.hin{grid-template-rows:auto auto auto;align-content:start}.hin .tiles{min-height:auto}}
+@media (max-width:700px){
+ .htitle h1{font-size:clamp(30px,9vw,44px)}
+ .htitle p{font-size:clamp(16px,4.6vw,22px)}
+ .hin{padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+ .tile{grid-template-columns:56px 1fr}
+ .tile b{font-size:1.05em}
+ .hfoot{font-size:.72em}
+ .qz{width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)}
+}
+@media (max-height:500px) and (orientation:landscape){
+ .mstage.arm .armw,.an .anw{max-height:calc(100dvh - 140px);margin:0 auto}
 }
 @media (orientation:portrait) and (min-width:701px){.tcol .tile{display:flex;flex-direction:column;align-items:stretch;gap:.4em;padding:.5em .5em .7em}.tcol .tile img{flex:1 1 0;min-height:0;aspect-ratio:auto;height:auto}.tcol .tile b{font-size:1.25em}}
 @media (max-width:700px){.tiles{grid-template-columns:1fr}.tcol .tile{flex:none;min-height:76px}}
@@ -386,7 +412,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/7 22:59</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/7 23:10</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -421,7 +447,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12071459",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12071510",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1545,7 +1571,7 @@ const capOf=i=>{const c=i.c;let src='鄭道聰講座簡報',y='';
 function html(id){const s=SC[id],vb=s.vb||[1600,1000],sv=typeof s.svg==='function'?s.svg():s.svg;
  const hs=s.items.map((o,i)=>s.raw?'<g class="am-hs raw" data-arm="'+i+'" role="button" aria-label="'+o.t+'"><circle class="hit" cx="'+o.x+'" cy="'+o.y+'" r="'+(o.r||50)+'"/><circle class="hit" cx="'+o.bx+'" cy="'+o.by+'" r="36"/><g transform="translate('+o.bx+' '+o.by+')"><circle class="ring" r="22"/><circle class="sel" r="26"/></g></g>':
   '<g class="am-hs" data-arm="'+i+'" transform="translate('+o.x+' '+o.y+')'+(s.img?' scale(1.45)':'')+'" role="button" aria-label="'+o.t+'"><circle class="hit" r="46"/><circle class="ring" r="20"/><circle class="dot" r="17"/><text y="6" text-anchor="middle" class="amn">'+(i+1)+'</text>'+(o.nol?'':'<text y="'+(o.up?-30:48)+'" text-anchor="middle" class="aml">'+(o.lab||o.t)+'</text>')+'</g>').join('');
- return '<div class="mstage arm'+(s.raw?' raw':'')+'" data-sc="'+id+'"><div class="armw"><svg viewBox="0 0 '+vb[0]+' '+vb[1]+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+(s.title||'鄭荷交戰兵器與裝備示意')+'（示意繪圖）">'+DEFS+sv+
+ return '<div class="mstage arm'+(s.raw?' raw':'')+'" data-sc="'+id+'"><div class="armw" style="--vr:'+vb[0]+'/'+vb[1]+'"><svg viewBox="0 0 '+vb[0]+' '+vb[1]+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+(s.title||'鄭荷交戰兵器與裝備示意')+'（示意繪圖）">'+DEFS+sv+
   (s.raw||s.img?'':'<g><rect x="520" y="30" width="560" height="60" rx="12" fill="rgba(13,34,48,.78)"/><text x="800" y="71" text-anchor="middle" class="amt">'+s.title+'</text></g>'+
   '<g transform="translate(1440 950)"><rect x="-120" y="-30" width="140" height="44" rx="8" fill="rgba(181,48,28,.9)"/><text x="-50" y="0" text-anchor="middle" class="ams">示意繪圖</text></g>')+hs+
   '</svg></div><div class="armhint">輕觸圖上閃爍的光點，說明欄會出現原圖與介紹</div></div>'}
