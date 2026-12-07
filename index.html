@@ -386,7 +386,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/7 18:28</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/7 22:59</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -416,12 +416,12 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
   <p>主題分為「台江歷史」與「地貌、古地圖與港道」兩大類，共六個主題。</p>
   <p>標示「走進台江的風景」的段落，文字整理自館方提供的「走進台江的風景」互動畫面素材；畫面插畫不在本展使用。</p>
   <p>「鄭荷時代的台江」主題的文字，依台江文化館「走過台江四百年」常設展展板內容整理；展板、燈箱與書頁不以翻拍照片呈現，依據改以文字註明。</p>
-  <p>標示「本站示意繪圖」的圖，為本展以 AI 協作繪製的示意圖；「你在這裡」與「大員市鎮」兩張插畫由 JO 提供，以 AI（GPT）繪製，2026年。</p>
+  <p>標示「本站示意繪圖」的圖，為本展以 AI 協作繪製的示意圖；「你在這裡」「大員市鎮」與「鄭荷對陣」兵器三張插畫由 JO 提供，以 AI（GPT）繪製，2026年。</p>
   <p>文字以講座原文為本，略作分段整理；圖像館藏與來源依簡報所載標示，未標示者為講座使用圖片。</p>
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12071028",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12071459",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1534,7 +1534,7 @@ const DG='二○○○年，福建東山縣冬古海域水下發現鄭成功古�
 Object.values(SC).forEach(s=>s.items.forEach(o=>o.d=o.d.replace('DG',DG).replace('EU',EU)));
 const YRX=/\d{3,4}|世紀|康熙|雍正|乾隆|嘉慶|同治|昭和|日治|日本時代|今日|[○〇][○〇一二三四五六七八九]{3}年/;
 const capOf=i=>{const c=i.c;let src='鄭道聰講座簡報',y='';
- if(/^wp/.test(i.k)){src='鄭荷交戰兵器與裝備示意插畫（JO 提供）';y='2026年繪製'}
+ if(/^wp/.test(i.k)){src='鄭荷交戰兵器與裝備示意插畫（JO 提供，AI 繪製（GPT））';y='2026年'}
  else if(/^dr_/.test(i.k)){src='本站示意繪圖（AI 協作繪製）';y='2026年'}
  else if(/^jo_(here|tay)/.test(i.k)){src='JO 提供，AI 繪製（GPT）';y='2026年'}
  else if(/（插畫）/.test(c))src='「走進台江的風景」互動畫面插畫'
@@ -1671,7 +1671,7 @@ mergeScene(TJ,'tjbay',[['走過四百年',220,150,{nol:1}],['西拉雅',470,250]
  const OUT=P(`本圖為示意繪圖，人物、建築與場景為依時代概略重繪，並非真實比例或考證復原；文物外觀以原圖為準。`);
  {KOXINGA.slides=KOXINGA.slides.filter(x=>!['戰船','鄭軍兵器','荷西兵器'].includes(x.nav));KOXINGA.slides.splice(0,0,{nav:'鄭荷對陣',yr:'1661–1662',t:'鄭荷對陣：兵器與戰船',arm:'weapons',tag:'輕觸圖上的光點，這裡會出現文物原圖與介紹',
   body:ARM.note('weapons',P(`左邊是鄭軍著甲步兵，右邊是荷蘭東印度公司的歐洲籍火槍兵，兩門火砲在中間相對。圖上每個閃爍的光點，都是講座簡報裡出現過的兵器或戰船。輕觸光點，人物就會出招，對方也會有反應；這裡同時會出現文物原圖與介紹。`),P(`插畫上的「史料提醒」：安平壺俗稱「國姓瓶」，作為鄭軍火藥罐的說法仍屬傳說；人物、船型與裝備為概括示意，並非單一士兵的完整配備或特定戰役復原；服裝色彩、帽形及部分細節為推定，並非駐臺軍隊統一制服。`)),
-  src:'插畫：1661–1662 鄭荷交戰兵器與裝備示意（JO 提供，2026年）；文物照片：鄭道聰講座簡報'});}
+  src:'插畫：1661–1662 鄭荷交戰兵器與裝備示意（JO 提供，AI 繪製（GPT），2026年）；文物照片：鄭道聰講座簡報'});}
  ins(DUTCH,'東印度輿圖',{nav:'大員市鎮圖解',t:'大員市鎮：建築與人物圖解',arm:'tayouan',tag:'輕觸圖上的光點，這裡會出現原圖局部與介紹',
   body:ARM.note('tayouan',P(`以1644年〈福爾摩沙島大員港鳥瞰圖〉為主題的大員市鎮：右邊是熱蘭遮城與外城，左邊是漢人市街，前方是港口船隻與北線尾的交易。上方12到17是延伸閱讀與後世名稱。點圖上的編號，說明欄會出現原圖與介紹。`),P(`本圖為導覽示意插畫（JO 提供，AI 繪製（GPT），2026年），延伸閱讀含其他時期內容，非同年實景復原。`)),
   src:'JO 提供，AI 繪製（GPT），2026年'});
