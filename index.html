@@ -471,7 +471,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 09:41</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 09:48</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -507,7 +507,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080141",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080148",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1629,7 +1629,7 @@ const capOf=i=>{const c=i.c;let src='鄭道聰講座簡報',y='';
 function html(id){const s=SC[id],vb=s.vb||[1600,1000],sv=typeof s.svg==='function'?s.svg():s.svg;
  const hs=s.items.map((o,i)=>s.raw?'<g class="am-hs raw" data-arm="'+i+'" role="button" aria-label="'+o.t+'"><circle class="hit" cx="'+o.x+'" cy="'+o.y+'" r="'+(o.r||50)+'"/><circle class="hit" cx="'+o.bx+'" cy="'+o.by+'" r="36"/><g transform="translate('+o.bx+' '+o.by+')"><circle class="ring" r="22"/><circle class="sel" r="26"/></g></g>':
   '<g class="am-hs" data-arm="'+i+'" transform="translate('+o.x+' '+o.y+')'+(s.img?' scale(1.45)':'')+'" role="button" aria-label="'+o.t+'"><circle class="hit" r="46"/><circle class="ring" r="20"/><circle class="dot" r="17"/><text y="6" text-anchor="middle" class="amn">'+(i+1)+'</text>'+(o.nol?'':'<text y="'+(o.up?-30:48)+'" text-anchor="middle" class="aml">'+(o.lab||o.t)+'</text>')+'</g>').join('');
- return '<div class="mstage arm'+(s.raw?' raw':'')+'" data-sc="'+id+'"><div class="armw" style="--vr:'+vb[0]+'/'+vb[1]+'"><svg viewBox="0 0 '+vb[0]+' '+vb[1]+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+(s.title||'鄭荷交戰兵器與裝備示意')+'（示意繪圖）">'+DEFS+sv+
+ return '<div class="mstage arm'+(s.raw?' raw':'')+'" data-sc="'+id+'"><div class="armw" style="--vr:'+vb[0]+'/'+vb[1]+'"><svg viewBox="0 0 '+vb[0]+' '+vb[1]+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+(s.title||'鄭荷交戰兵器與裝備示意')+'（示意繪圖）">'+DEFS+'<g id="lvb-'+id+'">'+sv+'</g>'+
   (s.raw||s.img?'':'<g><rect x="520" y="30" width="560" height="60" rx="12" fill="rgba(13,34,48,.78)"/><text x="800" y="71" text-anchor="middle" class="amt">'+s.title+'</text></g>'+
   '<g transform="translate(1440 950)"><rect x="-120" y="-30" width="140" height="44" rx="8" fill="rgba(181,48,28,.9)"/><text x="-50" y="0" text-anchor="middle" class="ams">示意繪圖</text></g>')+hs+
   '</svg></div><div class="armhint">輕觸圖上閃爍的光點，說明欄會出現原圖與介紹</div></div>'}
@@ -1733,8 +1733,26 @@ function show(slide,i,j,noplay){const st=slide.querySelector('.mstage.arm'),s=SC
    '<span class="armzm" aria-hidden="true">輕觸放大</span>'+(o.imgs.length>1?'<span class="armdots">'+o.imgs.map((m,k)=>'<i class="'+(k===j?'on':'')+'"></i>').join('')+'</span><span class="armnum">'+(j+1)+' / '+o.imgs.length+'</span>':'')+
    '</div><p class="armcap">'+SD+capOf(o.imgs[j])+'</p>':(SD?'<p class="armcap">'+SD+'</p>':''))+'</div>'+
   (/^\s*</.test(o.d)?'<div class="armd">'+o.d+'</div>':'<p>'+o.d+'</p>')+(o.src?'<p class="src">'+o.src+'</p>':'');
- det.hidden=false;intro.hidden=true;det.closest('.note')?.classList.add('indet');if(!noplay)play(st,o);st.querySelector('svg').setAttribute('data-on',i);if(!noplay||!st.dataset.zi||+st.dataset.zi!==i){st.dataset.zi=i;zoomTo(st,o.z||autoZ(s,o))}const nt=det.closest('.note');if(nt){nt.scrollTo({top:0});window.fitNote&&fitNote(nt)}
+ det.hidden=false;intro.hidden=true;det.closest('.note')?.classList.add('indet');if(!noplay)play(st,o);st.querySelector('svg').setAttribute('data-on',i);if(NZ[st.dataset.sc]){live(st,o)}else if(!noplay||!st.dataset.zi||+st.dataset.zi!==i){st.dataset.zi=i;zoomTo(st,o.z||autoZ(s,o))}const nt=det.closest('.note');if(nt){nt.scrollTo({top:0});window.fitNote&&fitNote(nt)}
  if(innerWidth<=900||matchMedia('(orientation:portrait)').matches)st.scrollIntoView({behavior:'smooth',block:"start"})}
+/* 人物、物件動態：點熱點時該處動起來（不放大整圖）。lv:[[型,cx,cy,rx,ry,ox,oy,幅度]] 以場景座標描述一塊柔邊區域 */
+const NZ={here:1,tjbay:1,tayouan:1,weapons:1,battle:1};
+const LVK={rock:[{r:-1},{r:1}],bob:[{y:0},{y:-1}],flap:[{k:-1},{k:1}],sail:[{sx:1},{sx:1.035,k:.4}],talk:[{sy:1},{sy:1.35}],wave:[{r:-1},{r:1}],nod:[{r:-1},{r:1}],smoke:[{y:0,o:.9},{y:-1,o:0}],flick:[{s:1,o:1},{s:1.08,o:.75}]};
+const LVD={rock:[2400,2.5],bob:[900,5],flap:[480,9],sail:[1500,1],talk:[220,1],wave:[600,10],nod:[900,4],smoke:[1800,26],flick:[160,1]};
+function lvT(t,f,a){const r=f.r?'rotate('+f.r*a+'deg)':'',y=f.y!==undefined?'translateY('+f.y*a+'px)':'',k=f.k?'skewY('+f.k*a+'deg)':'',sx=f.sx?'scaleX('+f.sx+')':'',sy=f.sy?'scaleY('+(1+(f.sy-1)*a)+')':'',sc=f.s?'scale('+f.s+')':'';
+ return (y+' '+r+' '+k+' '+sx+' '+sy+' '+sc).trim()||'none'}
+function live(st,o){const sv=st.querySelector('svg');sv.querySelectorAll('.lv').forEach(e=>{e.getAnimations?.({subtree:true}).forEach(a=>a.cancel());e.remove()});if(!o||!o.lv)return;
+ const id=st.dataset.sc,NS='http://www.w3.org/2000/svg',L=document.createElementNS(NS,'g');L.setAttribute('class','lv');L.setAttribute('pointer-events','none');let h='';
+ o.lv.forEach((p,n)=>{const [t,cx,cy,rx,ry,ox,oy]=p,m='lvm-'+id+'-'+n;
+  if(t==='glow'){h+='<ellipse class="lvg" cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#lvglow)"/>';return}
+  h+='<mask id="'+m+'" maskUnits="userSpaceOnUse" x="0" y="0" width="4000" height="4000"><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#lvsoft)"/></mask>'+
+   '<g class="lvp" data-t="'+t+'" data-n="'+n+'" style="transform-box:view-box;transform-origin:'+(ox??cx)+'px '+(oy??cy)+'px"><use href="#lvb-'+id+'" mask="url(#'+m+')"/></g>'});
+ L.innerHTML='<defs><radialGradient id="lvsoft"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><radialGradient id="lvglow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset=".6" stop-color="#f3c35b" stop-opacity=".35"/><stop offset="1" stop-color="#f3c35b" stop-opacity="0"/></radialGradient></defs>'+h;
+ const first=sv.querySelector('.am-hs');sv.insertBefore(L,first);
+ L.querySelectorAll('.lvp').forEach(g=>{const p=o.lv[+g.dataset.n],t=p[0],d=LVD[t]||[1000,3],a=p[7]??d[1],K=LVK[t]||LVK.bob;
+  const fr=K.map(f=>({transform:lvT(t,f,a),opacity:f.o??1}));
+  g.animate(fr,{duration:d[0]*(.9+((+g.dataset.n)%3)*.08),iterations:Infinity,direction:t==='smoke'?'normal':'alternate',easing:'ease-in-out',delay:(+g.dataset.n)*90})});
+ L.querySelectorAll('.lvg').forEach((e,n)=>e.animate([{opacity:.15},{opacity:1}],{duration:1100,iterations:Infinity,direction:'alternate',easing:'ease-in-out',delay:n*150}))}
 /* 右欄圖片：左右滑換張，輕觸開大圖 */
 function setImg(slide,j,dir){const st=slide.querySelector('.mstage.arm'),o=SC[st.dataset.sc].items[+st.dataset.cur];if(!o||!o.imgs.length)return;
  j=Math.max(0,Math.min(o.imgs.length-1,j));const box=slide.querySelector('.armdet .armimg');if(!box||+box.dataset.j===j){if(box&&dir){box.classList.remove('bump');box.offsetWidth;box.classList.add('bump')}return}
@@ -1743,7 +1761,7 @@ function setImg(slide,j,dir){const st=slide.querySelector('.mstage.arm'),o=SC[st
  im.style.animation='none';im.offsetWidth;im.style.animation=(dir>0?'armR':'armL')+' .28s ease';
  const SD=o.side?'<span class="armside">'+o.side+'</span>':'';const cp=box.parentNode.querySelector('.armcap');if(cp)cp.innerHTML=SD+capOf(o.imgs[j])}
 function curImgs(slide){const st=slide.querySelector('.mstage.arm');const o=st&&SC[st.dataset.sc].items[+st.dataset.cur];return o?o.imgs:[]}
-function hide(slide){const st=slide.querySelector('.mstage.arm');delete st.dataset.zi;zoomTo(st,null);st.querySelector('svg').removeAttribute('data-on');slide.querySelector('.armdet').hidden=true;slide.querySelector('.note')?.classList.remove('indet');slide.querySelector('.armintro').hidden=false;
+function hide(slide){const st=slide.querySelector('.mstage.arm');delete st.dataset.zi;live(st,null);if(!NZ[st.dataset.sc])zoomTo(st,null);st.querySelector('svg').removeAttribute('data-on');slide.querySelector('.armdet').hidden=true;slide.querySelector('.note')?.classList.remove('indet');slide.querySelector('.armintro').hidden=false;
  st.querySelectorAll('.am-hs.on').forEach(g=>g.classList.remove('on'));delete st.dataset.cur;window.fitNote&&fitNote(slide.querySelector('.note'))}
 function tap(e){const slide=e.target.closest('.slide');const st=slide&&slide.querySelector('.mstage.arm');if(!st)return false;
  if(e.target.closest('.mstage.arm')&&Date.now()-(st._dragT||0)<400)return true;
@@ -1849,6 +1867,48 @@ mergeScene(BIRDS,'birds',[['黑琵旅程',540,230,{act:'fly'}],['魚塭食堂',8
 mergeScene(NATURE,'mangrove',[['綠色隧道',760,560,{up:1}],['紅樹林物種',260,380],['濕地生物',420,760,{act:'crab'}],['濕地再造',1360,700]],0,
  {nav:'濕地圖解',t:'紅樹林與濕地生物',tag:'輕觸圖上的光點，右邊會出現照片與介紹',intro:P(`搭著竹筏穿過紅樹林綠色隧道，泥灘上有招潮蟹揮著大螯、彈塗魚跳來跳去。輕觸光點認識牠們。`),outro:P(`本圖為示意繪圖。`),src:'示意繪圖（2026年）'});
 
+
+/* ---- 左欄三主題：熱點對應的人物、物件動態（點了不放大，只讓該處動起來） ---- */
+{const LV=(id,arr)=>arr.forEach((v,i)=>{const it=ARM.SC[id].items[i];if(it&&v)it.lv=v});
+ const SHIP=(cx,cy,rx,ry)=>['rock',cx,cy,rx,ry,cx,cy+ry*.8];
+ LV('here',[
+  [['glow',530,452,48,36],['bob',532,437,30,26,532,460,4]],
+  [['glow',497,268,34,26],SHIP(348,338,48,46),SHIP(145,330,78,46),SHIP(138,205,48,36),SHIP(260,240,36,26),['flap',351,300,12,8,341,300]],
+  [['glow',520,450,72,190]],
+  [['glow',612,715,72,40],['flap',609,684,14,9,598,684],SHIP(885,575,52,50),['flap',896,536,14,9,885,536]],
+  [['glow',1146,430,78,46],['flap',1139,367,15,10,1128,367]]]);
+ LV('tjbay',[
+  [['glow',220,75,160,50]],
+  [['glow',500,300,120,55],['nod',470,300,16,40,470,330,6],['nod',530,300,16,40,530,330,6]],
+  [SHIP(946,843,80,55),['sail',946,820,48,32,946,850]],
+  [['glow',1086,571,90,60],['flap',1083,498,14,9,1072,498]],
+  [['glow',1064,270,90,45],['flap',1078,231,14,9,1067,231]],
+  [['glow',880,640,60,40],SHIP(657,447,42,26),SHIP(793,461,38,24)],
+  [SHIP(97,787,45,30),SHIP(200,833,50,34),SHIP(83,890,48,32),SHIP(271,911,48,32)],
+  [['glow',1370,330,140,60]],
+  [['glow',1420,830,130,40],SHIP(1307,815,70,60)]]);
+ LV('battle',[
+  [SHIP(97,787,45,30),SHIP(200,833,50,34),SHIP(83,890,48,32),SHIP(271,911,48,32)],
+  [SHIP(200,833,50,34),SHIP(271,911,48,32),['glow',280,690,50,40]],
+  [['glow',590,580,90,50],SHIP(636,800,80,70),SHIP(946,843,80,55)],
+  [['glow',1064,270,90,45],['flap',1078,231,14,9,1067,231]],
+  [['glow',1086,571,90,60],['flap',1083,498,14,9,1072,498]],
+  [SHIP(1307,815,70,60),['flap',1303,763,14,9,1292,763],['glow',1200,620,60,40]],
+  [['glow',450,680,60,40]]]);
+ LV('tayouan',[
+  [['glow',980,360,160,80],['flap',1040,282,24,18,1022,282]],
+  [['glow',1150,440,175,55]],
+  [['glow',1380,255,75,45]],
+  [['glow',230,440,220,60],['bob',300,488,200,16,300,500,2]],
+  [['glow',560,470,90,35],['sail',560,472,82,22,560,458]],
+  [['glow',715,492,40,30],['flick',715,494,32,26,715,510],['smoke',770,385,28,40,770,420,26]],
+  [SHIP(255,625,122,105),SHIP(475,630,108,80),['flap',256,538,18,12,240,538],['flap',458,563,15,10,446,563]],
+  [SHIP(1262,640,135,95),['flap',1284,553,20,12,1268,553]],
+  [['nod',775,735,58,72,775,800,3],['wave',752,765,42,26,730,775,6],['nod',870,745,40,46,870,785,5],['bob',952,750,55,75,952,820,4],['wave',985,712,26,26,962,742,12]],
+  [['bob',600,805,72,150,600,950,3],['wave',680,742,32,26,655,757,8],['talk',622,713,13,8,622,708],['glow',600,810,90,170]],
+  [['glow',1070,725,70,70],['rock',1070,725,58,58,1070,725,6],['bob',985,707,22,22,985,720,5]],
+  [['glow',782,108,60,48]],[['glow',922,108,60,48]],[['glow',1048,108,60,48]],[['glow',1185,108,64,48]],[['glow',1303,108,52,48]],[['glow',1422,108,64,48]]]);
+}
 {const b=document.getElementById('sndBtn');if(b){const L=[[.55,'🔊','音量：中'],[1,'🔊','音量：大'],[0,'🔇','靜音']];
  const cur=()=>{const v=ARM.SFX.vol;return v<=0?2:v>=1?1:0};const draw=()=>{const l=L[cur()];b.innerHTML='<span aria-hidden="true">'+l[1]+'</span><small>'+l[2].replace('音量：','')+'</small>';b.setAttribute('aria-label',l[2])};
  b.addEventListener('click',()=>{const n=(cur()+1)%3;ARM.SFX.setVol(L[n][0]);draw();if(L[n][0]>0)ARM.SFX.play('click')});draw()}}
