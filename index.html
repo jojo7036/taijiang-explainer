@@ -405,6 +405,26 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
 @media (min-width:901px) and (orientation:landscape){
  .armtop{position:sticky;top:calc(-1*clamp(16px,1.6vw,34px));margin:calc(-1*clamp(16px,1.6vw,34px)) 0 0;padding:clamp(16px,1.6vw,34px) 0 .3em;background:var(--paper);z-index:2;box-shadow:0 8px 8px -8px rgba(90,70,48,.25)}
 }
+
+/* 首頁主題塊：古卷軸底框（左右卷軸、紙面），圖示放大、文字縮小 */
+.tcol{padding:0 14px}
+.tile{--rod:clamp(12px,1vw,18px);grid-template-columns:auto 1fr;gap:1em;border-radius:3px;padding:clamp(8px,1vh,14px) 1.6em clamp(8px,1vh,14px) calc(var(--rod) + .5em);
+ background:linear-gradient(90deg,rgba(90,55,20,.28),rgba(90,55,20,0) 5%,rgba(90,55,20,0) 95%,rgba(90,55,20,.28)),
+ linear-gradient(180deg,#a67c45 0,#a67c45 4px,rgba(166,124,69,0) 4px,rgba(166,124,69,0) calc(100% - 4px),#a67c45 calc(100% - 4px)),
+ radial-gradient(ellipse at 50% 40%,#f6ead0,#ead6ad 75%,#dcc293);box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.tile::before,.tile::after{content:"";position:absolute;top:calc(var(--rod) * -.45);bottom:calc(var(--rod) * -.45);width:var(--rod);border-radius:calc(var(--rod) * .5);
+ background:linear-gradient(180deg,#2a1608 0,#2a1608 calc(var(--rod) * .45),transparent calc(var(--rod) * .45),transparent calc(100% - var(--rod) * .45),#2a1608 calc(100% - var(--rod) * .45)),
+ linear-gradient(90deg,#3a1d0b,#7a4a22 30%,#c08a52 50%,#7a4a22 70%,#3a1d0b);box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.tile::before{left:calc(var(--rod) * -.5)}.tile::after{right:calc(var(--rod) * -.5)}
+.tile:active{background:radial-gradient(ellipse at 50% 40%,#fffaf0,#f1e2c2)}
+.tile img{height:100%;width:auto;max-height:clamp(64px,13.5vh,170px);aspect-ratio:1;border-radius:4px;border:2px solid #8a6438;box-shadow:0 2px 5px rgba(60,35,10,.35)}
+.tile b{font-size:.95em;letter-spacing:.04em}
+.tile span{font-size:.7em}
+.tile i{display:grid;place-items:center;width:1.7em;height:1.7em;line-height:1;top:.7em;right:.9em;background:var(--seal);color:#fbeedc;border-radius:3px;font-size:.62em;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.tile[data-i="0"]{outline:none;box-shadow:0 0 0 3px var(--gold),0 8px 18px rgba(0,0,0,.4)}
+.feat .tile{outline:none}
+@media (orientation:portrait) and (min-width:701px){.tcol .tile{padding:.6em 1.4em .8em calc(var(--rod) + .4em)}.tcol .tile img{width:100%;max-height:none;aspect-ratio:auto}.tcol .tile b{font-size:1.05em}}
+@media (max-width:700px),(max-height:500px) and (orientation:landscape){.tile{--rod:10px}.tile img{max-height:none;height:64px}.tcol .tile{min-height:80px}}
 </style>
 
 <div id="home" class="view">
@@ -419,7 +439,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 09:20</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 09:29</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -454,7 +474,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080120",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080129",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
