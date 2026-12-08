@@ -517,6 +517,12 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
 .langsw button{padding:.45em 1.1em;color:var(--paper);font-weight:700}.langsw button.on{background:var(--paper);color:#1d2b36}
 html[lang=en] body{word-break:normal;overflow-wrap:break-word;hyphens:auto}
 .mrgh{margin:1.1em 0 .35em;font-size:1.06em;color:#9a3a22;border-top:1px dashed rgba(120,80,40,.35);padding-top:.7em}.mrgh small{font-size:.78em;color:#8b6b4a;font-weight:400}
+/* JO 12-08：分頁籤放大、平均分布在圖正下方 */
+#tChips{justify-content:space-evenly}
+#tChips .chip{flex:1 1 0;max-width:380px;min-height:76px;font-size:1.2em;padding:.3em .8em;text-align:center}
+#tChips.tl .chip{margin:0 10px}
+#tChips.tl{padding-top:34px}#tChips.tl::before{top:24px}#tChips.tl .chip::before{top:-18px;width:22px;height:22px;margin-left:-11px}
+@media (max-width:700px),(max-height:520px){#tChips .chip{min-height:52px;font-size:1em}#tChips.tl{padding-top:26px}#tChips.tl::before{top:17px}#tChips.tl .chip::before{top:-14px;width:18px;height:18px;margin-left:-9px}}
 </style>
 
 <div id="home" class="view">
@@ -531,7 +537,7 @@ html[lang=en] body{word-break:normal;overflow-wrap:break-word;hyphens:auto}
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span><b style="opacity:.7">版本 12/8 17:42</b></span>
+      <span><b style="opacity:.7">版本 12/8 17:46</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <span class="langsw" id="langSw" role="group" aria-label="語言 Language"><button data-l="zh" class="on">中文</button><button data-l="en">English</button></span>
         <button class="pill" id="aboutBtn">關於本展</button>
@@ -570,7 +576,7 @@ html[lang=en] body{word-break:normal;overflow-wrap:break-word;hyphens:auto}
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080942",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080946",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -2153,6 +2159,16 @@ GROUPS.splice(0,GROUPS.length,['','',[TJ,DUTCH]],['','',[KOXINGA,GEO]]);
 1627年荷蘭人在北線尾中部高地築熱勿律非堡（1633年更名海堡），防守鹿耳門港。1656年海堡毀於暴風雨後未再重建，鹿耳門的防守出現缺口。
 1661年4月30日，鄭成功船隊趁漲潮由鹿耳門港道駛入台江內海；5月1日陳澤登陸北線尾，鄭軍先取普羅民遮城，再圍熱蘭遮城。`);
   h.src='文字依據：台江文化館「走過台江四百年」展板內容整理；鄭道聰講座簡報'}}
+/* JO 12-08：刪除「台江大事 Q」頁，六題問答併入相關熱點說明 */
+{const H=ARM.SC.here.items,T=ARM.SC.tayouan.items;
+ const QA=[['台江海岸線的變遷，和當地的歷史人文發展有什麼關係？','沙洲環抱的內海讓台江成為大航海時代的貿易港；後來曾文溪改道、淤積陸浮，內海變成鹽田、漁業與養殖為主的海岸，聚落與產業也跟著更迭。',H[4]],
+  ['台江發生過哪些重要的歷史事件？','1624年荷蘭人登陸北線尾、築熱蘭遮城；1661年鄭成功由鹿耳門進入台江；1684年鹿耳門成為唯一對渡口；1823年曾文溪改道；2009年成立台江國家公園。',H[0]],
+  ['昔日「熱蘭遮城」的功能是什麼？它在現今台江的哪裡？','荷蘭長官統治的中樞城堡，也是貿易據點；位置在一鯤鯓沙丘上，就是今天的安平古堡。',H[3]],
+  ['什麼是「海汊（港）」文化？','河川併入台江及倒風內海的海汊交匯處，是史前遺址最密集的地方。人們沿水路建立聚落，也用海汊交換玉器、鐵器、石器。',null],
+  ['為什麼台江曾經是東亞至東南亞的貿易核心？','臺灣位於日本、華南與呂宋之間的航線要津，大員港可轉運生絲、白銀、瓷器與香料，成為東亞轉口貿易的「會船處」。',T[12]],
+  ['歷史上對台江地區重要影響的人物有哪些？','海商顏思齊、鄭芝龍；鄭成功、鄭經與陳永華；清將施琅；興建砲臺的姚瑩等人。',T[15]]];
+ QA.forEach(([q,a,it])=>{if(!it)return;it.d=(/^\s*</.test(it.d)?it.d:P(it.d))+'<h4 class="mrgh"><span>'+q+'</span></h4>'+P(a)});
+ TJ.slides=TJ.slides.filter(s=>s.nav!=='台江大事 Q')}
 window.__ARM=ARM;
 
 
@@ -2330,14 +2346,17 @@ function renderDeck(t,body,chips){
   if(t.timeline)chips.classList.add('tl');
   chips.innerHTML=t.slides.map((s,i)=>'<button class="chip" data-i="'+i+'">'+(s.nav||s.t)+'</button>').join('');
   chips.style.visibility=t.slides.length>1?'':'hidden';
+  const layChips=()=>{const sl=tr.children[idx]||tr.children[0];const st=sl&&sl.querySelector('.mstage');if(!st){chips.style.paddingLeft=chips.style.paddingRight='';return}
+    const r=st.getBoundingClientRect();if(r.width<10)return;chips.style.paddingLeft=Math.max(12,r.left)+'px';chips.style.paddingRight=Math.max(12,innerWidth-r.right)+'px'};
   const tr=$('track');let idx=0;
   const go=i=>{i=Math.max(0,Math.min(t.slides.length-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})};
   const mark=()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i===idx&&chips.dataset.ready)return;idx=i;chips.dataset.ready=1;
     chips.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j===i));
     const on=chips.children[i];if(on)chips.scrollTo({left:on.offsetLeft-chips.clientWidth/2+on.clientWidth/2,behavior:'smooth'});
     $('tCount').textContent=(i+1)+' / '+t.slides.length;$('pv').disabled=i===0;$('nx').disabled=i===t.slides.length-1;
-    const sl=tr.children[i];if(sl){sl.querySelector('.note')?.scrollTo(0,0);sl.scrollTo?.(0,0);refitIn(sl);fitNote(sl.querySelector('.note'))}};
+    const sl=tr.children[i];if(sl){sl.querySelector('.note')?.scrollTo(0,0);sl.scrollTo?.(0,0);refitIn(sl);fitNote(sl.querySelector('.note'))}layChips()};
   delete chips.dataset.ready;
+  window.__layChips=layChips;[60,400,1200].forEach(d=>setTimeout(layChips,d));if(!window.__lcR){window.__lcR=1;addEventListener('resize',()=>setTimeout(()=>window.__layChips&&window.__layChips(),120))}
   let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(mark,60)},{passive:true});
   $('pv').onclick=()=>go(idx-1);$('nx').onclick=()=>go(idx+1);window.deckGo=d=>go(idx+d);
   chips.onclick=e=>{const c=e.target.closest('.chip');if(c)go(+c.dataset.i)};
