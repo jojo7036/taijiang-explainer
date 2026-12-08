@@ -531,7 +531,7 @@ html[lang=en] body{word-break:normal;overflow-wrap:break-word;hyphens:auto}
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span><b style="opacity:.7">版本 12/8 17:03</b></span>
+      <span><b style="opacity:.7">版本 12/8 17:42</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <span class="langsw" id="langSw" role="group" aria-label="語言 Language"><button data-l="zh" class="on">中文</button><button data-l="en">English</button></span>
         <button class="pill" id="aboutBtn">關於本展</button>
@@ -570,7 +570,7 @@ html[lang=en] body{word-break:normal;overflow-wrap:break-word;hyphens:auto}
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080903",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080942",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -2140,6 +2140,8 @@ GROUPS.splice(0,GROUPS.length,['','',[TJ,DUTCH]],['','',[KOXINGA,GEO]]);
  add(at(15),byT('東都明京：鄭氏的開創與基業'));
  {const q=byT('清代以後的台江（簡述）');add(at(15),{t:'清代以後（簡述）',side:'1684–1926',imgs:q?q.imgs:[],src:q?q.src:'',
   d:P(`1684年鹿耳門成為與福建廈門對渡的唯一正口；1823年曾文溪改道，台江大量淤積、鹿耳門港道淤塞，內海逐漸陸浮。1840年代起築四草砲臺、億載金城，安平開港；1926年臺南運河開通，商船可直接進入府城。`)})}
+ {const g=T[16];if(g&&g.t==='安平古堡的空間轉變'){add(T[0],g);T.splice(16,1)}}
+ T.forEach(it=>{if(it.bx==null&&it.x!=null){it.bx=it.x;it.by=it.y;if(!it.r)it.r=55}});
  const w=byT('走過台江四百年');
  TJ.slides=TJ.slides.filter(s=>s.arm!=='tjbay');
  const sl=DUTCH.slides.find(s=>s.arm==='tayouan');
@@ -2470,7 +2472,7 @@ reset();
 
 /* 2026-12-08 JO 資料來源規則：出處是「鄭道聰…」的一律只寫「鄭道聰老師提供」；出處是「互動…」的整行不寫 */
 (()=>{const fix=e=>{if(e.dataset.sf)return;e.dataset.sf=1;const t=e.textContent;
-  if(/互動/.test(t)){e.remove();return}
+  if(/互動/.test(t)||/^\s*(文字依據|Text based on)/.test(t)){e.remove();return}
   const m=t.match(/^([^：:]{0,8}[：:])?\s*鄭道聰/);if(m){e.textContent=(m[1]||'')+'鄭道聰老師提供';return}
   if(/鄭道聰(講座簡報|先生講座簡報|講座)/.test(t))e.textContent=t.replace(/鄭道聰(先生)?講座簡報|鄭道聰講座/g,'鄭道聰老師提供資料')};
  const run=r=>r.querySelectorAll&&r.querySelectorAll('.sy,.src,.by').forEach(fix);
