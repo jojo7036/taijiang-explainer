@@ -522,7 +522,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span><b style="opacity:.7">版本 12/8 14:42</b></span>
+      <span><b style="opacity:.7">版本 12/8 15:07</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -559,7 +559,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080642",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080707",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1708,8 +1708,9 @@ const A=(el,kf,o)=>el&&el.animate?el.animate(kf,Object.assign({duration:600,easi
 const q=(sv,c)=>sv.querySelector('.'+c);
 function fx(sv,tag,at){const e=document.createElementNS(NSV,tag);for(const k in at)e.setAttribute(k,at[k]);q(sv,'aw-fx').appendChild(e);return e}
 function shot(sv,x0,y0,x1,y1,o){o=Object.assign({r:9,c:'#2b2015',h:120,d:650,delay:0},o);const e=fx(sv,'circle',{cx:x0,cy:y0,r:o.r,fill:o.c,stroke:'#fff4e0','stroke-width':2,opacity:0});
- const kf=[];for(let i=0;i<=8;i++){const t=i/8;kf.push({transform:'translate('+((x1-x0)*t)+'px,'+((y1-y0)*t-o.h*4*t*(1-t))+'px) rotate('+(t*540)+'deg)',opacity:1})}
- const a=A(e,kf,{duration:o.d,delay:o.delay,easing:'linear'});if(a)a.onfinish=()=>e.remove();else e.remove();return o.delay+o.d}
+ const kf=[];for(let i=0;i<=8;i++){const t=i/8;kf.push({transform:'translate('+((x1-x0)*t)+'px,'+((y1-y0)*t-o.h*4*t*(1-t))+'px)',opacity:1})}
+ const a=A(e,kf,{duration:o.d,delay:o.delay,easing:'linear'});if(a)a.onfinish=()=>e.remove();else e.remove();
+ /* 彈道煙跡：沿拋物線留下淡淡的白煙 */[.2,.4,.6,.8].forEach(t=>puff(sv,x0+(x1-x0)*t,y0+(y1-y0)*t-o.h*4*t*(1-t),'#efe6d4',o.delay+o.d*t,o.r*.9));return o.delay+o.d}
 function puff(sv,x,y,c,delay,r){const e=fx(sv,'circle',{cx:x,cy:y,r:r||26,fill:c||'#fff4e0',opacity:0,style:'transform-box:fill-box;transform-origin:center'});
  const a=A(e,[{transform:'scale(.2)',opacity:.95},{transform:'scale(1.6)',opacity:0}],{duration:520,delay:delay||0,easing:'ease-out',fill:'backwards'});if(a)a.onfinish=()=>e.remove();else e.remove()}
 function ouch(sv,who,delay){const g=sv.querySelector('.aw-o-'+who+' .aw-ou');
@@ -1744,22 +1745,33 @@ const SFX=(()=>{let ctx=null,vol=.55;try{const v=localStorage.getItem('tj_vol');
   ah(c,t){/* 被攻擊：「啊！」 */T.vox(c,t,.55,[[0,230],[.06,290],[.2,240],[.55,140]],.5,.25)},
   haha(c,t){/* 點到人：「哈哈」 */[[0,215],[.24,195]].forEach(([d,f])=>{const h=noise(c,.07),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=1400;F.Q.value=1.2;h.connect(F);F.connect(env(c,t+d,.35,.01,.07));h.start(t+d);
    T.vox(c,t+d+.05,.16,[[0,f],[.16,f*.88]],.62,.35)})},
-  wave(c,t){/* 海潮：一道浪湧上來再退去 */[[0,2.6]].forEach(([d,len])=>{const n=noise(c,len),F=c.createBiquadFilter();F.type='lowpass';F.frequency.setValueAtTime(300,t+d);F.frequency.linearRampToValueAtTime(1500,t+d+len*.4);F.frequency.linearRampToValueAtTime(250,t+d+len);
-   const g=c.createGain();g.gain.setValueAtTime(0.0001,t+d);g.gain.linearRampToValueAtTime(.75*vol,t+d+len*.4);g.gain.linearRampToValueAtTime(0.0001,t+d+len);n.connect(F);F.connect(g);g.connect(D(c));n.start(t+d);
-   const h=noise(c,len*.6),H=c.createBiquadFilter();H.type='highpass';H.frequency.value=3500;h.connect(H);H.connect(env(c,t+d+len*.35,.08,.2,len*.6));h.start(t+d+len*.35)})},
-  build(c,t){/* 磚石敲擊壘砌：鎚子敲石、放磚 */[[0,2400],[.28,2100],[.5,2600],[.86,1900],[1.08,2300],[1.45,1500]].forEach(([d,f],i)=>{const n=noise(c,.06),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=f;F.Q.value=7;n.connect(F);F.connect(env(c,t+d,.9,.001,.06));n.start(t+d);
-   const o=c.createOscillator();o.type='triangle';o.frequency.setValueAtTime(i===5?140:260,t+d);o.frequency.exponentialRampToValueAtTime(90,t+d+.08);o.connect(env(c,t+d,i===5?.7:.35,.002,.1));o.start(t+d);o.stop(t+d+.12)});
-   const sc=noise(c,.3),SF=c.createBiquadFilter();SF.type='bandpass';SF.frequency.value=700;SF.Q.value=.8;sc.connect(SF);SF.connect(env(c,t+.62,.18,.05,.3));sc.start(t+.62)},
+  /* 海潮：三種短浪聲，每次點船輪流播放（約 1–1.4 秒） */
+  wave(c,t){T['wave'+(T._wi=((T._wi||0)+1)%3)](c,t)},
+  surf(c,t,len,lo,hi,pk,g,fz){const n=noise(c,len),F=c.createBiquadFilter();F.type='lowpass';F.frequency.setValueAtTime(lo,t);F.frequency.linearRampToValueAtTime(hi,t+len*pk);F.frequency.linearRampToValueAtTime(lo*.8,t+len);
+   const G=c.createGain();G.gain.setValueAtTime(0.0001,t);G.gain.linearRampToValueAtTime(g*vol,t+len*pk);G.gain.linearRampToValueAtTime(0.0001,t+len);n.connect(F);F.connect(G);G.connect(D(c));n.start(t);
+   if(fz){const h=noise(c,len*(1-pk)),H=c.createBiquadFilter();H.type='highpass';H.frequency.value=3000;h.connect(H);H.connect(env(c,t+len*pk,fz,.05,len*(1-pk)));h.start(t+len*pk)}},
+  wave0(c,t){/* 浪打上岸：快湧、碎浪嘶嘶退去 */T.surf(c,t,1.2,350,1800,.3,.8,.1)},
+  wave1(c,t){/* 船邊拍水：兩下短拍 */T.surf(c,t,.5,400,2200,.2,.7,.06);T.surf(c,t+.45,.65,350,1800,.25,.55,.05)},
+  wave2(c,t){/* 低沉海湧：長一點的悶浪 */T.surf(c,t,1.4,180,900,.45,.9,.04);const o=c.createOscillator();o.frequency.setValueAtTime(70,t);o.frequency.linearRampToValueAtTime(50,t+1.2);o.connect(env(c,t,.25,.5,1.3));o.start(t);o.stop(t+1.4)},
+  build(c,t){/* 蓋房子：鐵鎚敲釘（金屬叮噹）＋磚石敲擊 */
+   const ham=(d,f,g)=>{/* 鐵鎚打鐵釘：非諧波金屬泛音 */[1,2.76,5.4,8.93].forEach((r,i)=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f*r;o.connect(env(c,t+d,g/(i+1.3),.001,.35-i*.06));o.start(t+d);o.stop(t+d+.4)});
+    const n=noise(c,.02),H=c.createBiquadFilter();H.type='highpass';H.frequency.value=2500;n.connect(H);H.connect(env(c,t+d,g*.9,.0005,.02));n.start(t+d)};
+   const stone=(d,f,g)=>{const n=noise(c,.06),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=f;F.Q.value=7;n.connect(F);F.connect(env(c,t+d,g,.001,.06));n.start(t+d);
+    const o=c.createOscillator();o.type='triangle';o.frequency.setValueAtTime(240,t+d);o.frequency.exponentialRampToValueAtTime(90,t+d+.08);o.connect(env(c,t+d,g*.4,.002,.1));o.start(t+d);o.stop(t+d+.12)};
+   ham(0,1180,.5);ham(.22,1240,.45);ham(.44,1320,.5);stone(.72,2200,.8);stone(.9,1800,.7);ham(1.15,1500,.55)},
   win(c,t){/* 過關解鎖短音樂 */[[0,523.25],[.09,659.25],[.18,783.99],[.27,1046.5],[.42,1318.5]].forEach(([d,f],i)=>{const o=c.createOscillator();o.type=i<4?'square':'triangle';o.frequency.value=f;const F=c.createBiquadFilter();F.type='lowpass';F.frequency.value=3500;o.connect(F);F.connect(env(c,t+d,i<4?.16:.22,.005,i<4?.16:.7));o.start(t+d);o.stop(t+d+.8)});
    [1046.5,1318.5,1568].forEach(f=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;o.connect(env(c,t+.42,.08,.01,.9));o.start(t+.42);o.stop(t+1.4)})},
   cheer(c,t){/* 群眾歡呼：多個「耶」人聲＋鼓掌 */[0,.04,.09,.13,.2].forEach((d,i)=>T.vox(c,t+d,.9,[[0,260+i*45],[.15,330+i*50],[.9,250+i*40]],.12,.5));
    for(let k=0;k<26;k++){const d=.05+Math.random()*1.1,n=noise(c,.03),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=1200+Math.random()*1500;F.Q.value=1.5;n.connect(F);F.connect(env(c,t+d,.35,.001,.03));n.start(t+d)}},
   pop(c,t){const o=c.createOscillator();o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(200,t+.12);o.connect(env(c,t,.25,.002,.14));o.start(t);o.stop(t+.15);const n=noise(c,.2),F=c.createBiquadFilter();F.type='highpass';F.frequency.value=4000;n.connect(F);F.connect(env(c,t+.05,.12,.005,.2));n.start(t+.05)},
-  fart(c,t){/* 答錯：放屁聲（低頻抖動）＋噴氣 */const o=c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(95,t);o.frequency.linearRampToValueAtTime(130,t+.15);o.frequency.linearRampToValueAtTime(70,t+.7);
-   const lf=c.createOscillator(),lg=c.createGain();lf.type='square';lf.frequency.setValueAtTime(22,t);lf.frequency.linearRampToValueAtTime(14,t+.7);lg.gain.value=28;lf.connect(lg);lg.connect(o.frequency);
-   const F=c.createBiquadFilter();F.type='lowpass';F.frequency.value=520;F.Q.value=4;const am=c.createGain();const al=c.createOscillator(),ag=c.createGain();al.frequency.value=30;ag.gain.value=.5;al.connect(ag);ag.connect(am.gain);am.gain.value=.6;
-   o.connect(F);F.connect(am);am.connect(env(c,t,.9,.02,.75));o.start(t);lf.start(t);al.start(t);o.stop(t+.8);lf.stop(t+.8);al.stop(t+.8);
-   const n=noise(c,.7),H=c.createBiquadFilter();H.type='bandpass';H.frequency.setValueAtTime(2500,t+.55);H.frequency.linearRampToValueAtTime(900,t+1.2);H.Q.value=.8;n.connect(H);H.connect(env(c,t+.55,.18,.05,.65));n.start(t+.55)},
+  fart(c,t){/* 答錯：放屁聲「噗嚕嚕」— 不規則低頻脈衝波（約 60–90Hz 抖動）＋氣流聲 */
+   const sr=c.sampleRate,len=.85,N=Math.ceil(sr*len),b=c.createBuffer(1,N,sr),a=b.getChannelData(0);let ph=0,f=88,nz=0;
+   for(let i=0;i<N;i++){const x=i/N;if(i%Math.round(sr/90)===0)f=Math.max(45,(95-40*x)*(1+(Math.random()-.5)*.35));ph+=f/sr;if(ph>=1)ph-=1;
+    const p=ph<.35?Math.sin(Math.PI*ph/.35):0;nz=nz*.9+(Math.random()*2-1)*.1;
+    const e=Math.min(1,x*25)*(x<.75?1:Math.max(0,1-(x-.75)/.25))*(.75+.25*Math.sin(x*40));a[i]=(p*p*1.6-.3+nz*2.2*p)*e}
+   const s=c.createBufferSource();s.buffer=b;const L=c.createBiquadFilter();L.type='lowpass';L.frequency.value=700;L.Q.value=.7;const P=c.createBiquadFilter();P.type='peaking';P.frequency.value=180;P.gain.value=8;P.Q.value=1.2;
+   const g=c.createGain();g.gain.value=.3*vol;s.connect(L);L.connect(P);P.connect(g);g.connect(D(c));s.start(t);
+   const n=noise(c,.6),H=c.createBiquadFilter();H.type='bandpass';H.frequency.setValueAtTime(2200,t+.7);H.frequency.linearRampToValueAtTime(800,t+1.25);H.Q.value=.8;n.connect(H);H.connect(env(c,t+.7,.14,.05,.55));n.start(t+.7)},
   coin(c,t){[2093,3136].forEach((h,i)=>{const o=c.createOscillator();o.type='sine';o.frequency.value=h;o.connect(env(c,t+i*.09,.25,.002,.6));o.start(t+i*.09);o.stop(t+i*.09+.7)})}};
  /* 新的熱點：立刻收掉上一個熱點還在響或排好的音效（背景音樂另走一路，不受影響） */
  let gen=0;function cut(){gen++;const c=ctx;if(!c)return;if(bus){const o=bus;o.gain.setTargetAtTime(0,c.currentTime,.03);setTimeout(()=>{try{o.disconnect()}catch(e){}},200)}bus=c.createGain();bus.connect(c.destination)}
@@ -1783,7 +1795,9 @@ const SFX=(()=>{let ctx=null,vol=.55;try{const v=localStorage.getItem('tj_vol');
  function bgVol(){if(BG.g&&ctx)BG.g.gain.setTargetAtTime(BG.on?vol*.16:0,ctx.currentTime,.3)}
  function bgStart(){const c=C();if(!c||BG.on||vol<=0)return;if(!BG.g){BG.g=c.createGain();BG.g.gain.value=0;BG.g.connect(c.destination)}BG.on=true;BG.next=c.currentTime+.1;bgVol();clearInterval(BG.timer);BG.timer=setInterval(bgTick,90)}
  function bgStop(){BG.on=false;bgVol();clearInterval(BG.timer)}
- const unlock=()=>{C();bgStart()};addEventListener('pointerdown',unlock,{once:true,capture:true});
+ /* iPhone 靜音鍵開著時 Web Audio 會被消音：改用「播放」音訊模式，並以一段無聲 <audio> 讓 iOS 切到媒體聲道 */
+ const unmute=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{const a=new Audio('data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');a.loop=true;a.setAttribute('playsinline','');a.volume=.01;a.play().catch(()=>{})}catch(e){}};
+ let um=0;const unlock=()=>{if(!um){um=1;unmute()}C();bgStart()};['pointerdown','touchend','click'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
  function setVol(v){vol=v;try{localStorage.setItem('tj_vol',v)}catch(e){}if(v<=0)bgStop();else{bgStart();bgVol()}}
  return {play,cut,setVol,get vol(){return vol},get gen(){return gen}};
 })();
@@ -1803,7 +1817,7 @@ const ACT={
  balls(sv){/* 裝填彈丸再開砲 */const l=shot(sv,750,800,690,728,{r:11,c:'#3b4044',h:90,d:500});S('click',l);
   (g0=>setTimeout(()=>{if(sv.isConnected&&SFX.gen===g0)ACT.zc(sv)},l+150))(SFX.gen)},
  junk(sv){A(q(sv,'aw-junk'),[{transform:'translate(0,0)'},{transform:'translate(110px,4px)',offset:.5},{transform:'translate(0,0)'}],{duration:1800});S('wave',0);
-  puff(sv,450,200,'#d6d0c2',700,30);S('cannon',700);const t=shot(sv,450,200,1180,200,{r:9,h:60,d:600,delay:700});puff(sv,1180,200,'#f3a53b',t,40);rock(sv,'aw-dship',1225,245,t)},
+  puff(sv,450,200,'#d6d0c2',700,30);S('cannon',700);const t=shot(sv,450,200,1180,200,{r:9,h:60,d:600,delay:700});puff(sv,1180,200,'#f3a53b',t,40);puff(sv,1150,250,'#e8f6ff',t+80,46);rock(sv,'aw-dship',1225,245,t)},
  hat(sv){const t=shot(sv,470,470,1065,385,{r:10,h:90,d:560});S('gun',0);const c=sv.querySelector('.aw-clang .aw-ou');c.parentNode.setAttribute('transform','translate(1065 380)');
   A(c,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.15)',offset:.2},{opacity:0,transform:'scale(1)'}],{duration:1100,delay:t,fill:'backwards'});S('boing',t);ouchS(sv,'dutch',t+100)},
  musket(sv){/* 荷蘭兵舉槍瞄準射擊 */const d=q(sv,'aw-dutch');d.style.transformOrigin='1040px 830px';
@@ -1829,7 +1843,7 @@ const ACT={
  boats(sv){rock(sv,'cn-boats',900,640,0);S('wave',0)},
  fort(sv){S('cannon',0);puff(sv,1110,520,'#d6d0c2',0,30)},
  dship(sv){A(q(sv,'aw-dship'),[{transform:'translate(0,0)'},{transform:'translate(-110px,4px)',offset:.5},{transform:'translate(0,0)'}],{duration:1800});S('wave',0);
-  puff(sv,1110,200,'#d6d0c2',700,30);S('cannon',700);const t=shot(sv,1110,200,360,200,{r:9,h:60,d:600,delay:700});puff(sv,360,200,'#f3a53b',t,40);rock(sv,'aw-junk',315,245,t)}
+  puff(sv,1110,200,'#d6d0c2',700,30);S('cannon',700);const t=shot(sv,1110,200,360,200,{r:9,h:60,d:600,delay:700});puff(sv,360,200,'#f3a53b',t,40);puff(sv,380,250,'#e8f6ff',t+80,46);rock(sv,'aw-junk',315,245,t)}
 };
 function play(st,o){if(!o.act||!ACT[o.act])return;const sv=st.querySelector('svg');sv.getAnimations?.({subtree:true}).forEach(a=>{if(!a.effect?.target?.closest?.('.am-hs'))a.cancel()});q(sv,'aw-fx').innerHTML='';ACT[o.act](sv)}
 /* 點熱點：左圖放大到該物件（約2倍），框住光點與物件 */
@@ -1855,12 +1869,29 @@ const LVK={rock:[{r:-1},{r:1}],bob:[{y:0},{y:-1}],flap:[{k:-1},{k:1}],sail:[{sx:
 const LVD={rock:[2400,2.5],bob:[900,5],flap:[480,9],sail:[1500,1],talk:[220,1],wave:[600,10],nod:[900,4],smoke:[1800,26],flick:[160,1]};
 function lvT(t,f,a){const r=f.r?'rotate('+f.r*a+'deg)':'',y=f.y!==undefined?'translateY('+f.y*a+'px)':'',k=f.k?'skewY('+f.k*a+'deg)':'',sx=f.sx?'scaleX('+f.sx+')':'',sy=f.sy?'scaleY('+(1+(f.sy-1)*a)+')':'',sc=f.s?'scale('+f.s+')':'';
  return (y+' '+r+' '+k+' '+sx+' '+sy+' '+sc).trim()||'none'}
+/* 熱點動態的「小切圖」：點選前就把要動的那一小塊（含柔邊）先切好快取，點下去只插入一張小圖，不必再即時算整張圖的遮罩，畫面與動態同步不延遲 */
+const LVI={},SPR={};
+function lvBase(sv,id){const g=sv.querySelector('#lvb-'+id);const b=g&&g.firstElementChild;return b&&b.tagName==='image'&&g.children.length<=2?b:null}
+function lvImg(u){let i=LVI[u];if(!i){i=LVI[u]=new Image();i.decoding='async';i.src=u}return i}
+function lvSprite(bi,cx,cy,rx,ry){const u=bi.getAttribute('href'),key=u+'|'+cx+'|'+cy+'|'+rx+'|'+ry;if(SPR[key])return SPR[key];const im=lvImg(u);if(!im.complete||!im.naturalWidth)return null;
+ const W=+bi.getAttribute('width')||im.naturalWidth,k=im.naturalWidth/W,bx=+bi.getAttribute('x')||0,by=+bi.getAttribute('y')||0,cw=Math.max(2,Math.round(2*rx*k)),ch=Math.max(2,Math.round(2*ry*k));
+ const c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d');g.drawImage(im,(cx-rx-bx)*k,(cy-ry-by)*k,cw,ch,0,0,cw,ch);
+ g.globalCompositeOperation='destination-in';g.translate(cw/2,ch/2);g.scale(1,ch/cw);const gr=g.createRadialGradient(0,0,0,0,0,cw/2);gr.addColorStop(.6,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(-cw/2,-cw/2,cw,cw);
+ return SPR[key]=c.toDataURL()}
+/* 場景出現後，利用空檔把這個場景所有熱點的小切圖先準備好 */
+function lvPre(st){const sv=st&&st.querySelector('svg'),id=st&&st.dataset.sc,S=SC[id];if(!sv||!S||!S.items)return;const bi=lvBase(sv,id);if(!bi)return;
+ const im=lvImg(bi.getAttribute('href'));const parts=[];S.items.forEach(it=>(it.lv||[]).forEach(p=>{if(p[0]!=='glow')parts.push(p)}));
+ const run=()=>{const t0=performance.now();while(parts.length&&performance.now()-t0<8){const p=parts.shift();lvSprite(bi,p[1],p[2],p[3],p[4])}if(parts.length)(window.requestIdleCallback||setTimeout)(run,{timeout:300})};
+ (im.decode?im.decode():Promise.resolve()).then(()=>(window.requestIdleCallback||setTimeout)(run,{timeout:300})).catch(()=>{})}
 function live(st,o){const sv=st.querySelector('svg');sv.querySelectorAll('.lv').forEach(e=>{e.getAnimations?.({subtree:true}).forEach(a=>a.cancel());e.remove()});if(!o||!o.lv)return;
- const id=st.dataset.sc,NS='http://www.w3.org/2000/svg',L=document.createElementNS(NS,'g');L.setAttribute('class','lv');L.setAttribute('pointer-events','none');let h='';
+ const id=st.dataset.sc,bi=lvBase(sv,id),NS='http://www.w3.org/2000/svg',L=document.createElementNS(NS,'g');L.setAttribute('class','lv');L.setAttribute('pointer-events','none');let h='';
  o.lv.forEach((p,n)=>{const [t,cx,cy,rx,ry,ox,oy]=p,m='lvm-'+id+'-'+n;
   if(t==='glow'){h+='<ellipse class="lvg" cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#lvglow)"/>';return}
-  h+='<mask id="'+m+'" maskUnits="userSpaceOnUse" x="0" y="0" width="4000" height="4000"><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#lvsoft)"/></mask>'+
-   '<g class="lvp" data-t="'+t+'" data-n="'+n+'" style="transform-box:view-box;transform-origin:'+(ox??cx)+'px '+(oy??cy)+'px"><use href="#lvb-'+id+'" mask="url(#'+m+')"/></g>'});
+  const og='<g class="lvp" data-t="'+t+'" data-n="'+n+'" style="transform-box:view-box;transform-origin:'+(ox??cx)+'px '+(oy??cy)+'px;will-change:transform">';
+  const sp=bi&&lvSprite(bi,cx,cy,rx,ry);
+  if(sp){h+=og+'<image href="'+sp+'" x="'+(cx-rx)+'" y="'+(cy-ry)+'" width="'+(2*rx)+'" height="'+(2*ry)+'" preserveAspectRatio="none"/></g>';return}
+  if(!bi){/* 向量場景：用 clipPath（比遮罩快很多） */h+='<clipPath id="'+m+'"><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx*.85+'" ry="'+ry*.85+'"/></clipPath>'+og+'<use href="#lvb-'+id+'" clip-path="url(#'+m+')"/></g>';return}
+  h+='<mask id="'+m+'" maskUnits="userSpaceOnUse" x="0" y="0" width="4000" height="4000"><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#lvsoft)"/></mask>'+og+'<use href="#lvb-'+id+'" mask="url(#'+m+')"/></g>'});
  L.innerHTML='<defs><radialGradient id="lvsoft"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><radialGradient id="lvglow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset=".6" stop-color="#f3c35b" stop-opacity=".35"/><stop offset="1" stop-color="#f3c35b" stop-opacity="0"/></radialGradient></defs>'+h;
  const first=sv.querySelector('.am-hs');sv.insertBefore(L,first);
  L.querySelectorAll('.lvp').forEach(g=>{const p=o.lv[+g.dataset.n],t=p[0],d=LVD[t]||[1000,3],a=p[7]??d[1],K=LVK[t]||LVK.bob;
@@ -1906,7 +1937,7 @@ function list(id){const s=SC[id];return '<div class="armlist">'+s.items.map((o,i
   if(p.m>=10){setImg(slide,p.j,0);return}
   if(p.m<10&&Date.now()-p.t<600&&window.openLB)openLB(curImgs(slide),+p.box.dataset.j)};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',e=>{if(P&&P.id===e.pointerId){P.st&&P.st.classList.remove('pan');if(P.box){const sl=P.box.closest('.slide');P=null;setImg(sl,+sl.querySelector('.armdet .armimg').dataset.j,0)}else P=null}});}
-return {html,note,tap,SC,SFX,list,galS,setImg,capOf:m=>capOf(m)};
+return {html,note,tap,SC,SFX,list,galS,setImg,capOf:m=>capOf(m),lvPre};
 })();
 TJ.slides.forEach(x=>{if(x.bodyFn){x.body=x.bodyFn();delete x.bodyFn}});
 /* 把多頁合併成一張場景插畫：每頁變成一個熱點，點了在右欄顯示原頁的圖文與出處 */
@@ -2137,7 +2168,7 @@ function pre(u){if(!u)return Promise.resolve();if(PRE.has(u))return PRE.get(u);c
   const p=(im.decode?im.decode():new Promise(r=>{im.onload=r})).catch(()=>{});p.im=im;PRE.set(u,p);return p}
 const hrefs=h=>[...h.matchAll(/<image[^>]*href="([^"]+)"/g)].map(m=>m[1]);
 function syncShow(st){const us=[...st.querySelectorAll('image')].map(e=>e.getAttribute('href')).filter(Boolean).slice(0,3);
-  if(!us.length)return;st.classList.add('ld');Promise.all(us.map(pre)).then(()=>requestAnimationFrame(()=>st.classList.remove('ld')))}
+  if(!us.length)return;st.classList.add('ld');Promise.all(us.map(pre)).then(()=>requestAnimationFrame(()=>{st.classList.remove('ld');try{ARM.lvPre(st)}catch(e){}}))}
 function preloadAll(){const q=[];TOPICS.forEach(t=>(t.slides||[]).forEach((s,j)=>{let h='';try{h=s.an?AN.html():s.arm?ARM.html(s.arm):''}catch(e){}
   hrefs(h).slice(0,j?3:12).forEach(u=>q.push([j,u]))}));
   q.sort((a,b)=>a[0]-b[0]);let k=0;const next=()=>{if(k>=q.length)return;pre(q[k++][1]).then(next)};next();next()}
@@ -2326,14 +2357,14 @@ function fxClear(){const L=$('qfx');clearTimeout(FX.t);cancelAnimationFrame(FX.r
 addEventListener('pointerdown',()=>{if(!$('qfx').hidden)fxClear()},{capture:true});
 function fxWin(){fxClear();const L=$('qfx');L.hidden=false;L.innerHTML='<canvas></canvas><div class="qfxwin">答對了！</div>';
   const cv=L.querySelector('canvas'),W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio,g=cv.getContext('2d'),P=[],C=['#f3c35b','#ff6b4a','#7fe0c8','#fff4e0','#ff9de2','#8ab4ff'];
-  const burst=(x,y)=>{const col=C[Math.random()*C.length|0];for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,v=(2+Math.random()*6)*devicePixelRatio;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.3?C[Math.random()*C.length|0]:col})}};
-  const shots=[[.25,.35,0],[.75,.3,250],[.5,.22,500],[.35,.45,800],[.68,.48,1050]];shots.forEach(([x,y,d])=>setTimeout(()=>{if(!L.hidden){burst(x*W,y*H);try{ARM.SFX.play('pop')}catch(e){}}},d));
+  const burst=(x,y)=>{const col=C[Math.random()*C.length|0];for(let i=0;i<110;i++){const a=Math.random()*Math.PI*2,v=(2+Math.random()*7)*devicePixelRatio;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.3?C[Math.random()*C.length|0]:col})}};
+  const shots=[[.25,.35,0],[.75,.3,200],[.5,.22,420],[.35,.45,650],[.68,.48,850],[.15,.2,1050],[.85,.2,1250],[.5,.4,1450]];shots.forEach(([x,y,d])=>setTimeout(()=>{if(!L.hidden){burst(x*W,y*H);try{ARM.SFX.play('pop')}catch(e){}}},d));
   try{ARM.SFX.play('win');ARM.SFX.play('cheer',150)}catch(e){}
   const step=()=>{g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.25)';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';
     for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.07*devicePixelRatio;p.vx*=.985;p.vy*=.985;p.l-=.012;if(p.l<=0){P.splice(i,1);continue}
       g.globalAlpha=p.l;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.6*devicePixelRatio,0,7);g.fill()}
     g.globalAlpha=1;FX.raf=requestAnimationFrame(step)};FX.raf=requestAnimationFrame(step);
-  FX.t=setTimeout(()=>{L.hidden=true;L.innerHTML='';cancelAnimationFrame(FX.raf)},2600)}
+  FX.t=setTimeout(()=>{L.hidden=true;L.innerHTML='';cancelAnimationFrame(FX.raf)},3000)}
 function fxWrong(b){fxClear();const L=$('qfx');L.hidden=false;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
   L.innerHTML='<div class="qfxpuff" style="left:'+x+'px;top:'+y+'px">'+[0,1,2,3,4,5].map(i=>'<i style="--a:'+(i*60+Math.random()*30)+'deg;--d:'+(i*40)+'ms"></i>').join('')+'<b>噗～</b></div><div class="qfxtry">再試一次</div>';
   try{ARM.SFX.play('fart')}catch(e){}
