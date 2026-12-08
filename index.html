@@ -530,7 +530,7 @@ html[lang=en] body{word-break:normal;overflow-wrap:break-word;hyphens:auto}
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span><b style="opacity:.7">版本 12/8 16:40</b></span>
+      <span><b style="opacity:.7">版本 12/8 16:48</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <span class="langsw" id="langSw" role="group" aria-label="語言 Language"><button data-l="zh" class="on">中文</button><button data-l="en">English</button></span>
         <button class="pill" id="aboutBtn">關於本展</button>
@@ -569,7 +569,7 @@ html[lang=en] body{word-break:normal;overflow-wrap:break-word;hyphens:auto}
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080840",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080848",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1179,7 +1179,7 @@ const LB=[['臺灣海峽',-230,600,A11(1),'big'],['台南台地',430,620,A11(1),
  ['鄭軍船隊',60,420,FROM(3,3),'rt','middle'],['上游：蘇厝甲（今安定）決口',470,250,FROM(5,5),'sm','end'],['鹿耳門溪',123,550,FROM(6,7),'sm','end',-12],
  ['國賽港（今七股）',90,385,FROM(7,7),'sm','end',-14],['青草崙',20,480,FROM(8,8),'sm','end',-14],['1928年後河口',55,505,FROM(9,10),'sm','end',-14],['今日河口（約南2公里，示意）',75,565,FROM(10,10),'sm','end',-14],
  ['佳里',330,110,FROM(5,10),'sm','start',10],['西港',360,300,FROM(6,10),'sm','start',10],['台江國家公園',150,450,FROM(10,10),'','end']];
-const PTS=[[158,455,FROM(1,5)],[228,598,A11(1)],[340,575,FROM(1,10)],[90,385,FROM(7,7)],[55,505,FROM(9,10)],[75,565,FROM(10,10)],[330,110,FROM(5,10)],[360,300,FROM(6,10)]];
+const PTS=[[158,455,FROM(1,5)],[228,598,FROM(1,10)],[340,575,FROM(1,10)],[90,385,FROM(7,7)],[55,505,FROM(9,10)],[75,565,FROM(10,10)],[330,110,FROM(5,10)],[360,300,FROM(6,10)]];
 const HERE2=[190,505];
 function svg(){
   const lb=LB.map(([t,x,y,op,c,anc,dx,dy])=>{const [X,Y]=P2(x,y);return '<text data-op="'+op.join(',')+'" class="'+(c||'')+'" x="'+(+X+(dx||0))+'" y="'+(+Y+(dy||0)+8)+'"'+(anc?' text-anchor="'+anc+'"':'')+'>'+t+'</text>'}).join('');
