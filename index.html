@@ -496,7 +496,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 14:17</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 14:25</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -532,7 +532,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080617",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080625",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1697,7 +1697,23 @@ const SFX=(()=>{let ctx=null,vol=.55;try{const v=localStorage.getItem('tj_vol');
   aiya(c,t){/* 卡通「哎呀」：兩段母音滑音 */[[0,.16,520,700,'a'],[.17,.3,760,420,'ya']].forEach(([d,len,f0,f1])=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f0*.6,t+d);o.frequency.exponentialRampToValueAtTime(f1*.6,t+d+len);
    const F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=900;F.Q.value=3;o.connect(F);F.connect(env(c,t+d,.55,.02,len));o.start(t+d);o.stop(t+d+len+.02)})},
   click(c,t){const o=c.createOscillator();o.type='square';o.frequency.value=1400;o.connect(env(c,t,.15,.001,.05));o.start(t);o.stop(t+.06)},
-  wave(c,t){const s=noise(c,1.6),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=600;s.connect(f);f.connect(env(c,t,.35,.6,1.5));s.start(t)}};
+  /* 人聲：聲門脈衝（鋸齒波）經母音「a」共振峰濾波 */
+  vox(c,t,len,pts,g,br){const o=c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(pts[0][1],t);pts.slice(1).forEach(([d,f])=>o.frequency.linearRampToValueAtTime(f,t+d));
+   const vib=c.createOscillator(),vg=c.createGain();vib.frequency.value=6;vg.gain.value=4;vib.connect(vg);vg.connect(o.frequency);
+   const out=c.createGain();out.gain.setValueAtTime(0.0001,t);out.gain.exponentialRampToValueAtTime(g*vol,t+.025);out.gain.setValueAtTime(g*vol,t+len*.55);out.gain.exponentialRampToValueAtTime(0.0001,t+len);out.connect(c.destination);
+   [[800,1,6],[1200,.55,8],[2600,.25,10],[3400,.12,10]].forEach(([fr,a,q])=>{const F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=fr;F.Q.value=q;const G=c.createGain();G.gain.value=a*3;o.connect(F);F.connect(G);G.connect(out)});
+   if(br){const n=noise(c,len),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=1600;F.Q.value=1;const G=c.createGain();G.gain.value=br;n.connect(F);F.connect(G);G.connect(out);n.start(t)}
+   o.start(t);vib.start(t);o.stop(t+len+.05);vib.stop(t+len+.05)},
+  ah(c,t){/* 被攻擊：「啊！」 */T.vox(c,t,.55,[[0,230],[.06,290],[.2,240],[.55,140]],.5,.25)},
+  haha(c,t){/* 點到人：「哈哈」 */[[0,215],[.24,195]].forEach(([d,f])=>{const h=noise(c,.07),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=1400;F.Q.value=1.2;h.connect(F);F.connect(env(c,t+d,.35,.01,.07));h.start(t+d);
+   T.vox(c,t+d+.05,.16,[[0,f],[.16,f*.88]],.62,.35)})},
+  wave(c,t){/* 海潮：兩道浪湧上來再退去 */[[0,2.2],[1.5,2.4]].forEach(([d,len])=>{const n=noise(c,len),F=c.createBiquadFilter();F.type='lowpass';F.frequency.setValueAtTime(300,t+d);F.frequency.linearRampToValueAtTime(1500,t+d+len*.4);F.frequency.linearRampToValueAtTime(250,t+d+len);
+   const g=c.createGain();g.gain.setValueAtTime(0.0001,t+d);g.gain.linearRampToValueAtTime(.75*vol,t+d+len*.4);g.gain.linearRampToValueAtTime(0.0001,t+d+len);n.connect(F);F.connect(g);g.connect(c.destination);n.start(t+d);
+   const h=noise(c,len*.6),H=c.createBiquadFilter();H.type='highpass';H.frequency.value=3500;h.connect(H);H.connect(env(c,t+d+len*.35,.08,.2,len*.6));h.start(t+d+len*.35)})},
+  build(c,t){/* 磚石敲擊壘砌：鎚子敲石、放磚 */[[0,2400],[.28,2100],[.5,2600],[.86,1900],[1.08,2300],[1.45,1500]].forEach(([d,f],i)=>{const n=noise(c,.06),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=f;F.Q.value=7;n.connect(F);F.connect(env(c,t+d,.9,.001,.06));n.start(t+d);
+   const o=c.createOscillator();o.type='triangle';o.frequency.setValueAtTime(i===5?140:260,t+d);o.frequency.exponentialRampToValueAtTime(90,t+d+.08);o.connect(env(c,t+d,i===5?.7:.35,.002,.1));o.start(t+d);o.stop(t+d+.12)});
+   const sc=noise(c,.3),SF=c.createBiquadFilter();SF.type='bandpass';SF.frequency.value=700;SF.Q.value=.8;sc.connect(SF);SF.connect(env(c,t+.62,.18,.05,.3));sc.start(t+.62)},
+  coin(c,t){[2093,3136].forEach((h,i)=>{const o=c.createOscillator();o.type='sine';o.frequency.value=h;o.connect(env(c,t+i*.09,.25,.002,.6));o.start(t+i*.09);o.stop(t+i*.09+.7)})}};
  function play(n,ms){if(vol<=0)return;const c=C();if(!c||!T[n])return;T[n](c,c.currentTime+(ms||0)/1000)}
  const unlock=()=>{C()};addEventListener('pointerdown',unlock,{once:true,capture:true});
  function setVol(v){vol=v;try{localStorage.setItem('tj_vol',v)}catch(e){}}
@@ -1706,7 +1722,7 @@ const SFX=(()=>{let ctx=null,vol=.55;try{const v=localStorage.getItem('tj_vol');
 const S=(n,ms)=>SFX.play(n,ms);
 /* 拿起武器：把圖層從原位飛到手上（tx,ty 為位移，r 為旋轉），出手後回原位 */
 function wield(sv,c,ox,oy,steps,D){const el=q(sv,c);if(!el)return;el.style.transformOrigin=ox+'px '+oy+'px';A(el,steps.map(([o,x,y,r,op])=>({offset:o,transform:'translate('+x+'px,'+y+'px) rotate('+r+'deg)',opacity:op===undefined?1:op})),{duration:D,easing:'ease-in-out'})}
-function ouchS(sv,who,t){ouch(sv,who,t);S('thud',t);S('aiya',t+120)}
+function ouchS(sv,who,t){ouch(sv,who,t);S('thud',t);S('ah',t+90)}
 const ACT={
  blade(sv){const m=q(sv,'aw-ming');m.style.transformOrigin='390px 815px';
   A(m,[{transform:'translateX(0) rotate(0)'},{transform:'translateX(-14px) rotate(-6deg)',offset:.25},{transform:'translateX(260px) rotate(9deg)',offset:.55},{transform:'translateX(260px) rotate(2deg)',offset:.7},{transform:'translateX(0) rotate(0)'}],{duration:1500});
@@ -1763,7 +1779,7 @@ function show(slide,i,j,noplay){const st=slide.querySelector('.mstage.arm'),s=SC
    '<span class="armzm" aria-hidden="true">輕觸放大</span>'+(o.imgs.length>1?'<span class="armdots">'+o.imgs.map((m,k)=>'<i class="'+(k===j?'on':'')+'"></i>').join('')+'</span><span class="armnum">'+(j+1)+' / '+o.imgs.length+'</span>':'')+
    '</div><p class="armcap">'+SD+capOf(o.imgs[j])+'</p>':(SD?'<p class="armcap">'+SD+'</p>':''))+'</div>'+
   (/^\s*</.test(o.d)?'<div class="armd">'+o.d+'</div>':'<p>'+o.d+'</p>')+(o.src?'<p class="src">'+o.src+'</p>':'');
- det.hidden=false;intro.hidden=true;det.closest('.note')?.classList.add('indet');if(!noplay)play(st,o);st.querySelector('svg').setAttribute('data-on',i);if(NZ[st.dataset.sc]){live(st,o)}else if(!noplay||!st.dataset.zi||+st.dataset.zi!==i){st.dataset.zi=i;zoomTo(st,o.z||autoZ(s,o))}const nt=det.closest('.note');if(nt){nt.scrollTo({top:0});window.fitNote&&fitNote(nt)}
+ det.hidden=false;intro.hidden=true;det.closest('.note')?.classList.add('indet');if(!noplay)play(st,o);st.querySelector('svg').setAttribute('data-on',i);if(NZ[st.dataset.sc]){live(st,o);if(o.snd&&!noplay)S(o.snd,0)}else if(!noplay||!st.dataset.zi||+st.dataset.zi!==i){st.dataset.zi=i;zoomTo(st,o.z||autoZ(s,o))}const nt=det.closest('.note');if(nt){nt.scrollTo({top:0});window.fitNote&&fitNote(nt)}
  if(innerWidth<=900||matchMedia('(orientation:portrait)').matches)st.scrollIntoView({behavior:'smooth',block:"start"})}
 /* 人物、物件動態：點熱點時該處動起來（不放大整圖）。lv:[[型,cx,cy,rx,ry,ox,oy,幅度]] 以場景座標描述一塊柔邊區域 */
 const NZ={here:1,tjbay:1,tayouan:1,weapons:1,battle:1};
@@ -1947,6 +1963,12 @@ mergeScene(NATURE,'mangrove',[['綠色隧道',760,560,{up:1}],['紅樹林物種'
 GEO.slides.push(...MAPS.slides);GEO.quiz=[...GEO.quiz,...MAPS.quiz];GEO.name='台江地圖';GEO.sub='地貌變化與古地圖';
 GEO.slides.forEach(x=>{if(x.nav==='台江時間地圖')x.nav='台江地貌變化';else if(x.nav==='古地圖長廊')x.nav='台江古地圖'});
 GROUPS.splice(0,GROUPS.length,['','',[TJ,DUTCH]],['','',[KOXINGA,GEO]]);
+
+{const SN=(id,a)=>a.forEach((n,i)=>{const it=ARM.SC[id].items[i];if(it&&n)it.snd=n});
+ SN('here',['build','wave','wave','build','build']);
+ SN('tjbay',['','haha','','','build','wave','','','wave']);
+ SN('battle',['wave','wave','wave','build','build','wave','build']);
+ SN('tayouan',['build','build','build','build','haha','build','wave','wave','haha','haha','coin']);}
 {const b=document.getElementById('sndBtn');if(b){const L=[[.55,'🔊','音量：中'],[1,'🔊','音量：大'],[0,'🔇','靜音']];
  const cur=()=>{const v=ARM.SFX.vol;return v<=0?2:v>=1?1:0};const draw=()=>{const l=L[cur()];b.innerHTML='<span aria-hidden="true">'+l[1]+'</span><small>'+l[2].replace('音量：','')+'</small>';b.setAttribute('aria-label',l[2])};
  b.addEventListener('click',()=>{const n=(cur()+1)%3;ARM.SFX.setVol(L[n][0]);draw();if(L[n][0]>0)ARM.SFX.play('click')});draw()}}
