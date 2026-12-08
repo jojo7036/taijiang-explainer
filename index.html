@@ -527,6 +527,7 @@ html[lang=en] body{word-break:normal;overflow-wrap:break-word;hyphens:auto}
 html[lang=en] .htitle .seal{text-transform:uppercase;letter-spacing:.04em}
 html[lang=en] .tile b{white-space:normal;font:700 clamp(1.55em,2.25vw,2.5em)/1.12 var(--serif);letter-spacing:0}
 html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:clamp(.85em,1.2vw,1.2em);line-height:1.35}
+@media (max-width:700px),(max-height:500px) and (orientation:landscape){html[lang=en] .tile b{font-size:1.12em;line-height:1.15}html[lang=en] .tile span{font-size:.78em}}
 </style>
 
 <div id="home" class="view">
@@ -541,7 +542,7 @@ html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:c
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span><b style="opacity:.7">版本 12/8 17:57</b></span>
+      <span><b style="opacity:.7">版本 12/8 17:59</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <span class="langsw" id="langSw" role="group" aria-label="語言 Language"><button data-l="zh" class="on">中文</button><button data-l="en">English</button></span>
         <button class="pill" id="aboutBtn">關於本展</button>
@@ -580,7 +581,7 @@ html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:c
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080957",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080959",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
