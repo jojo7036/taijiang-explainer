@@ -399,6 +399,12 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
 .an svg text{font-size:28px}.an svg text.big{font-size:44px}.an svg text.sm{font-size:24px}.an svg text.here{font-size:30px}.an svg text.tmtag{font-size:22px;fill:#d9ecf1;stroke-width:4px}
 .an-lab text,.an-lab circle{transition:none}
 .mstage.ld svg{visibility:hidden}.mstage.ld{background:var(--sea)}
+.armintro .armlist{display:none}
+.note.indet>.yr,.note.indet>.tag,.note.indet>h3{display:none}
+.armcap .armside{display:inline-block;margin:0 .5em 0 0;vertical-align:middle}
+@media (min-width:901px) and (orientation:landscape){
+ .armtop{position:sticky;top:calc(-1*clamp(16px,1.6vw,34px));margin:calc(-1*clamp(16px,1.6vw,34px)) 0 0;padding:clamp(16px,1.6vw,34px) 0 .3em;background:var(--paper);z-index:2;box-shadow:0 8px 8px -8px rgba(90,70,48,.25)}
+}
 </style>
 
 <div id="home" class="view">
@@ -413,7 +419,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 08:59</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 09:20</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -448,7 +454,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080059",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080120",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -901,7 +907,7 @@ const MS='文字依據：台江文化館「走過台江四百年」展板內容�
 const IMS=(k,c,src)=>({k,c:c+'（展板翻拍'+(src?'，原圖：'+src:'')+'）'});
 const TJ={name:'鄭荷時代的台江',sub:'北線尾周邊・明末荷蘭到鄭氏',cover:'cv_tj',kind:'deck',timeline:true,slides:[
 {nav:'你在這裡',yr:'今日',t:'從北線尾出發，看懂鄭荷時代的台江',arm:'here',tag:'輕觸地圖上的光點或下面的方位卡，地圖會飛到那個地方',
- bodyFn:()=>ARM.note('here',P(`逸點亦旅位在古北線尾沙洲旁、今四草一帶。四百年前，這裡是台江內海西側的一道沙洲，也是荷蘭人在台灣最早落腳、鄭成功大軍決戰的地方。`),P(`本圖為示意插畫（JO 提供，AI 繪製（GPT），2026年）。地理位置與建築為歷史示意，非精確比例或同一年份的測繪復原。`)),src:'JO 提供，AI 繪製（GPT），2026年'},
+ bodyFn:()=>ARM.note('here',P(`逸點亦旅位在古北線尾沙洲旁、今四草一帶。四百年前，這裡是台江內海西側的一道沙洲，也是荷蘭人在台灣最早落腳、鄭成功大軍決戰的地方。`),''),src:''},
 {nav:'走過四百年',yr:'前言',t:'走過台江四百年',imgs:[{k:'m1644',c:'福爾摩沙島大員港鳥瞰圖，1644年'}],
  body:P(`過去台江內海是一片點綴著沙洲的汪洋，曾經繁盛的港口貿易風光，受到曾文溪改道、淤積陸浮的影響，漸漸地轉變成以曬鹽、漁業、養殖業為主的鹽田海岸。
 這裡原本是平埔族西拉雅人自給自足的美麗大地，在大航海時期登上歷史舞臺，成為荷蘭人、鄭氏時期與清朝的政權交替中心。西拉雅人、漢人、荷蘭人、日本人交織的故事堆疊了四百年。`),src:MS},
@@ -1432,7 +1438,7 @@ const temple=(x,y,w,wall,roof)=>`<g transform="translate(${x} ${y})"><rect x="0"
  <path d="M${w*.2} 20q${w*.3} -40 ${w*.6} 0" fill="${roof}"/><rect x="${w/2-34}" y="90" width="68" height="100" fill="#7a1d10"/><path d="M${w/2} 90v100" stroke="#d9b46a" stroke-width="3"/>
  <rect x="20" y="100" width="40" height="50" fill="#5a3a22"/><rect x="${w-60}" y="100" width="40" height="50" fill="#5a3a22"/><circle cx="${w/2-12}" cy="140" r="3" fill="#d9b46a"/><circle cx="${w/2+12}" cy="140" r="3" fill="#d9b46a"/></g>`;
 const SVG_FC='<image href="'+IML('dr_fc')+'" width="1800" height="1011"/>'+/* k:'dr_fc' */
- '<g><rect x="1210" y="14" width="576" height="84" rx="12" fill="rgba(13,34,48,.82)"/><text x="1498" y="52" text-anchor="middle" class="amt" style="font-size:30px">府城港區街道與港道示意圖</text><text x="1498" y="84" text-anchor="middle" class="ams" style="font-size:21px">依清代府城街道與港道圖重繪・AI 協作繪製</text></g>'+
+ '<g><rect x="1210" y="14" width="576" height="84" rx="12" fill="rgba(13,34,48,.82)"/><text x="1498" y="52" text-anchor="middle" class="amt" style="font-size:30px">府城港區街道與港道示意圖</text><text x="1498" y="84" text-anchor="middle" class="ams" style="font-size:21px">依清代府城街道與港道圖重繪</text></g>'+
  '<g><rect x="8" y="8" width="360" height="38" rx="8" fill="rgba(13,34,48,.8)"/><text x="188" y="35" text-anchor="middle" class="ams" style="font-size:19px">圖上沒有畫出的城門與碑記</text></g>'+
  '<g><rect x="1352" y="850" width="434" height="38" rx="8" fill="rgba(13,34,48,.8)"/><text x="1569" y="877" text-anchor="middle" class="ams" style="font-size:19px">民俗器物（圖上沒有固定位置）</text></g>';
 const SVG_S=`<rect width="1600" height="1000" fill="url(#amSky)"/>
@@ -1561,9 +1567,7 @@ const DG='二○○○年，福建東山縣冬古海域水下發現鄭成功古�
 Object.values(SC).forEach(s=>s.items.forEach(o=>o.d=o.d.replace('DG',DG).replace('EU',EU)));
 const YRX=/\d{3,4}|世紀|康熙|雍正|乾隆|嘉慶|同治|昭和|日治|日本時代|今日|[○〇][○〇一二三四五六七八九]{3}年/;
 const capOf=i=>{const c=i.c;let src='鄭道聰講座簡報',y='';
- if(/^wp/.test(i.k)){src='鄭荷交戰兵器與裝備示意插畫（JO 提供，AI 繪製（GPT））';y='2026年'}
- else if(/^dr_/.test(i.k)){src='本站示意繪圖（AI 協作繪製）';y='2026年'}
- else if(/^jo_(here|tay)/.test(i.k)){src='JO 提供，AI 繪製（GPT）';y='2026年'}
+ if(/^(wp|dr_|jo_)/.test(i.k))return c;
  else if(/（插畫）/.test(c))src='「走進台江的風景」互動畫面插畫'
  else if(/^c44/.test(i.k)){src='福爾摩沙島大員港鳥瞰圖（彩色摹本）局部，國立台灣博物館藏';y='1936年摹本，原圖1644年'}
  else if(/^sc\d/.test(i.k))src='康熙年間古地圖局部（鄭道聰講座簡報）';
@@ -1661,26 +1665,31 @@ const ACT={
   puff(sv,1110,200,'#d6d0c2',700,30);S('cannon',700);const t=shot(sv,1110,200,360,200,{r:9,h:60,d:600,delay:700});puff(sv,360,200,'#f3a53b',t,40);rock(sv,'aw-junk',315,245,t)}
 };
 function play(st,o){if(!o.act||!ACT[o.act])return;const sv=st.querySelector('svg');sv.getAnimations?.({subtree:true}).forEach(a=>{if(!a.effect?.target?.closest?.('.am-hs'))a.cancel()});q(sv,'aw-fx').innerHTML='';ACT[o.act](sv)}
-function zoomTo(st,z){const sv=st.querySelector('svg');const S0=SC[st.dataset.sc];if(!S0.map)return;const V0=S0.vb||[1600,1000];const to=z||[0,0,V0[0],V0[1]];
+/* 點熱點：左圖放大到該物件（約2倍），框住光點與物件 */
+function autoZ(s,o){const V=s.vb||[1600,1000],W=V[0]*.5,H=V[1]*.5;const cx=s.raw?(o.x+o.bx)/2:o.x,cy=s.raw?(o.y+o.by)/2:o.y+(o.up?0:15);
+ return [Math.max(0,Math.min(V[0]-W,cx-W/2)),Math.max(0,Math.min(V[1]-H,cy-H/2)),W,H]}
+function zoomTo(st,z){const sv=st.querySelector('svg');const S0=SC[st.dataset.sc];const V0=S0.vb||[1600,1000];const to=z||[0,0,V0[0],V0[1]];
  const fr=(sv.getAttribute('viewBox')||'0 0 '+V0[0]+' '+V0[1]).split(' ').map(Number);const t0=performance.now(),D=900;cancelAnimationFrame(sv._z);
  const step=t=>{let k=Math.min(1,(t-t0)/D);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;sv.setAttribute('viewBox',fr.map((v,n)=>(v+(to[n]-v)*k).toFixed(1)).join(' '));if(k<1)sv._z=requestAnimationFrame(step)};sv._z=requestAnimationFrame(step)}
 function show(slide,i,j,noplay){const st=slide.querySelector('.mstage.arm'),s=SC[st.dataset.sc],o=s.items[i];j=j||0;const n=s.items.length;
  st.querySelectorAll('.am-hs').forEach((g,k)=>g.classList.toggle('on',k===i));st.dataset.cur=i;
  const det=slide.querySelector('.armdet'),intro=slide.querySelector('.armintro');
- det.innerHTML='<button class="armback">← 全部物件</button>'+(o.side?'<span class="armside">'+o.side+'</span>':'')+'<h3><b class="armno">'+(i+1)+'</b>'+o.t+'</h3>'+
-  (o.imgs.length?'<div class="armimg"><img src="'+IMM(o.imgs[j].k)+'" alt="'+o.imgs[j].c+'"></div><p class="armcap">'+capOf(o.imgs[j])+'</p>':'')+
-  (o.imgs.length>1?'<div class="armth">'+o.imgs.map((m,k)=>'<button data-armj="'+k+'" class="'+(k===j?'on':'')+'"><img src="'+IMT(m.k)+'" alt=""></button>').join('')+'</div>':'')+
-  (/^\s*</.test(o.d)?'<div class="armd">'+o.d+'</div>':'<p>'+o.d+'</p>')+(o.src?'<p class="src">'+o.src+'</p>':'')+'<div class="armnav"><button data-armgo="'+((i+n-1)%n)+'">‹ 上一個</button><button data-armgo="'+((i+1)%n)+'">下一個 ›</button></div>';
- det.hidden=false;intro.hidden=true;if(!noplay)play(st,o);if(s.map){st.querySelector('svg').setAttribute('data-on',i);zoomTo(st,o.z)}const nt=det.closest('.note');if(nt)nt.scrollTo({top:0});
+ const SD=o.side?'<span class="armside">'+o.side+'</span>':'';
+ det.innerHTML='<div class="armtop"><h3><b class="armno">'+(i+1)+'</b>'+o.t+'</h3>'+
+  (o.imgs.length?'<div class="armimg"><img src="'+IMM(o.imgs[j].k)+'" alt="'+o.imgs[j].c+'"></div><p class="armcap">'+SD+capOf(o.imgs[j])+'</p>':(SD?'<p class="armcap">'+SD+'</p>':''))+
+  (o.imgs.length>1?'<div class="armth">'+o.imgs.map((m,k)=>'<button data-armj="'+k+'" class="'+(k===j?'on':'')+'"><img src="'+IMT(m.k)+'" alt=""></button>').join('')+'</div>':'')+'</div>'+
+  (/^\s*</.test(o.d)?'<div class="armd">'+o.d+'</div>':'<p>'+o.d+'</p>')+(o.src?'<p class="src">'+o.src+'</p>':'');
+ det.hidden=false;intro.hidden=true;det.closest('.note')?.classList.add('indet');if(!noplay)play(st,o);st.querySelector('svg').setAttribute('data-on',i);if(!noplay||!st.dataset.zi||+st.dataset.zi!==i){st.dataset.zi=i;zoomTo(st,o.z||autoZ(s,o))}const nt=det.closest('.note');if(nt){nt.scrollTo({top:0});window.fitNote&&fitNote(nt)}
  if(innerWidth<=900||matchMedia('(orientation:portrait)').matches)st.scrollIntoView({behavior:'smooth',block:"start"})}
-function hide(slide){const st=slide.querySelector('.mstage.arm');zoomTo(st,null);st.querySelector('svg').removeAttribute('data-on');slide.querySelector('.armdet').hidden=true;slide.querySelector('.armintro').hidden=false;
- st.querySelectorAll('.am-hs.on').forEach(g=>g.classList.remove('on'));delete st.dataset.cur}
+function hide(slide){const st=slide.querySelector('.mstage.arm');delete st.dataset.zi;zoomTo(st,null);st.querySelector('svg').removeAttribute('data-on');slide.querySelector('.armdet').hidden=true;slide.querySelector('.note')?.classList.remove('indet');slide.querySelector('.armintro').hidden=false;
+ st.querySelectorAll('.am-hs.on').forEach(g=>g.classList.remove('on'));delete st.dataset.cur;window.fitNote&&fitNote(slide.querySelector('.note'))}
 function tap(e){const slide=e.target.closest('.slide');const st=slide&&slide.querySelector('.mstage.arm');if(!st)return false;
  const hs=e.target.closest('.am-hs');if(hs){show(slide,+hs.dataset.arm);return true}
  const g=e.target.closest('[data-armgo]');if(g){show(slide,+g.dataset.armgo);return true}
  const tj=e.target.closest('[data-armj]');if(tj){show(slide,+st.dataset.cur,+tj.dataset.armj,1);return true}
  if(e.target.closest('.armback')){hide(slide);return true}
- return !!e.target.closest('.mstage.arm')}
+ if(e.target.closest('.mstage.arm')){if(st.dataset.cur!==undefined)hide(slide);return true}
+ return false}
 function list(id){const s=SC[id];return '<div class="armlist">'+s.items.map((o,i)=>'<button data-armgo="'+i+'"'+(o.dir?' class="dir"':'')+'><b>'+(i+1)+'</b>'+(o.dir?'<span><small>'+o.dir+'</small>'+o.t+'</span>':(o.lab?'<span><small>'+o.lab+'</small>'+o.t+'</span>':o.t))+'</button>').join('')+'</div>'}
 return {html,note,tap,SC,SFX,list,galS};
 })();
@@ -1698,16 +1707,16 @@ mergeScene(TJ,'tjbay',[['走過四百年',220,150,{nol:1}],['西拉雅',470,250]
  const OUT=P(`本圖為示意繪圖，人物、建築與場景為依時代概略重繪，並非真實比例或考證復原；文物外觀以原圖為準。`);
  {KOXINGA.slides=KOXINGA.slides.filter(x=>!['戰船','鄭軍兵器','荷西兵器'].includes(x.nav));KOXINGA.slides.splice(0,0,{nav:'鄭荷對陣',yr:'1661–1662',t:'鄭荷對陣：兵器與戰船',arm:'weapons',tag:'輕觸圖上的光點，這裡會出現文物原圖與介紹',
   body:ARM.note('weapons',P(`左邊是鄭軍著甲步兵，右邊是荷蘭東印度公司的歐洲籍火槍兵，兩門火砲在中間相對。圖上每個閃爍的光點，都是講座簡報裡出現過的兵器或戰船。輕觸光點，人物就會出招，對方也會有反應；這裡同時會出現文物原圖與介紹。`),P(`插畫上的「史料提醒」：安平壺俗稱「國姓瓶」，作為鄭軍火藥罐的說法仍屬傳說；人物、船型與裝備為概括示意，並非單一士兵的完整配備或特定戰役復原；服裝色彩、帽形及部分細節為推定，並非駐臺軍隊統一制服。`)),
-  src:'插畫：1661–1662 鄭荷交戰兵器與裝備示意（JO 提供，AI 繪製（GPT），2026年）；文物照片：鄭道聰講座簡報'});}
+  src:'文物照片：鄭道聰講座簡報'});}
  ins(DUTCH,'東印度輿圖',{nav:'大員市鎮圖解',t:'大員市鎮：建築與人物圖解',arm:'tayouan',tag:'輕觸圖上的光點，這裡會出現原圖局部與介紹',
-  body:ARM.note('tayouan',P(`以1644年〈福爾摩沙島大員港鳥瞰圖〉為主題的大員市鎮：右邊是熱蘭遮城與外城，左邊是漢人市街，前方是港口船隻與北線尾的交易。上方12到17是延伸閱讀與後世名稱。點圖上的編號，說明欄會出現原圖與介紹。`),P(`本圖為導覽示意插畫（JO 提供，AI 繪製（GPT），2026年），延伸閱讀含其他時期內容，非同年實景復原。`)),
-  src:'JO 提供，AI 繪製（GPT），2026年'});
+  body:ARM.note('tayouan',P(`以1644年〈福爾摩沙島大員港鳥瞰圖〉為主題的大員市鎮：右邊是熱蘭遮城與外城，左邊是漢人市街，前方是港口船隻與北線尾的交易。上方12到17是延伸閱讀與後世名稱。點圖上的編號，說明欄會出現原圖與介紹。`),''),
+  src:''});
  ins(PORTS,'帆船與船員',{nav:'渡頭圖解',t:'府城渡頭：船隻與人物圖解',arm:'port',tag:'輕觸圖上的光點，這裡會出現原圖與介紹',
   body:ARM.note('port',P(`台江逐漸浮覆後的府城渡頭：帆船停在外海，船員各司其職，人與貨物要靠竹筏、牛車接駁上岸，再過磅、挑運進城。`),OUT),
   src:'示意繪圖（依鄭道聰講座簡報與康熙年間古地圖重繪，2026年）'});
  ins(PORTS,'港口守護廟',{nav:'街屋廟宇圖解',t:'府城港區：街屋與廟宇圖解',arm:'street',tag:'輕觸圖上的光點，這裡會出現原圖與介紹',
   body:ARM.note('street',P(`底圖是本站重繪的「府城港區街道與港道示意圖」，依清代中葉府城街道與港道圖（約18世紀後半，推估）的街巷、廟宇與港道配置繪製。光點標在圖上對應的街巷、廟宇與渡頭；城門、碑記與民俗器物另外標在圖邊。`),P(`建築位置與街名依原圖概略定位，並非精確比例。原圖沒有畫出的大西門、碑記與民俗器物，光點只是放在圖邊，方便點選。`)),
-  src:'示意繪圖（AI 協作繪製，依鄭道聰講座簡報中的清代府城街道與港道圖配置重繪，2026年）'});}
+  src:'依鄭道聰講座簡報中的清代府城街道與港道圖配置重繪'});}
 
 /* ---- 台江歷史：其餘各頁併入場景插畫 ---- */
 function mergeInto(T,id,lst){const S=ARM.SC[id];lst.forEach(([nav,w,o])=>{const i=T.slides.findIndex(s=>s.nav===nav);if(i<0)return;const s=T.slides.splice(i,1)[0];
@@ -1856,6 +1865,11 @@ function preloadAll(){const q=[];TOPICS.forEach(t=>(t.slides||[]).forEach((s,j)=
   hrefs(h).slice(0,j?3:12).forEach(u=>q.push([j,u]))}));
   q.sort((a,b)=>a[0]-b[0]);let k=0;const next=()=>{if(k>=q.length)return;pre(q[k++][1]).then(next)};next();next()}
 (window.requestIdleCallback||setTimeout)(preloadAll,{timeout:800});
+/* 右欄一屏放得下：觸屏版說明太長時自動縮小字級，不用捲動 */
+function fitNote(n){if(!n)return;n.style.fontSize='';const im=n.querySelector('.armdet:not([hidden]) .armimg');if(im)im.style.height='';
+  if(getComputedStyle(n).position!=='absolute')return;const over=()=>n.scrollHeight>n.clientHeight+2;let f=1,h=32;
+  while(over()&&(f>.88||(im&&h>20))){if(im&&h>20&&(h>24||f<=.9)){h-=2;im.style.height=h+'vh'}else{f-=.02;n.style.fontSize=f.toFixed(2)+'em'}}}
+window.fitNote=fitNote;
 function openTopic(i){
   const t=TOPICS[i];cur=t;
   $('home').hidden=true;$('topic').hidden=false;
@@ -1914,7 +1928,7 @@ function renderDeck(t,body,chips){
     chips.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j===i));
     const on=chips.children[i];if(on)chips.scrollTo({left:on.offsetLeft-chips.clientWidth/2+on.clientWidth/2,behavior:'smooth'});
     $('tCount').textContent=(i+1)+' / '+t.slides.length;$('pv').disabled=i===0;$('nx').disabled=i===t.slides.length-1;
-    const sl=tr.children[i];if(sl){sl.querySelector('.note')?.scrollTo(0,0);sl.scrollTo?.(0,0);refitIn(sl)}};
+    const sl=tr.children[i];if(sl){sl.querySelector('.note')?.scrollTo(0,0);sl.scrollTo?.(0,0);refitIn(sl);fitNote(sl.querySelector('.note'))}};
   delete chips.dataset.ready;
   let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(mark,60)},{passive:true});
   $('pv').onclick=()=>go(idx-1);$('nx').onclick=()=>go(idx+1);window.deckGo=d=>go(idx+d);
