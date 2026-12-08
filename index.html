@@ -485,7 +485,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 10:07</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 10:09</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -521,7 +521,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080207",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080209",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1802,7 +1802,7 @@ function list(id){const s=SC[id];return '<div class="armlist">'+s.items.map((o,i
   if(P.st&&P.zoom&&P.m>8){cancelAnimationFrame(P.sv._z);P.st.classList.add('pan');const V=P.v,W=P.V0[0],H=P.V0[1];
    const x=Math.max(0,Math.min(W-V[2],V[0]-dx*P.k)),y=Math.max(0,Math.min(H-V[3],V[1]-dy*P.k));P.sv.setAttribute('viewBox',[x,y,V[2],V[3]].map(v=>v.toFixed(1)).join(' '));e.preventDefault()}});
  const end=e=>{if(!P||P.id!==e.pointerId)return;const p=P;P=null;const dx=e.clientX-p.x,dy=e.clientY-p.y;
-  if(p.st){p.st.classList.remove('pan');if(p.zoom&&p.m>8)p.st._dragT=Date.now();return}
+  if(p.st){p.st.classList.remove('pan');if(p.m>12)p.st._dragT=Date.now();return}
   if(p.multi)return;const slide=p.box.closest('.slide');
   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2){setImg(slide,+p.box.dataset.j+(dx<0?1:-1),dx<0?1:-1);return}
   if(p.m<10&&Date.now()-p.t<600&&window.openLB)openLB(curImgs(slide),+p.box.dataset.j)};
