@@ -398,6 +398,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
 .tm-rv{fill:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}.tm-rv.old{stroke-width:5;stroke-dasharray:12 9}
 .an svg text{font-size:28px}.an svg text.big{font-size:44px}.an svg text.sm{font-size:24px}.an svg text.here{font-size:30px}.an svg text.tmtag{font-size:22px;fill:#d9ecf1;stroke-width:4px}
 .an-lab text,.an-lab circle{transition:none}
+.mstage.ld svg{visibility:hidden}.mstage.ld{background:var(--sea)}
 </style>
 
 <div id="home" class="view">
@@ -412,7 +413,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/7 23:10</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 08:59</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -447,7 +448,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12071510",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080059",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1844,6 +1845,17 @@ addEventListener('resize',()=>{const b=$('tBody');if(b)refitIn(b)});
 
 /* ---------- topic ---------- */
 let cur=null;
+/* 圖與熱點同步顯示：圖解碼完成前整張 SVG 不出現；首頁閒置時先預載各主題插畫 */
+const PRE=new Map();
+function pre(u){if(!u)return Promise.resolve();if(PRE.has(u))return PRE.get(u);const im=new Image();im.decoding='async';im.src=u;
+  const p=(im.decode?im.decode():new Promise(r=>{im.onload=r})).catch(()=>{});p.im=im;PRE.set(u,p);return p}
+const hrefs=h=>[...h.matchAll(/<image[^>]*href="([^"]+)"/g)].map(m=>m[1]);
+function syncShow(st){const us=[...st.querySelectorAll('image')].map(e=>e.getAttribute('href')).filter(Boolean).slice(0,3);
+  if(!us.length)return;st.classList.add('ld');Promise.all(us.map(pre)).then(()=>requestAnimationFrame(()=>st.classList.remove('ld')))}
+function preloadAll(){const q=[];TOPICS.forEach(t=>(t.slides||[]).forEach((s,j)=>{let h='';try{h=s.an?AN.html():s.arm?ARM.html(s.arm):''}catch(e){}
+  hrefs(h).slice(0,j?3:12).forEach(u=>q.push([j,u]))}));
+  q.sort((a,b)=>a[0]-b[0]);let k=0;const next=()=>{if(k>=q.length)return;pre(q[k++][1]).then(next)};next();next()}
+(window.requestIdleCallback||setTimeout)(preloadAll,{timeout:800});
 function openTopic(i){
   const t=TOPICS[i];cur=t;
   $('home').hidden=true;$('topic').hidden=false;
@@ -1893,6 +1905,7 @@ function renderDeck(t,body,chips){
     return '<section class="slide'+(has||s.cs||s.an||s.arm?'':' noimg')+'">'+(s.an?AN.html():s.arm?ARM.html(s.arm):s.cs?csHTML(s):has?stageHTML(s,i):'')+noteHTML(s)+'</section>'}).join('')+'</div>'+
    '<button class="arrow prev" id="pv" aria-label="上一頁">'+SVG_L+'</button><button class="arrow next" id="nx" aria-label="下一頁">'+SVG_R+'</button>';
   body.querySelectorAll('.mstage.an').forEach(AN.init);
+  body.querySelectorAll('.mstage.arm,.mstage.an').forEach(syncShow);
   if(t.timeline)chips.classList.add('tl');
   chips.innerHTML=t.slides.map((s,i)=>'<button class="chip" data-i="'+i+'">'+(s.nav||s.t)+'</button>').join('');
   const tr=$('track');let idx=0;
