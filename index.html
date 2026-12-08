@@ -498,6 +498,16 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
 .anbar{align-items:center}
 .anhtx{animation:none}
 .armhint,.armzm,.tapme,.gh,.anhtx{display:none!important}
+#qfx{position:fixed;inset:0;z-index:9999;pointer-events:none}#qfx[hidden]{display:none}
+#qfx canvas{position:absolute;inset:0;width:100%;height:100%}
+.qfxwin{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font:400 clamp(48px,7vw,120px)/1 "TJBrush",var(--serif);color:#f3c35b;text-shadow:0 4px 0 #7a1a10,0 8px 24px rgba(0,0,0,.6);animation:qfxPop 2.6s ease forwards}
+@keyframes qfxPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}20%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+.qfxtry{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#fff4e0;color:#7a1a10;border:4px solid #b5301c;border-radius:20px;padding:.35em 1.1em;font:900 clamp(32px,4.4vw,72px)/1.2 var(--serif);box-shadow:0 10px 30px rgba(0,0,0,.5);animation:qfxTry 1.5s ease forwards}
+@keyframes qfxTry{0%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(-6deg)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(3deg)}25%{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}35%{transform:translate(-50%,-50%) rotate(1deg)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.95)}}
+.qfxpuff{position:absolute;width:0;height:0}
+.qfxpuff i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#eef3d8,#b9c58f 60%,rgba(150,165,110,0) 72%);opacity:0;animation:qfxPuff 1.1s ease-out var(--d) forwards}
+@keyframes qfxPuff{0%{opacity:.95;transform:rotate(var(--a)) translateX(10px) scale(.4)}100%{opacity:0;transform:rotate(var(--a)) translateX(130px) scale(2.2)}}
+.qfxpuff b{position:absolute;left:40px;top:-90px;font:900 44px/1 var(--serif);color:#6d7a3e;text-shadow:0 2px 0 #fff4e0;animation:qfxTry 1.4s ease forwards;white-space:nowrap}
 </style>
 
 <div id="home" class="view">
@@ -512,7 +522,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span><b style="opacity:.7">版本 12/8 14:39</b></span>
+      <span><b style="opacity:.7">版本 12/8 14:42</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -533,6 +543,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
   <div class="chips" id="tChips"></div>
 </div>
 
+<div id="qfx" hidden></div>
 <div class="ov" id="quiz" hidden><div class="qz"><div class="qhd"><span class="seal">考考你</span><span class="dots" id="qdots"></span><button class="btn" id="qx">關閉</button></div><div id="qbody"></div></div></div>
 <div class="ov" id="idle" hidden><div class="ovc"><h3>還在瀏覽嗎？</h3><div class="n" id="idleN">15</div><p>若無操作，將自動回到首頁</p><button class="btn" id="idleGo">繼續瀏覽</button></div></div>
 <div id="lbx" hidden><div class="mstage"><img alt=""></div><button class="lbx" aria-label="返回">‹ 返回</button><div class="lbbar"><span class="lbn"></span><div class="lbcap"></div></div><div class="lbdots"></div></div>
@@ -548,7 +559,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080639",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080642",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1739,6 +1750,16 @@ const SFX=(()=>{let ctx=null,vol=.55;try{const v=localStorage.getItem('tj_vol');
   build(c,t){/* 磚石敲擊壘砌：鎚子敲石、放磚 */[[0,2400],[.28,2100],[.5,2600],[.86,1900],[1.08,2300],[1.45,1500]].forEach(([d,f],i)=>{const n=noise(c,.06),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=f;F.Q.value=7;n.connect(F);F.connect(env(c,t+d,.9,.001,.06));n.start(t+d);
    const o=c.createOscillator();o.type='triangle';o.frequency.setValueAtTime(i===5?140:260,t+d);o.frequency.exponentialRampToValueAtTime(90,t+d+.08);o.connect(env(c,t+d,i===5?.7:.35,.002,.1));o.start(t+d);o.stop(t+d+.12)});
    const sc=noise(c,.3),SF=c.createBiquadFilter();SF.type='bandpass';SF.frequency.value=700;SF.Q.value=.8;sc.connect(SF);SF.connect(env(c,t+.62,.18,.05,.3));sc.start(t+.62)},
+  win(c,t){/* 過關解鎖短音樂 */[[0,523.25],[.09,659.25],[.18,783.99],[.27,1046.5],[.42,1318.5]].forEach(([d,f],i)=>{const o=c.createOscillator();o.type=i<4?'square':'triangle';o.frequency.value=f;const F=c.createBiquadFilter();F.type='lowpass';F.frequency.value=3500;o.connect(F);F.connect(env(c,t+d,i<4?.16:.22,.005,i<4?.16:.7));o.start(t+d);o.stop(t+d+.8)});
+   [1046.5,1318.5,1568].forEach(f=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;o.connect(env(c,t+.42,.08,.01,.9));o.start(t+.42);o.stop(t+1.4)})},
+  cheer(c,t){/* 群眾歡呼：多個「耶」人聲＋鼓掌 */[0,.04,.09,.13,.2].forEach((d,i)=>T.vox(c,t+d,.9,[[0,260+i*45],[.15,330+i*50],[.9,250+i*40]],.12,.5));
+   for(let k=0;k<26;k++){const d=.05+Math.random()*1.1,n=noise(c,.03),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=1200+Math.random()*1500;F.Q.value=1.5;n.connect(F);F.connect(env(c,t+d,.35,.001,.03));n.start(t+d)}},
+  pop(c,t){const o=c.createOscillator();o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(200,t+.12);o.connect(env(c,t,.25,.002,.14));o.start(t);o.stop(t+.15);const n=noise(c,.2),F=c.createBiquadFilter();F.type='highpass';F.frequency.value=4000;n.connect(F);F.connect(env(c,t+.05,.12,.005,.2));n.start(t+.05)},
+  fart(c,t){/* 答錯：放屁聲（低頻抖動）＋噴氣 */const o=c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(95,t);o.frequency.linearRampToValueAtTime(130,t+.15);o.frequency.linearRampToValueAtTime(70,t+.7);
+   const lf=c.createOscillator(),lg=c.createGain();lf.type='square';lf.frequency.setValueAtTime(22,t);lf.frequency.linearRampToValueAtTime(14,t+.7);lg.gain.value=28;lf.connect(lg);lg.connect(o.frequency);
+   const F=c.createBiquadFilter();F.type='lowpass';F.frequency.value=520;F.Q.value=4;const am=c.createGain();const al=c.createOscillator(),ag=c.createGain();al.frequency.value=30;ag.gain.value=.5;al.connect(ag);ag.connect(am.gain);am.gain.value=.6;
+   o.connect(F);F.connect(am);am.connect(env(c,t,.9,.02,.75));o.start(t);lf.start(t);al.start(t);o.stop(t+.8);lf.stop(t+.8);al.stop(t+.8);
+   const n=noise(c,.7),H=c.createBiquadFilter();H.type='bandpass';H.frequency.setValueAtTime(2500,t+.55);H.frequency.linearRampToValueAtTime(900,t+1.2);H.Q.value=.8;n.connect(H);H.connect(env(c,t+.55,.18,.05,.65));n.start(t+.55)},
   coin(c,t){[2093,3136].forEach((h,i)=>{const o=c.createOscillator();o.type='sine';o.frequency.value=h;o.connect(env(c,t+i*.09,.25,.002,.6));o.start(t+i*.09);o.stop(t+i*.09+.7)})}};
  /* 新的熱點：立刻收掉上一個熱點還在響或排好的音效（背景音樂另走一路，不受影響） */
  let gen=0;function cut(){gen++;const c=ctx;if(!c)return;if(bus){const o=bus;o.gain.setTargetAtTime(0,c.currentTime,.03);setTimeout(()=>{try{o.disconnect()}catch(e){}},200)}bus=c.createGain();bus.connect(c.destination)}
@@ -2285,9 +2306,12 @@ function showQ(){
 }
 $('qbody').onclick=e=>{
   const b=e.target.closest('.qopts button');
-  if(b&&!b.disabled){const ok=b.dataset.ok==='1',q=QZ[qi];res[qi]=ok;if(ok)score++;
-    b.closest('.qopts').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ok')});if(!ok)b.classList.add('no');
-    $('qfb').innerHTML='<div class="qwhy'+(ok?'':' no')+(q.p?' hp':'')+'">'+(q.p?'<img class="qpic" src="'+IMM(q.p)+'" alt="">':'')+'<div><b>'+(ok?'答對了！':'差一點！答案是：'+(typeof q.a==='string'?q.a:'亮綠框的那一張'))+'</b><br>'+q.why+'</div></div><div class="qnext"><button class="btn" id="qgo">'+(qi<QZ.length-1?'下一題 ▶':'看成績')+'</button></div>';
+  if(b&&!b.disabled){const ok=b.dataset.ok==='1',q=QZ[qi];
+    /* 答錯：放屁聲、噴氣、「再試一次」，可以再選；答對：煙火、歡呼、過關音樂 */
+    if(!ok){b.disabled=true;b.classList.add('no');if(res[qi]===undefined)res[qi]=false;fxWrong(b);return}
+    if(res[qi]===undefined){res[qi]=true;score++}
+    b.closest('.qopts').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ok')});fxWin();
+    $('qfb').innerHTML='<div class="qwhy'+(q.p?' hp':'')+'">'+(q.p?'<img class="qpic" src="'+IMM(q.p)+'" alt="">':'')+'<div><b>答對了！</b><br>'+q.why+'</div></div><div class="qnext"><button class="btn" id="qgo">'+(qi<QZ.length-1?'下一題 ▶':'看成績')+'</button></div>';
     qi++;dots();return}
   if(e.target.closest('#qgo')){if(qi<QZ.length)showQ();else endQ();return}
   if(e.target.closest('#qagain')){startQuiz(cur);return}
@@ -2295,7 +2319,26 @@ $('qbody').onclick=e=>{
 };
 function endQ(){dots();const n=QZ.length,p=score/n;
   $('qbody').innerHTML='<div class="qend"><div class="stars">'+'★'.repeat(Math.round(p*3))+'☆'.repeat(3-Math.round(p*3))+'</div><div class="n">'+score+' / '+n+'</div><p style="font:700 1.2em var(--serif)">'+(p===1?'全部答對，你是台江小達人！':p>=.5?'很不錯！再看看說明，下次全對。':'沒關係，回到主題再看一次，再來挑戰！')+'</p><button class="btn" id="qagain">再玩一次</button><button class="btn alt" id="qback">回到主題</button></div>'}
-$('qx').onclick=()=>$('quiz').hidden=true;
+$('qx').onclick=()=>{fxClear();$('quiz').hidden=true};
+/* ---------- 考考你特效：浮在最上層，播完即消失；任何新觸碰立刻收掉上一個 ---------- */
+let FX={t:0,raf:0};
+function fxClear(){const L=$('qfx');clearTimeout(FX.t);cancelAnimationFrame(FX.raf);L.hidden=true;L.innerHTML='';try{ARM.SFX.cut()}catch(e){}}
+addEventListener('pointerdown',()=>{if(!$('qfx').hidden)fxClear()},{capture:true});
+function fxWin(){fxClear();const L=$('qfx');L.hidden=false;L.innerHTML='<canvas></canvas><div class="qfxwin">答對了！</div>';
+  const cv=L.querySelector('canvas'),W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio,g=cv.getContext('2d'),P=[],C=['#f3c35b','#ff6b4a','#7fe0c8','#fff4e0','#ff9de2','#8ab4ff'];
+  const burst=(x,y)=>{const col=C[Math.random()*C.length|0];for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,v=(2+Math.random()*6)*devicePixelRatio;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.3?C[Math.random()*C.length|0]:col})}};
+  const shots=[[.25,.35,0],[.75,.3,250],[.5,.22,500],[.35,.45,800],[.68,.48,1050]];shots.forEach(([x,y,d])=>setTimeout(()=>{if(!L.hidden){burst(x*W,y*H);try{ARM.SFX.play('pop')}catch(e){}}},d));
+  try{ARM.SFX.play('win');ARM.SFX.play('cheer',150)}catch(e){}
+  const step=()=>{g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.25)';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.07*devicePixelRatio;p.vx*=.985;p.vy*=.985;p.l-=.012;if(p.l<=0){P.splice(i,1);continue}
+      g.globalAlpha=p.l;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.6*devicePixelRatio,0,7);g.fill()}
+    g.globalAlpha=1;FX.raf=requestAnimationFrame(step)};FX.raf=requestAnimationFrame(step);
+  FX.t=setTimeout(()=>{L.hidden=true;L.innerHTML='';cancelAnimationFrame(FX.raf)},2600)}
+function fxWrong(b){fxClear();const L=$('qfx');L.hidden=false;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  L.innerHTML='<div class="qfxpuff" style="left:'+x+'px;top:'+y+'px">'+[0,1,2,3,4,5].map(i=>'<i style="--a:'+(i*60+Math.random()*30)+'deg;--d:'+(i*40)+'ms"></i>').join('')+'<b>噗～</b></div><div class="qfxtry">再試一次</div>';
+  try{ARM.SFX.play('fart')}catch(e){}
+  FX.t=setTimeout(()=>{L.hidden=true;L.innerHTML=''},1500)}
+
 
 /* ---------- keyboard ---------- */
 addEventListener('keydown',e=>{
