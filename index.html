@@ -496,7 +496,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 14:15</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 14:17</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -532,7 +532,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080615",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080617",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1944,7 +1944,8 @@ mergeScene(NATURE,'mangrove',[['綠色隧道',760,560,{up:1}],['紅樹林物種'
 }
 
 /* ---- 2026-12-08 JO：首頁四大塊。取消「五條港與運河」；「古地圖裡的台江」併入「台江地貌變遷」 ---- */
-GEO.slides.push(...MAPS.slides);GEO.quiz=[...GEO.quiz,...MAPS.quiz];GEO.sub='從海灣、內海到陸地・古地圖';
+GEO.slides.push(...MAPS.slides);GEO.quiz=[...GEO.quiz,...MAPS.quiz];GEO.name='台江地圖';GEO.sub='地貌變化與古地圖';
+GEO.slides.forEach(x=>{if(x.nav==='台江時間地圖')x.nav='台江地貌變化';else if(x.nav==='古地圖長廊')x.nav='台江古地圖'});
 GROUPS.splice(0,GROUPS.length,['','',[TJ,DUTCH]],['','',[KOXINGA,GEO]]);
 {const b=document.getElementById('sndBtn');if(b){const L=[[.55,'🔊','音量：中'],[1,'🔊','音量：大'],[0,'🔇','靜音']];
  const cur=()=>{const v=ARM.SFX.vol;return v<=0?2:v>=1?1:0};const draw=()=>{const l=L[cur()];b.innerHTML='<span aria-hidden="true">'+l[1]+'</span><small>'+l[2].replace('音量：','')+'</small>';b.setAttribute('aria-label',l[2])};
