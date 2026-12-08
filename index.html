@@ -496,7 +496,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 14:25</b></span>
+      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 14:29</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -532,7 +532,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080625",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080629",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1715,8 +1715,27 @@ const SFX=(()=>{let ctx=null,vol=.55;try{const v=localStorage.getItem('tj_vol');
    const sc=noise(c,.3),SF=c.createBiquadFilter();SF.type='bandpass';SF.frequency.value=700;SF.Q.value=.8;sc.connect(SF);SF.connect(env(c,t+.62,.18,.05,.3));sc.start(t+.62)},
   coin(c,t){[2093,3136].forEach((h,i)=>{const o=c.createOscillator();o.type='sine';o.frequency.value=h;o.connect(env(c,t+i*.09,.25,.002,.6));o.start(t+i*.09);o.stop(t+i*.09+.7)})}};
  function play(n,ms){if(vol<=0)return;const c=C();if(!c||!T[n])return;T[n](c,c.currentTime+(ms||0)/1000)}
- const unlock=()=>{C()};addEventListener('pointerdown',unlock,{once:true,capture:true});
- function setVol(v){vol=v;try{localStorage.setItem('tj_vol',v)}catch(e){}}
+ /* 背景音樂：程式即時合成的輕快古典敲擊樂（木魚、堂鼓、小鈸、編鐘五聲旋律），無外部音檔、無版權問題 */
+ const BG={on:false,g:null,next:0,step:0,timer:0,bar:0};const BPM=112,SP=60/BPM/2;
+ const PENT=[392,440,523.25,587.33,659.25,784,880];
+ const MEL=[[0,4],[2,5],[4,4],[6,2],[8,3],[10,4],[12,2],[14,1], [0,2],[2,3],[4,4],[6,5],[8,4],[11,3],[12,2],[14,0],
+            [0,4],[2,6],[4,5],[6,4],[8,3],[10,2],[12,3],[14,4], [0,2],[3,1],[4,2],[6,4],[8,2],[10,1],[12,0]];
+ function bgHit(c,t,kind,f){const G=BG.g;if(!G)return;
+  if(kind==='drum'){const o=c.createOscillator();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(70,t+.16);const e=c.createGain();e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(.9,t+.004);e.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(e);e.connect(G);o.start(t);o.stop(t+.27)}
+  if(kind==='wood'){const o=c.createOscillator();o.type='sine';o.frequency.value=f||1250;const e=c.createGain();e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(.45,t+.002);e.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(e);e.connect(G);o.start(t);o.stop(t+.08)}
+  if(kind==='cym'){const n=noise(c,.25),F=c.createBiquadFilter();F.type='highpass';F.frequency.value=6000;const e=c.createGain();e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(.18,t+.003);e.gain.exponentialRampToValueAtTime(.0001,t+.22);n.connect(F);F.connect(e);e.connect(G);n.start(t)}
+  if(kind==='bell'){[[1,.5],[2.76,.18],[5.4,.07]].forEach(([m,a])=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f*m;const e=c.createGain();e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(a,t+.004);e.gain.exponentialRampToValueAtTime(.0001,t+(m===1?1.1:.5));o.connect(e);e.connect(G);o.start(t);o.stop(t+1.2)})}}
+ function bgTick(){const c=ctx;if(!c||!BG.on)return;while(BG.next<c.currentTime+.25){const t=BG.next,i=BG.step%16,bar=Math.floor(BG.step/16)%4;
+   if(i===0||i===6||i===10||(bar===3&&i===14))bgHit(c,t,'drum');
+   if(i%2===1||i===4||i===12)bgHit(c,t,'wood',i%4===3?1500:1150);
+   if(i===8&&bar%2===1)bgHit(c,t,'cym');
+   MEL.slice(bar*8,bar*8+8).forEach(([st,n])=>{if(st===i)bgHit(c,t,'bell',PENT[n])});
+   BG.next+=SP;BG.step++}}
+ function bgVol(){if(BG.g&&ctx)BG.g.gain.setTargetAtTime(BG.on?vol*.16:0,ctx.currentTime,.3)}
+ function bgStart(){const c=C();if(!c||BG.on||vol<=0)return;if(!BG.g){BG.g=c.createGain();BG.g.gain.value=0;BG.g.connect(c.destination)}BG.on=true;BG.next=c.currentTime+.1;bgVol();clearInterval(BG.timer);BG.timer=setInterval(bgTick,90)}
+ function bgStop(){BG.on=false;bgVol();clearInterval(BG.timer)}
+ const unlock=()=>{C();bgStart()};addEventListener('pointerdown',unlock,{once:true,capture:true});
+ function setVol(v){vol=v;try{localStorage.setItem('tj_vol',v)}catch(e){}if(v<=0)bgStop();else{bgStart();bgVol()}}
  return {play,setVol,get vol(){return vol}};
 })();
 const S=(n,ms)=>SFX.play(n,ms);
