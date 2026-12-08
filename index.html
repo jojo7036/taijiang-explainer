@@ -545,7 +545,7 @@ html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:c
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span><b style="opacity:.7">版本 12/8 19:08</b></span>
+      <span><b style="opacity:.7">版本 12/8 19:16</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <span class="langsw" id="langSw" role="group" aria-label="語言 Language"><button data-l="zh" class="on">中文</button><button data-l="en">English</button></span>
         <button class="pill" id="aboutBtn">關於本展</button>
@@ -584,7 +584,7 @@ html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:c
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12081108",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12081116",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1931,11 +1931,11 @@ function lvT(t,f,a){const r=f.r?'rotate('+f.r*a+'deg)':'',y=f.y!==undefined?'tra
 const LVI={},SPR={};
 function lvBase(sv,id){const g=sv.querySelector('#lvb-'+id);const b=g&&g.firstElementChild;return b&&b.tagName==='image'&&g.children.length<=2?b:null}
 function lvImg(u){let i=LVI[u];if(!i){i=LVI[u]=new Image();i.decoding='async';i.src=u}return i}
-function lvSprite(bi,cx,cy,rx,ry){const u=bi.getAttribute('href'),key=u+'|'+cx+'|'+cy+'|'+rx+'|'+ry;if(SPR[key])return SPR[key];const im=lvImg(u);if(!im.complete||!im.naturalWidth)return null;
+function lvSprite(bi,cx,cy,rx,ry){const u=bi.getAttribute('href'),key=u+'|'+cx+'|'+cy+'|'+rx+'|'+ry;if(SPR[key])return SPR[key];if(LVI.__taint)return null;const im=lvImg(u);if(!im.complete||!im.naturalWidth)return null;
  const W=+bi.getAttribute('width')||im.naturalWidth,k=im.naturalWidth/W,bx=+bi.getAttribute('x')||0,by=+bi.getAttribute('y')||0,cw=Math.max(2,Math.round(2*rx*k)),ch=Math.max(2,Math.round(2*ry*k));
  const c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d');g.drawImage(im,(cx-rx-bx)*k,(cy-ry-by)*k,cw,ch,0,0,cw,ch);
  g.globalCompositeOperation='destination-in';g.translate(cw/2,ch/2);g.scale(1,ch/cw);const gr=g.createRadialGradient(0,0,0,0,0,cw/2);gr.addColorStop(.6,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(-cw/2,-cw/2,cw,cw);
- return SPR[key]=c.toDataURL()}
+ try{return SPR[key]=c.toDataURL()}catch(e){LVI.__taint=1;return null}}
 /* 場景出現後，利用空檔把這個場景所有熱點的小切圖先準備好 */
 function lvPre(st){const sv=st&&st.querySelector('svg'),id=st&&st.dataset.sc,S=SC[id];if(!sv||!S||!S.items)return;const bi=lvBase(sv,id);if(!bi)return;
  const im=lvImg(bi.getAttribute('href'));const parts=[];S.items.forEach(it=>(it.lv||[]).forEach(p=>{if(p[0]!=='glow')parts.push(p)}));
