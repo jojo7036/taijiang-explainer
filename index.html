@@ -545,7 +545,7 @@ html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:c
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span><b style="opacity:.7">版本 12/8 19:16</b></span>
+      <span><b style="opacity:.7">版本 12/8 19:21</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <span class="langsw" id="langSw" role="group" aria-label="語言 Language"><button data-l="zh" class="on">中文</button><button data-l="en">English</button></span>
         <button class="pill" id="aboutBtn">關於本展</button>
@@ -584,7 +584,7 @@ html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:c
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12081116",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12081121",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -2209,13 +2209,14 @@ const tileH=(t,i)=>'<button class="tile" data-i="'+i+'"><img src="'+IMT(t.cover)
 {let n=0;const col=g=>'<div class="tcol"><div class="tgrp"><b>'+g[0]+'</b>'+g[1]+'</div>'+g[2].map(x=>tileH(x,n++)).join('')+'</div>';
  $('tiles').innerHTML=GROUPS.map(col).join('');}
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openTopic(+b.dataset.i)});
-$('aboutBtn').onclick=()=>$('about').hidden=false;
+$('aboutBtn').onclick=()=>{sfxStop();$('about').hidden=false};
 $('aboutX').onclick=()=>$('about').hidden=true;
 $('fsBtn').onclick=()=>{try{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d).catch?.(()=>{})}catch(e){}};
 $('homeBtn').onclick=goHome;
 $('quizBtn').onclick=()=>cur&&startQuiz(cur);
 
-function goHome(){$('topic').hidden=true;$('home').hidden=false;$('quiz').hidden=true;$('about').hidden=true;cur=null}
+function sfxStop(){try{window.__ARM&&window.__ARM.SFX&&window.__ARM.SFX.cut()}catch(e){}}
+function goHome(){sfxStop();$('topic').hidden=true;$('home').hidden=false;$('quiz').hidden=true;$('about').hidden=true;cur=null}
 
 /* ---------- full-bleed image fitting ---------- */
 /* each image: drag to pan, pinch / wheel / double-tap to zoom, 全圖 = whole picture */
@@ -2319,7 +2320,7 @@ $('lbx').addEventListener('click',e=>{if(e.target.closest('.lbx'))$('lbx').hidde
 addEventListener('keydown',e=>{if(e.key==='Escape')$('lbx').hidden=true});
 addEventListener('resize',()=>{const i=$('lbx').querySelector('.mstage>img');if(!$('lbx').hidden&&i)fitImg(i,1)});
 
-function openTopic(i){
+function openTopic(i){sfxStop();
   const t=TOPICS[i];cur=t;
   $('home').hidden=true;$('topic').hidden=false;
   $('tTitle').innerHTML=t.name+'<small>'+t.sub+'</small>';
@@ -2376,7 +2377,7 @@ function renderDeck(t,body,chips){
     const r=st.getBoundingClientRect();if(r.width<10)return;chips.style.paddingLeft=Math.max(12,r.left)+'px';chips.style.paddingRight=Math.max(12,innerWidth-r.right)+'px'};
   const tr=$('track');let idx=0;
   const go=i=>{i=Math.max(0,Math.min(t.slides.length-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})};
-  const mark=()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i===idx&&chips.dataset.ready)return;idx=i;chips.dataset.ready=1;
+  const mark=()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i===idx&&chips.dataset.ready)return;if(chips.dataset.ready)sfxStop();idx=i;chips.dataset.ready=1;
     chips.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j===i));
     const on=chips.children[i];if(on)chips.scrollTo({left:on.offsetLeft-chips.clientWidth/2+on.clientWidth/2,behavior:'smooth'});
     $('tCount').textContent=(i+1)+' / '+t.slides.length;$('pv').disabled=i===0;$('nx').disabled=i===t.slides.length-1;
@@ -2451,7 +2452,7 @@ function renderFlips(t,body,chips){
 /* ---------- 考考你 quiz ---------- */
 let QZ=[],qi=0,score=0,res=[];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function startQuiz(t){QZ=t.quiz;qi=0;score=0;res=[];$('quiz').hidden=false;showQ()}
+function startQuiz(t){sfxStop();QZ=t.quiz;qi=0;score=0;res=[];$('quiz').hidden=false;showQ()}
 function dots(){$('qdots').innerHTML=QZ.map((_,i)=>'<i class="'+(i<qi?(res[i]?'y':'n'):i===qi?'c':'')+'"></i>').join('')}
 function optHTML(o){return typeof o==='string'?o:'<img src="'+IMM(o.k)+'" alt="">'}
 function showQ(){
