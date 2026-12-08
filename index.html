@@ -527,7 +527,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span><b style="opacity:.7">版本 12/8 15:26</b></span>
+      <span><b style="opacity:.7">版本 12/8 15:28</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -564,7 +564,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080726",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080728",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1788,15 +1788,15 @@ const SFX=(()=>{let ctx=null,vol=.55;try{const v=localStorage.getItem('tj_vol');
    T.vox(c,t+d+.04,.15,[[0,f],[.15,f*.9]],.7,.3,O)})},
   /* 市集交易的吵雜人聲：許多人同時說話（隨機音高、母音），加上低沉人群底噪 */
   crowd(c,t,len){len=len||1.8;const VW=[[[800,1,6],[1200,.55,8],[2600,.25,10]],[[500,1,6],[850,.6,8],[2500,.2,10]],[[300,1,6],[2300,.5,10],[3000,.2,10]],[[400,1,6],[2000,.5,10],[2600,.2,10]]];
-   for(let k=0;k<Math.round(len*20);k++){const d=Math.random()*len*.92,l=.08+Math.random()*.18,f=140+Math.random()*180;T.vox(c,t+d,l,[[0,f],[l,f*(.85+Math.random()*.3)]],.09+Math.random()*.07,.4,VW[k%4])}
+   for(let k=0;k<Math.round(len*20);k++){const d=Math.random()*len*.92,l=.08+Math.random()*.18,f=140+Math.random()*180;T.vox(c,t+d,l,[[0,f],[l,f*(.85+Math.random()*.3)]],.14+Math.random()*.1,.4,VW[k%4])}
    const n=noise(c,len),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=700;F.Q.value=.8;const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(.09*vol,t+.25);g.gain.setValueAtTime(.09*vol,t+len-.4);g.gain.linearRampToValueAtTime(0.0001,t+len);n.connect(F);F.connect(g);g.connect(D(c));n.start(t)},
   /* 西班牙銀幣：一把銀幣落下互相碰撞的叮噹聲 */
   coins(c,t){for(let k=0;k<11;k++){const d=k<3?k*.07:.2+Math.random()*.7,f=2600+Math.random()*2400,g=.22*(k<3?1:.5+Math.random()*.5);[1,2.31,3.9].forEach((r,j)=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f*r;o.connect(env(c,t+d,g/(j+1.5),.001,.25+Math.random()*.2));o.start(t+d);o.stop(t+d+.5)});
    const n=noise(c,.01),H=c.createBiquadFilter();H.type='highpass';H.frequency.value=5000;n.connect(H);H.connect(env(c,t+d,g*.6,.0005,.01));n.start(t+d)}},
   /* 船隻航行水聲：船頭破浪的嘩嘩聲＋划槳入水，三種變化輪流 */
   sailw(c,t,len,rate,oar){const n=noise(c,len),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=900;F.Q.value=.6;const am=c.createGain(),l=c.createOscillator(),lg=c.createGain();l.frequency.value=rate;lg.gain.value=.45;l.connect(lg);lg.connect(am.gain);am.gain.value=.55;
-   const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(.5*vol,t+.2);g.gain.setValueAtTime(.5*vol,t+len-.35);g.gain.linearRampToValueAtTime(0.0001,t+len);n.connect(F);F.connect(am);am.connect(g);g.connect(D(c));n.start(t);l.start(t);l.stop(t+len);
-   for(let k=0;k<oar;k++){const d=.1+k*(len-.3)/oar,s2=noise(c,.25),B=c.createBiquadFilter();B.type='bandpass';B.frequency.setValueAtTime(600,t+d);B.frequency.exponentialRampToValueAtTime(2500,t+d+.15);B.Q.value=1.5;s2.connect(B);B.connect(env(c,t+d,.45,.01,.22));s2.start(t+d);
+   const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(1.3*vol,t+.2);g.gain.setValueAtTime(1.3*vol,t+len-.35);g.gain.linearRampToValueAtTime(0.0001,t+len);n.connect(F);F.connect(am);am.connect(g);g.connect(D(c));n.start(t);l.start(t);l.stop(t+len);
+   for(let k=0;k<oar;k++){const d=.1+k*(len-.3)/oar,s2=noise(c,.25),B=c.createBiquadFilter();B.type='bandpass';B.frequency.setValueAtTime(600,t+d);B.frequency.exponentialRampToValueAtTime(2500,t+d+.15);B.Q.value=1.5;s2.connect(B);B.connect(env(c,t+d,.9,.01,.22));s2.start(t+d);
     const o=c.createOscillator();o.frequency.setValueAtTime(420,t+d);o.frequency.exponentialRampToValueAtTime(140,t+d+.08);o.connect(env(c,t+d,.15,.003,.09));o.start(t+d);o.stop(t+d+.1)}},
   /* 傳教士：「No～」（母音 o 下滑） */
   no(c,t){T.vox(c,t,.9,[[0,200],[.12,230],[.5,190],[.9,120]],.6,.2,[[450,1,6],[800,.6,8],[2400,.2,10],[3200,.1,10]])},
