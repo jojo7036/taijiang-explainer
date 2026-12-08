@@ -244,7 +244,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
 .ancap i{display:block;font:700 1.05em/1.3 var(--serif);font-style:normal;margin:.15em 0 .25em}
 .ancap span{display:block;font-size:.85em;line-height:1.5}
 .anbar{position:absolute;left:var(--ar);right:24px;bottom:12px;z-index:2;display:flex;gap:12px;align-items:flex-end}
-.anplay{flex:0 0 68px;height:68px;border-radius:50%;background:var(--seal);color:#fff4e0;font-size:26px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.anplay{flex:0 0 84px;height:84px;margin:10px 10px 22px;border-radius:50%;background:var(--seal);color:#fff4e0;font-size:26px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 .anrw{flex:1;min-width:0}
 .antk{display:flex;gap:4px;margin-bottom:2px;touch-action:none}
 .antk button{flex:1 1 0;min-width:0;min-height:46px;padding:0 2px;border-radius:999px;background:rgba(13,34,48,.82);color:var(--paper2);font:700 clamp(11px,.8em,18px) var(--serif);white-space:nowrap;overflow:hidden}
@@ -330,7 +330,7 @@ svg[data-on="0"] .hr-ring[data-r="0"],svg[data-on="1"] .hr-ring[data-r="1"],svg[
 
  .an .anw{position:relative;inset:auto;aspect-ratio:1000/811}
  .ancap{position:relative;left:auto;bottom:auto;max-width:none;margin:8px 12px;font-size:.85em}
- .anbar{position:relative;left:auto;right:auto;bottom:auto;padding:0 12px 10px;gap:8px}.anplay{flex-basis:54px;height:54px;font-size:20px}
+ .anbar{position:relative;left:auto;right:auto;bottom:auto;padding:0 12px 10px;gap:8px}.anplay{flex-basis:62px;height:62px;margin:8px 8px 20px;font-size:20px}
  .antk button{font-size:10px;min-height:42px}
  .zctl{top:8px;right:8px;gap:6px}.zctl button{min-width:48px;min-height:48px;font-size:.8em;padding:0 .6em}
  .mover{padding-left:16px}
@@ -482,6 +482,22 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
 .tile img{max-height:clamp(64px,26vh,290px)}
 @media (orientation:portrait) and (min-width:701px){.tcol .tile b{font-size:1.9em}.tcol .tile img{max-height:none}}
 @media (max-width:700px),(max-height:500px) and (orientation:landscape){.tile b{font-size:1.35em}.tile span{font-size:.75em}.tile img{max-height:none;height:72px}}
+/* 時間軸：手指把手常駐、按哪跳哪、拖曳跟手；古風播放鍵 */
+.mstage.an .anr{opacity:0;pointer-events:none}
+.anhit{position:absolute;left:0;right:0;bottom:28px;height:56px;touch-action:none;cursor:pointer;z-index:2;
+ background:linear-gradient(90deg,#f3c35b var(--p,0%),rgba(255,244,224,.35) var(--p,0%)) center/100% 8px no-repeat}
+.anhit::before{content:"";position:absolute;left:0;right:0;top:50%;height:12px;margin-top:-6px;border-radius:6px;box-shadow:inset 0 0 0 2px rgba(243,195,91,.55)}
+.anthumb{position:absolute;left:var(--p,0%);bottom:3px;width:60px;height:60px;margin-left:-29px;pointer-events:none;z-index:3;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.anthumb svg{width:100%;height:100%;fill:#fff4e0;stroke:#3a1d0b;stroke-width:.7}
+.anthumb::after{content:"";position:absolute;left:21px;top:2px;width:16px;height:16px;border-radius:50%;background:rgba(181,48,28,.85);box-shadow:0 0 0 3px rgba(243,195,91,.9);z-index:-1}
+.mstage.an.scrub .anthumb{transform:scale(1.08)}
+.anplay{display:grid;place-items:center;padding:0;color:#f6d77e;background:radial-gradient(circle at 40% 35%,#c8402c,#8e2216 60%,#5e140c);
+ box-shadow:0 0 0 3px #c9a24a,0 0 0 6px #5e140c,0 0 0 8px rgba(201,162,74,.7),0 4px 12px rgba(0,0,0,.5)}
+.anplay svg{width:66%;height:66%;margin-left:4%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.anplay.on svg{margin-left:0}
+.anbar{align-items:center}
+.anhtx{animation:none}
+.armhint,.armzm,.tapme,.gh,.anhtx{display:none!important}
 </style>
 
 <div id="home" class="view">
@@ -496,7 +512,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span>輕觸任一主題開始探索 · 左右滑動切換頁面 · 手指拖曳、兩指放大看圖 · 每個主題都有「考考你」 · <b style="opacity:.7">版本 12/8 14:29</b></span>
+      <span><b style="opacity:.7">版本 12/8 14:39</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="aboutBtn">關於本展</button>
         <button class="pill" id="fsBtn">全螢幕</button>
@@ -532,7 +548,7 @@ input,textarea{-webkit-user-select:auto;user-select:auto}
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12080629",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12080639",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1160,10 +1176,11 @@ function svg(){
 function html(){
   return '<div class="mstage an"><div class="anw">'+svg()+'</div>'+
    '<div class="ancap"><b></b><i></i><span></span></div>'+
-   '<div class="anbar"><button class="anplay" aria-label="播放">▶</button><div class="anrw"><div class="antk">'+
+   '<div class="anbar"><button class="anplay" aria-label="播放">'+PLY+'</button><div class="anrw"><div class="antk">'+
    STG.map((s,j)=>'<button data-ans="'+j+'">'+s[3]+'</button>').join('')+'</div>'+
-   '<input type="range" class="anr" min="0" max="'+((N-1)*100)+'" value="0" aria-label="拖曳時間軸">'+
-   '<div class="anhint" aria-hidden="true"><div class="anhand"><svg viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></div>'+
+   '<input type="range" class="anr" min="0" max="'+((N-1)*100)+'" value="0" aria-label="拖曳時間軸" tabindex="-1">'+
+   '<div class="anhit"></div><div class="anthumb" aria-hidden="true"><svg viewBox=\"0 0 24 24\"><path d=\"M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z\"/></svg></div>'+
+   '<div class="anhint" aria-hidden="true">'+
    '<span class="anhtx">手指按住左右滑動，地圖、年代、說明會跟著變</span></div></div></div>'+
    '<div class="tmz"><button data-z="-1" aria-label="縮小">−</button><button data-z="0">全圖</button><button data-z="1" aria-label="放大">＋</button><button data-z="f">全螢幕</button></div>'+
    '<div class="tmnote">地名為概略定位，岸線為簡化示意，年代之間為視覺補間</div>'+
@@ -1202,15 +1219,17 @@ function tap(e){const z=e.target.closest('.tmz [data-z]');if(z&&z.dataset.z==='f
 function init(st){
   const sv=st.querySelector('svg'),o={st,t:0,play:false,goal:null,hold:0,last:-1,drag:false,raf:0};
   o.lay=[...sv.querySelectorAll('.tm-lay image')];o.rvs=[...sv.querySelectorAll('.tm-rv')];o.ops=[...sv.querySelectorAll('[data-op]')].map(e=>[e,e.dataset.op.split(',').map(Number)]);
-  o.here=sv.querySelector('text.here');o.r=st.querySelector('.anr');o.pb=st.querySelector('.anplay');
+  o.here=sv.querySelector('text.here');o.r=st.querySelector('.anr');o.pb=st.querySelector('.anplay');o.th=st.querySelector('.anthumb');o.hit=st.querySelector('.anhit');
   o.cap=st.querySelector('.ancap');o.sv=sv;const sl=st.closest('.slide');o.P=sl&&sl.querySelector('.tmp');o.tk=[...st.querySelectorAll('.antk button')];
   st._an=o;draw(o);return o}
+const PLY='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13.5 8.5c-.8-.5-1.8.1-1.8 1v21c0 .9 1 1.5 1.8 1l17.6-10.4c.8-.5.8-1.6 0-2.1z" fill="currentColor"/><path d="M15 12.8v14.4l12-7.2z" fill="none" stroke="#7a1a10" stroke-width="1.4" stroke-linejoin="round" opacity=".55"/></svg>',
+ PAU='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12.5 9.5q2.5-1 5 0l-.6 21q-1.9.8-3.8 0z M22.5 9.5q2.5-1 5 0l-.6 21q-1.9.8-3.8 0z" fill="currentColor"/></svg>';
 function draw(o){
   const t=Math.max(0,Math.min(N-1,o.t)),i=Math.min(N-2,Math.floor(t)),f=t-i;
   o.lay.forEach((im,k)=>im.setAttribute('opacity',k<i?0:k===i?1:k===i+1?f.toFixed(3):0));
   o.rvs.forEach(p=>{const a=RO[p.dataset.rv],v=lerp(a[i],a[i+1],f);p.setAttribute('opacity',v.toFixed(2));p.classList.toggle('old',Math.max(a[i],a[i+1])<.5)});
   o.ops.forEach(([e,a])=>e.setAttribute('opacity',lerp(a[i],a[i+1],f).toFixed(2)));
-  if(!o.drag)o.r.value=Math.round(t*100);
+  if(!o.drag)o.r.value=Math.round(t*100);o.st.style.setProperty('--p',(t/(N-1)*100).toFixed(2)+'%');
   const k=Math.round(t);if(k!==o.last){o.last=k;const g=STG[k];
     o.cap.children[0].textContent=g[0];o.cap.children[1].textContent=g[1];o.cap.children[2].textContent=g[2];
     o.tk.forEach((b,j)=>b.classList.toggle('on',j===k));
@@ -1226,7 +1245,7 @@ function loop(o){
       if(o.t>=N-1){o.t=N-1;setPlay(o,false)}}}
     draw(o);if(o.play||o.goal!==null)o.raf=requestAnimationFrame(step)};
   o.raf=requestAnimationFrame(step)}
-function setPlay(o,p){o.play=p;o.pb.textContent=p?'❚❚':'▶';o.pb.setAttribute('aria-label',p?'暫停':'播放');o.pb.classList.toggle('on',p)}
+function setPlay(o,p){o.play=p;o.pb.innerHTML=p?PAU:PLY;o.pb.setAttribute('aria-label',p?'暫停':'播放');o.pb.classList.toggle('on',p)}
 function get(el){const st=el.closest('.mstage.an');return st&&(st._an||init(st))}
 function toggle(el){const o=get(el);if(!o)return;o.goal=null;if(o.play){setPlay(o,false);return}
   if(o.t>=N-1-1e-3){o.t=0;o.last=-1}setPlay(o,true);o.hold=Math.abs(o.t-Math.round(o.t))<.01?1.2:0;loop(o)}
@@ -1235,6 +1254,12 @@ function touched(o){if(!o)return;o.st.classList.add('touched');clearTimeout(o.ht
 function slide(el){const o=get(el);if(!o)return;touched(o);setPlay(o,false);o.goal=null;o.drag=true;o.t=+el.value/100;draw(o);o.drag=false}
 document.addEventListener('input',e=>{if(e.target.classList.contains('anr'))slide(e.target)});
 document.addEventListener('pointerdown',e=>{const r=e.target.closest('.anbar');if(r)touched(get(r))});
+let HT=null; /* 時間軸：手指按到哪就跳到哪，拖曳即時跟手 */
+function htSet(e){const o=HT.o,r=HT.r;const f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));o.t=f*(N-1);o.drag=true;o.r.value=Math.round(o.t*100);o.drag=false;draw(o)}
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('.anhit');if(!h)return;const o=get(h);if(!o)return;e.preventDefault();touched(o);if(o.play)setPlay(o,false);o.goal=null;
+  HT={o,id:e.pointerId,r:h.getBoundingClientRect()};try{h.setPointerCapture(e.pointerId)}catch(_){}o.st.classList.add('scrub');htSet(e)});
+document.addEventListener('pointermove',e=>{if(HT&&HT.id===e.pointerId){e.preventDefault();htSet(e)}},{passive:false});
+const htEnd=e=>{if(HT&&HT.id===e.pointerId){HT.o.st.classList.remove('scrub');HT=null}};document.addEventListener('pointerup',htEnd);document.addEventListener('pointercancel',htEnd);
 let SC=null; /* 手指在年代列上滑動：即時補間 */
 document.addEventListener('pointerdown',e=>{const tk=e.target.closest('.antk');if(!tk)return;const o=get(tk);if(!o)return;
   const a=o.tk[0].getBoundingClientRect(),b=o.tk[o.tk.length-1].getBoundingClientRect();
@@ -1442,7 +1467,7 @@ const galS=ks=>{const W=250,H=170,pos=ks.map((k,i)=>{const r=i<8?0:1,c=r?i-8:i;r
  ${[...Array(16)].map((_,i)=>`<rect x="${i*100}" y="0" width="2" height="900" fill="#4a3324"/>`).join('')}
  <path d="M60 470H1540" stroke="#d9b46a" stroke-width="6"/><path d="M60 850H1540" stroke="#d9b46a" stroke-width="6"/>
  ${pos.map(([x,y,k])=>`<g><rect x="${x-10}" y="${y-10}" width="${170+20}" height="${H+20}" fill="#c9a35a" stroke="#7a5a2b" stroke-width="4"/><image href="${IMT(k)}" x="${x}" y="${y}" width="170" height="${H}" preserveAspectRatio="xMidYMid slice"/></g>`).join('')}
- <text x="800" y="960" text-anchor="middle" class="amside" style="fill:#f3e8cf;stroke:#2b1d14">輕觸畫框下的光點，看每張古地圖的故事</text><g class="aw-fx"></g>`};
+ <g class="aw-fx"></g>`};
 /* ---- 場景：魚塭與候鳥 ---- */
 const spoon=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${(f||1)*s} ${s})"><ellipse cx="0" cy="0" rx="34" ry="18" fill="#fbfbf6"/><path d="M22 -8q18 -40 30 -40q10 0 8 12" stroke="#fbfbf6" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M58 -36q22 4 34 18q-4 6 -12 2q-10 -10 -22 -12z" fill="#1d1d1d"/><circle cx="58" cy="-38" r="6" fill="#1d1d1d"/><path d="M-6 16l-4 30M8 16l4 30" stroke="#1d1d1d" stroke-width="3"/></g>`;
 const egret=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="26" ry="14" fill="#fff"/><path d="M18 -6q10 -36 22 -36" stroke="#fff" stroke-width="7" fill="none"/><path d="M40 -42l26 6l-26 2z" fill="#e8b33a"/><path d="M-4 12l-2 30M6 12l2 30" stroke="#2b2015" stroke-width="3"/></g>`;
@@ -1684,7 +1709,8 @@ function rock(sv,c,ox,oy,delay){A(q(sv,c),[{transform:'rotate(0)'},{transform:'r
 const SFX=(()=>{let ctx=null,vol=.55;try{const v=localStorage.getItem('tj_vol');if(v!==null)vol=+v}catch(e){}
  const C=()=>{if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC()}if(ctx.state==='suspended')ctx.resume();return ctx};
  const noise=(c,d)=>{const n=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),a=n.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=n;return s};
- const env=(c,t,g,at,d)=>{const e=c.createGain();e.gain.setValueAtTime(0.0001,t);e.gain.exponentialRampToValueAtTime(g*vol,t+at);e.gain.exponentialRampToValueAtTime(0.0001,t+d);e.connect(c.destination);return e};
+ let bus=null;const D=c=>bus||c.destination;
+ const env=(c,t,g,at,d)=>{const e=c.createGain();e.gain.setValueAtTime(0.0001,t);e.gain.exponentialRampToValueAtTime(g*vol,t+at);e.gain.exponentialRampToValueAtTime(0.0001,t+d);e.connect(D(c));return e};
  const T={
   gun(c,t){const s=noise(c,.35),f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(3200,t);f.frequency.exponentialRampToValueAtTime(400,t+.3);s.connect(f);f.connect(env(c,t,1,.003,.32));s.start(t)},
   cannon(c,t){const s=noise(c,1.2),f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(80,t+1);s.connect(f);f.connect(env(c,t,1.2,.005,1.1));s.start(t);
@@ -1700,20 +1726,22 @@ const SFX=(()=>{let ctx=null,vol=.55;try{const v=localStorage.getItem('tj_vol');
   /* 人聲：聲門脈衝（鋸齒波）經母音「a」共振峰濾波 */
   vox(c,t,len,pts,g,br){const o=c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(pts[0][1],t);pts.slice(1).forEach(([d,f])=>o.frequency.linearRampToValueAtTime(f,t+d));
    const vib=c.createOscillator(),vg=c.createGain();vib.frequency.value=6;vg.gain.value=4;vib.connect(vg);vg.connect(o.frequency);
-   const out=c.createGain();out.gain.setValueAtTime(0.0001,t);out.gain.exponentialRampToValueAtTime(g*vol,t+.025);out.gain.setValueAtTime(g*vol,t+len*.55);out.gain.exponentialRampToValueAtTime(0.0001,t+len);out.connect(c.destination);
+   const out=c.createGain();out.gain.setValueAtTime(0.0001,t);out.gain.exponentialRampToValueAtTime(g*vol,t+.025);out.gain.setValueAtTime(g*vol,t+len*.55);out.gain.exponentialRampToValueAtTime(0.0001,t+len);out.connect(D(c));
    [[800,1,6],[1200,.55,8],[2600,.25,10],[3400,.12,10]].forEach(([fr,a,q])=>{const F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=fr;F.Q.value=q;const G=c.createGain();G.gain.value=a*3;o.connect(F);F.connect(G);G.connect(out)});
    if(br){const n=noise(c,len),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=1600;F.Q.value=1;const G=c.createGain();G.gain.value=br;n.connect(F);F.connect(G);G.connect(out);n.start(t)}
    o.start(t);vib.start(t);o.stop(t+len+.05);vib.stop(t+len+.05)},
   ah(c,t){/* 被攻擊：「啊！」 */T.vox(c,t,.55,[[0,230],[.06,290],[.2,240],[.55,140]],.5,.25)},
   haha(c,t){/* 點到人：「哈哈」 */[[0,215],[.24,195]].forEach(([d,f])=>{const h=noise(c,.07),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=1400;F.Q.value=1.2;h.connect(F);F.connect(env(c,t+d,.35,.01,.07));h.start(t+d);
    T.vox(c,t+d+.05,.16,[[0,f],[.16,f*.88]],.62,.35)})},
-  wave(c,t){/* 海潮：兩道浪湧上來再退去 */[[0,2.2],[1.5,2.4]].forEach(([d,len])=>{const n=noise(c,len),F=c.createBiquadFilter();F.type='lowpass';F.frequency.setValueAtTime(300,t+d);F.frequency.linearRampToValueAtTime(1500,t+d+len*.4);F.frequency.linearRampToValueAtTime(250,t+d+len);
-   const g=c.createGain();g.gain.setValueAtTime(0.0001,t+d);g.gain.linearRampToValueAtTime(.75*vol,t+d+len*.4);g.gain.linearRampToValueAtTime(0.0001,t+d+len);n.connect(F);F.connect(g);g.connect(c.destination);n.start(t+d);
+  wave(c,t){/* 海潮：一道浪湧上來再退去 */[[0,2.6]].forEach(([d,len])=>{const n=noise(c,len),F=c.createBiquadFilter();F.type='lowpass';F.frequency.setValueAtTime(300,t+d);F.frequency.linearRampToValueAtTime(1500,t+d+len*.4);F.frequency.linearRampToValueAtTime(250,t+d+len);
+   const g=c.createGain();g.gain.setValueAtTime(0.0001,t+d);g.gain.linearRampToValueAtTime(.75*vol,t+d+len*.4);g.gain.linearRampToValueAtTime(0.0001,t+d+len);n.connect(F);F.connect(g);g.connect(D(c));n.start(t+d);
    const h=noise(c,len*.6),H=c.createBiquadFilter();H.type='highpass';H.frequency.value=3500;h.connect(H);H.connect(env(c,t+d+len*.35,.08,.2,len*.6));h.start(t+d+len*.35)})},
   build(c,t){/* 磚石敲擊壘砌：鎚子敲石、放磚 */[[0,2400],[.28,2100],[.5,2600],[.86,1900],[1.08,2300],[1.45,1500]].forEach(([d,f],i)=>{const n=noise(c,.06),F=c.createBiquadFilter();F.type='bandpass';F.frequency.value=f;F.Q.value=7;n.connect(F);F.connect(env(c,t+d,.9,.001,.06));n.start(t+d);
    const o=c.createOscillator();o.type='triangle';o.frequency.setValueAtTime(i===5?140:260,t+d);o.frequency.exponentialRampToValueAtTime(90,t+d+.08);o.connect(env(c,t+d,i===5?.7:.35,.002,.1));o.start(t+d);o.stop(t+d+.12)});
    const sc=noise(c,.3),SF=c.createBiquadFilter();SF.type='bandpass';SF.frequency.value=700;SF.Q.value=.8;sc.connect(SF);SF.connect(env(c,t+.62,.18,.05,.3));sc.start(t+.62)},
   coin(c,t){[2093,3136].forEach((h,i)=>{const o=c.createOscillator();o.type='sine';o.frequency.value=h;o.connect(env(c,t+i*.09,.25,.002,.6));o.start(t+i*.09);o.stop(t+i*.09+.7)})}};
+ /* 新的熱點：立刻收掉上一個熱點還在響或排好的音效（背景音樂另走一路，不受影響） */
+ let gen=0;function cut(){gen++;const c=ctx;if(!c)return;if(bus){const o=bus;o.gain.setTargetAtTime(0,c.currentTime,.03);setTimeout(()=>{try{o.disconnect()}catch(e){}},200)}bus=c.createGain();bus.connect(c.destination)}
  function play(n,ms){if(vol<=0)return;const c=C();if(!c||!T[n])return;T[n](c,c.currentTime+(ms||0)/1000)}
  /* 背景音樂：程式即時合成的輕快古典敲擊樂（木魚、堂鼓、小鈸、編鐘五聲旋律），無外部音檔、無版權問題 */
  const BG={on:false,g:null,next:0,step:0,timer:0,bar:0};const BPM=112,SP=60/BPM/2;
@@ -1736,7 +1764,7 @@ const SFX=(()=>{let ctx=null,vol=.55;try{const v=localStorage.getItem('tj_vol');
  function bgStop(){BG.on=false;bgVol();clearInterval(BG.timer)}
  const unlock=()=>{C();bgStart()};addEventListener('pointerdown',unlock,{once:true,capture:true});
  function setVol(v){vol=v;try{localStorage.setItem('tj_vol',v)}catch(e){}if(v<=0)bgStop();else{bgStart();bgVol()}}
- return {play,setVol,get vol(){return vol}};
+ return {play,cut,setVol,get vol(){return vol},get gen(){return gen}};
 })();
 const S=(n,ms)=>SFX.play(n,ms);
 /* 拿起武器：把圖層從原位飛到手上（tx,ty 為位移，r 為旋轉），出手後回原位 */
@@ -1752,7 +1780,7 @@ const ACT={
  zc(sv){A(q(sv,'aw-zc'),[{transform:'translateX(0)'},{transform:'translateX(-20px)',offset:.15},{transform:'translateX(0)'}],{duration:700});puff(sv,680,728,'#d6d0c2',0,38);S('cannon',0);
   const t=shot(sv,680,728,1050,560,{r:12,h:120,d:600});puff(sv,1050,560,'#f3a53b',t,40);ouchS(sv,'dutch',t)},
  balls(sv){/* 裝填彈丸再開砲 */const l=shot(sv,750,800,690,728,{r:11,c:'#3b4044',h:90,d:500});S('click',l);
-  setTimeout(()=>{if(sv.isConnected)ACT.zc(sv)},l+150)},
+  (g0=>setTimeout(()=>{if(sv.isConnected&&SFX.gen===g0)ACT.zc(sv)},l+150))(SFX.gen)},
  junk(sv){A(q(sv,'aw-junk'),[{transform:'translate(0,0)'},{transform:'translate(110px,4px)',offset:.5},{transform:'translate(0,0)'}],{duration:1800});S('wave',0);
   puff(sv,450,200,'#d6d0c2',700,30);S('cannon',700);const t=shot(sv,450,200,1180,200,{r:9,h:60,d:600,delay:700});puff(sv,1180,200,'#f3a53b',t,40);rock(sv,'aw-dship',1225,245,t)},
  hat(sv){const t=shot(sv,470,470,1065,385,{r:10,h:90,d:560});S('gun',0);const c=sv.querySelector('.aw-clang .aw-ou');c.parentNode.setAttribute('transform','translate(1065 380)');
@@ -1760,7 +1788,7 @@ const ACT={
  musket(sv){/* 荷蘭兵舉槍瞄準射擊 */const d=q(sv,'aw-dutch');d.style.transformOrigin='1040px 830px';
   A(d,[{transform:'rotate(0)'},{transform:'rotate(-4deg)',offset:.3},{transform:'translateX(10px) rotate(-3deg)',offset:.45},{transform:'rotate(-4deg)',offset:.7},{transform:'rotate(0)'}],{duration:1500});
   const t0=600;puff(sv,905,410,'#fff4e0',t0,26);S('gun',t0);const t=shot(sv,905,410,420,420,{r:7,h:30,d:420,delay:t0});ouchS(sv,'ming',t)},
- flask(sv){[0,150,300].forEach((d,i)=>puff(sv,1040+i*14,560-i*16,i%2?'#f3c35b':'#fff4e0',d,18));S('click',0);S('click',250);S('click',500);setTimeout(()=>{if(sv.isConnected)ACT.musket(sv)},700)},
+ flask(sv){[0,150,300].forEach((d,i)=>puff(sv,1040+i*14,560-i*16,i%2?'#f3c35b':'#fff4e0',d,18));S('click',0);S('click',250);S('click',500);(g0=>setTimeout(()=>{if(sv.isConnected&&SFX.gen===g0)ACT.musket(sv)},700))(SFX.gen)},
  sword(sv){A(q(sv,'aw-dutch'),[{transform:'translateX(0)'},{transform:'translateX(-260px)',offset:.5},{transform:'translateX(-260px)',offset:.62},{transform:'translateX(0)'}],{duration:1400});S('swoosh',450);puff(sv,470,520,'#f3c35b',700,30);ouchS(sv,'ming',700)},
  spear(sv){/* 荷蘭兵拿起長矛，朝鄭軍擲出 */
   wield(sv,'aw-spear',1373,585,[[0,0,0,0],[.2,-240,-100,-78],[.3,-200,-110,-84],[.38,-560,-260,-92],[.5,-925,-90,-100],[.75,-925,-90,-100,1],[.82,-925,-90,-100,0],[.83,0,0,0,0],[1,0,0,0,1]],3000);
@@ -1789,7 +1817,7 @@ function autoZ(s,o){const V=s.vb||[1600,1000],W=V[0]*.5,H=V[1]*.5;const cx=s.raw
 function zoomTo(st,z){const sv=st.querySelector('svg');const S0=SC[st.dataset.sc];const V0=S0.vb||[1600,1000];const to=z||[0,0,V0[0],V0[1]];
  const fr=(sv.getAttribute('viewBox')||'0 0 '+V0[0]+' '+V0[1]).split(' ').map(Number);const t0=performance.now(),D=900;cancelAnimationFrame(sv._z);
  const step=t=>{let k=Math.min(1,(t-t0)/D);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;sv.setAttribute('viewBox',fr.map((v,n)=>(v+(to[n]-v)*k).toFixed(1)).join(' '));if(k<1)sv._z=requestAnimationFrame(step)};sv._z=requestAnimationFrame(step)}
-function show(slide,i,j,noplay){const st=slide.querySelector('.mstage.arm'),s=SC[st.dataset.sc],o=s.items[i];j=j||0;const n=s.items.length;
+function show(slide,i,j,noplay){if(!noplay)SFX.cut();const st=slide.querySelector('.mstage.arm'),s=SC[st.dataset.sc],o=s.items[i];j=j||0;const n=s.items.length;
  st.querySelectorAll('.am-hs').forEach((g,k)=>g.classList.toggle('on',k===i));st.dataset.cur=i;
  const det=slide.querySelector('.armdet'),intro=slide.querySelector('.armintro');
  const SD=o.side?'<span class="armside">'+o.side+'</span>':'';
@@ -1826,7 +1854,7 @@ function setImg(slide,j,dir){const st=slide.querySelector('.mstage.arm'),o=SC[st
  box.querySelectorAll('.armdots i').forEach((d,k)=>d.classList.toggle('on',k===j));const nb=box.querySelector('.armnum');if(nb)nb.textContent=(j+1)+' / '+o.imgs.length;
  const SD=o.side?'<span class="armside">'+o.side+'</span>':'';const cp=box.parentNode.querySelector('.armcap');if(cp)cp.innerHTML=SD+capOf(o.imgs[j])}
 function curImgs(slide){const st=slide.querySelector('.mstage.arm');const o=st&&SC[st.dataset.sc].items[+st.dataset.cur];return o?o.imgs:[]}
-function hide(slide){const st=slide.querySelector('.mstage.arm');delete st.dataset.zi;live(st,null);if(!NZ[st.dataset.sc])zoomTo(st,null);st.querySelector('svg').removeAttribute('data-on');slide.querySelector('.armdet').hidden=true;slide.querySelector('.note')?.classList.remove('indet');slide.querySelector('.armintro').hidden=false;
+function hide(slide){SFX.cut();const st=slide.querySelector('.mstage.arm');delete st.dataset.zi;live(st,null);if(!NZ[st.dataset.sc])zoomTo(st,null);st.querySelector('svg').removeAttribute('data-on');slide.querySelector('.armdet').hidden=true;slide.querySelector('.note')?.classList.remove('indet');slide.querySelector('.armintro').hidden=false;
  st.querySelectorAll('.am-hs.on').forEach(g=>g.classList.remove('on'));delete st.dataset.cur;window.fitNote&&fitNote(slide.querySelector('.note'))}
 function tap(e){const slide=e.target.closest('.slide');const st=slide&&slide.querySelector('.mstage.arm');if(!st)return false;
  if(e.target.closest('.mstage.arm')&&Date.now()-(st._dragT||0)<400)return true;
@@ -1866,7 +1894,7 @@ function mergeScene(T,id,pos,at,slide){const take=[];pos.forEach(([nav,x,y,o])=>
  ARM.SC[id].items=take;slide.arm=id;slide.body=ARM.note(id,slide.intro,slide.outro||'');delete slide.intro;delete slide.outro;T.slides.splice(at,0,slide)}
 mergeScene(TJ,'tjbay',[['走過四百年',220,150,{nol:1}],['西拉雅',470,250],['貿易中心',880,760,{act:'trade'}],['1624 北線尾',1080,470,{act:'fort'}],['1653 赤崁',1040,215,{up:1}],
  ['沙洲港道',880,640],['1661 鹿耳門',280,700,{act:'fleet'}],['東寧',1370,280,{up:1}],['清代以後',1405,760,{nol:1}]],2,
- {nav:'台江鳥瞰圖解',yr:'1624–1683',t:'17世紀的台江內海：輕觸看故事',tag:'輕觸圖上的光點，右邊會出現原圖與介紹',
+ {nav:'台江鳥瞰圖解',yr:'1624–1683',t:'17世紀的台江內海',tag:'輕觸圖上的光點，右邊會出現原圖與介紹',
   intro:P(`從臺灣海峽向東望：前方是一串沙洲，熱蘭遮城蓋在一鯤鯓上；沙洲後面是台江內海，對岸是赤崁與西拉雅聚落。每個光點是一段故事，輕觸後右邊會出現說明、相關古地圖與出處。`),
   outro:P(`本圖為示意繪圖，依展板與歷史地圖概略重繪，並非真實比例。`),src:'示意繪圖（依台江文化館展板與鄭道聰講座簡報重繪，2026年）'});
 {const ins=(T,before,s)=>{const i=T.slides.findIndex(x=>x.nav===before);T.slides.splice(i<0?T.slides.length:i,0,s)};
@@ -1988,6 +2016,11 @@ GROUPS.splice(0,GROUPS.length,['','',[TJ,DUTCH]],['','',[KOXINGA,GEO]]);
  SN('tjbay',['','haha','','','build','wave','','','wave']);
  SN('battle',['wave','wave','wave','build','build','wave','build']);
  SN('tayouan',['build','build','build','build','haha','build','wave','wave','haha','haha','coin']);}
+
+/* ---- 2026-12-08 JO：全站取消「輕觸…」等操作說明文字 ---- */
+{const cut=h=>typeof h==='string'?h.replace(/[^。<>！]*(輕觸|點選光點|點圖上的編號)[^。<>！]*[。！]?/g,''):h;
+ const TOPICS_ALL=[TJ,DUTCH,KOXINGA,GEO];TOPICS_ALL.forEach(t=>(t.slides||[]).forEach(x=>{x.body=cut(x.body);if(x.tag&&/輕觸|點選/.test(x.tag))x.tag='';['intro','outro'].forEach(k=>x[k]=cut(x[k]))}));
+ Object.values(ARM.SC).forEach(S=>S.items.forEach(it=>{it.d=cut(it.d)}))}
 {const b=document.getElementById('sndBtn');if(b){const L=[[.55,'🔊','音量：中'],[1,'🔊','音量：大'],[0,'🔇','靜音']];
  const cur=()=>{const v=ARM.SFX.vol;return v<=0?2:v>=1?1:0};const draw=()=>{const l=L[cur()];b.innerHTML='<span aria-hidden="true">'+l[1]+'</span><small>'+l[2].replace('音量：','')+'</small>';b.setAttribute('aria-label',l[2])};
  b.addEventListener('click',()=>{const n=(cur()+1)%3;ARM.SFX.setVol(L[n][0]);draw();if(L[n][0]>0)ARM.SFX.play('click')});draw()}}
@@ -2132,12 +2165,12 @@ function stageHTML(s,si){
   return '<div class="mstage" data-s="'+si+'"><img loading="'+(si<2?'eager':'lazy')+'" decoding="async" '+SRC(f.k)+' alt="'+(f.c||'')+'">'+ZCTL+
    '<div class="mover"><div class="mcap">'+(f.cap||f.c||'')+'</div>'+
    (s.imgs.length>1?'<div class="thumbs">'+s.imgs.map((m,j)=>'<button class="'+(j?'':'on')+'" data-s="'+si+'" data-j="'+j+'" aria-label="'+(m.c||'')+'"><img loading="lazy" decoding="async" src="'+IMT(m.k)+'"'+OPOS(m.k)+' alt=""></button>').join('')+'</div>':'')+'</div></div>'+
-   '<button class="ntog" aria-label="收合或展開說明">說明</button>'+(si===0?'<span class="tapme">手指拖曳看全圖・兩指放大・輕觸收起說明</span>':'');
+   '<button class="ntog" aria-label="收合或展開說明">說明</button>'+'';
 }
 function noteHTML(s){
   let h='<div class="note">';
   if(s.yr)h+='<span class="yr">'+s.yr+'</span>';
-  if(s.tag)h+='<div class="tag">'+s.tag+'</div>';
+  if(s.tag&&!/輕觸|點選|手指/.test(s.tag))h+='<div class="tag">'+s.tag+'</div>';
   h+='<h3>'+s.t+'</h3>';
   if(s.meta)h+=meta(s.meta);
   if(s.lines)h+='<div class="poem">'+s.lines.map(l=>l+'<br>').join('')+'</div>';
@@ -2223,7 +2256,7 @@ function renderGallery(t,body,chips){
   body.innerHTML='<section class="slide" style="position:absolute;inset:0">'+
    '<div class="mstage"><img decoding="async" '+SRC(f.k)+' alt="">'+ZCTL+'<div class="mover"><div class="mcap">'+f.c+'</div></div></div>'+
    '<button class="ntog" aria-label="收合或展開說明">說明</button>'+
-   noteHTML(t.intro).replace(/<\/div>$/,'<p class="gh">輕觸場景，在左邊大畫面觀看</p><div class="grid">'+
+   noteHTML(t.intro).replace(/<\/div>$/,'<div class="grid">'+
    all.map((it,i)=>'<button class="gi'+(i?'':' on')+'" data-i="'+i+'"><img loading="lazy" decoding="async" src="'+IMT(it.k)+'" alt=""><span>'+(i<t.items.length?t.items[i].t:'古地圖')+'</span></button>').join('')+'</div></div>')+'</section>';
   const sl=body.firstChild;
   sl.onclick=e=>{const g=e.target.closest('.gi');
@@ -2234,8 +2267,8 @@ function renderGallery(t,body,chips){
 }
 function renderFlips(t,body,chips){
   window.deckGo=null;
-  chips.hidden=true;$('tCount').textContent='輕觸卡片看解答';
-  body.innerHTML='<div class="flips" style="position:absolute;inset:0">'+t.items.map(it=>'<button class="flip"><div class="fin"><div class="face front"><div class="s">'+it.s+'</div><div class="h">輕觸翻面　這句話是什麼意思？</div></div><div class="face back"><b>'+it.s.replace(/<br>/g,'')+'</b><ul>'+it.m.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div></button>').join('')+'</div>';
+  chips.hidden=true;$('tCount').textContent='';
+  body.innerHTML='<div class="flips" style="position:absolute;inset:0">'+t.items.map(it=>'<button class="flip"><div class="fin"><div class="face front"><div class="s">'+it.s+'</div><div class="h">這句話是什麼意思？</div></div><div class="face back"><b>'+it.s.replace(/<br>/g,'')+'</b><ul>'+it.m.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div></button>').join('')+'</div>';
   body.querySelector('.flips').onclick=e=>{const f=e.target.closest('.flip');if(f)f.classList.toggle('on')};
 }
 
