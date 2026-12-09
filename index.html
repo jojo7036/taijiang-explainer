@@ -531,12 +531,14 @@ html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:c
 .navarr{cursor:pointer}.navarr .nh{fill:transparent}.navarr .nb{fill:#b3311f;stroke:#f3c35b;stroke-width:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}.navarr path{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
 .navarr{animation:navp 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes navp{0%,100%{opacity:1}50%{opacity:.72}}
 .armtop h3,.note h2{white-space:nowrap;hyphens:none}
-/* 12-09 首頁五個主題：兩欄三列，第五個置中 */
-.tiles .tcol.five{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));column-gap:clamp(24px,2.4vw,48px)}
+/* 12-09 JO：首頁捲軸在畫面中間由上到下一列排開 */
 .tiles:has(.five){grid-template-columns:1fr}
-.tcol.five .tile:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - clamp(12px,1.2vw,24px))}
-@media (max-width:700px){.tiles .tcol.five{grid-template-columns:1fr;grid-template-rows:none;row-gap:clamp(8px,1.1vh,16px)}.tiles .tcol.five .tile:last-child{width:100%}}
-@media (orientation:landscape) and (min-height:501px){.tcol.five .tile{min-height:0}.tcol.five .tile img{max-height:clamp(56px,16.5vh,186px)}}
+.tiles .tcol.five{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(5,minmax(0,1fr));row-gap:clamp(6px,.9vh,12px);width:min(1180px,100%);margin:0 auto}
+.tcol.five .tile{min-height:0}
+.tcol.five .tile img{max-height:clamp(44px,7.4vh,100px)}
+@media (orientation:landscape) and (min-height:501px){.tcol.five .tile{padding-top:calc(var(--band) + 4px);padding-bottom:calc(var(--band) + 4px)}}
+@media (max-width:700px){.tiles .tcol.five{grid-template-rows:none;width:100%}}
+@media (orientation:portrait) and (min-width:701px){.tiles .tcol.five{grid-template-rows:none;width:min(760px,100%)}.tcol.five .tile{display:grid;grid-template-columns:auto 1fr;padding:calc(var(--band) + .5em) 2em calc(var(--band) + .5em) calc(var(--rod) + .9em)}.tcol.five .tile img{width:auto;height:clamp(90px,11vh,150px);max-height:none;aspect-ratio:1}}
 </style>
 
 <div id="home" class="view">
@@ -551,7 +553,7 @@ html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:c
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span><b style="opacity:.7">版本 12/9 09:55</b></span>
+      <span><b style="opacity:.7">版本 12/9 10:10</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <span class="langsw" id="langSw" role="group" aria-label="語言 Language"><button data-l="zh" class="on">中文</button><button data-l="en">English</button></span>
         <button class="pill" id="aboutBtn">關於本展</button>
@@ -590,7 +592,7 @@ html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:c
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12090155",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12090210",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
