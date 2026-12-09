@@ -2570,5 +2570,11 @@ const I18N={"中": "Mid", "參": "III", "壹": "I", "肆": "IV", "貳": "II", "�
  new MutationObserver(sch).observe(document.body,{childList:true,subtree:true,characterData:true});addEventListener('resize',sch);sch()})();
 </script>
 
+<script>
+/* 離線快取：只在網站（https）上啟用，直接開本機檔案時不作用 */
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
 </body>
 </html>
