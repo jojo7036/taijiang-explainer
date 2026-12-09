@@ -1,7 +1,8 @@
 /* 台江內海觸屏：離線快取
    - 網頁本體：先連網拿最新版，4 秒內沒回應或斷線，就用上次存下的版本
    - 圖片：先用已存的；沒存過才連網，抓到後存起來
-   - 首次連網開啟時，背景下載全部圖片（約 23 MB），之後斷網也能完整運作
+   - 觸屏（網址加 ?kiosk=1）：背景下載全部圖片（約 23 MB），斷網也能完整運作
+   - 手機、平板（一般網址）：只存看過的圖片，不額外耗流量
    - 新增圖片不必改這裡：第一次顯示時會自動存起來
 */
 const CACHE = "taijiang-v1";
@@ -13,7 +14,14 @@ self.addEventListener("install", e => {
     const c = await caches.open(CACHE);
     await c.addAll(PAGE);
     self.skipWaiting();
-    // 圖片逐張下載，單張失敗不影響其他
+  })());
+});
+
+// 觸屏頁面送來 "precache" 才下載全部圖片；已存過的會略過，中斷了下次開啟會接著下載
+self.addEventListener("message", e => {
+  if (e.data !== "precache") return;
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
     for (const u of IMAGES) {
       if (!(await c.match(u))) { try { await c.add(u); } catch (_) {} }
     }
