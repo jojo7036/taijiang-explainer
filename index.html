@@ -553,7 +553,7 @@ html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:c
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span><b style="opacity:.7">版本 12/9 10:10</b></span>
+      <span><b style="opacity:.7">版本 12/15 10:34</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <span class="langsw" id="langSw" role="group" aria-label="語言 Language"><button data-l="zh" class="on">中文</button><button data-l="en">English</button></span>
         <button class="pill" id="aboutBtn">關於本展</button>
@@ -592,7 +592,7 @@ html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:c
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12111900",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12151034",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -2530,6 +2530,9 @@ reset();
 /* 2026-12-11 台江文化館更正：出處一律寫「赤崁文史工作室」（原 12-08 規則：鄭道聰老師提供）；出處是「互動…」的整行不寫 */
 (()=>{const fix=e=>{if(e.dataset.sf)return;e.dataset.sf=1;const t=e.textContent;
   if(/互動/.test(t)||/^\s*(文字依據|Text based on)/.test(t)){e.remove();return}
+  /* JO 12-15：沒有照片的地方不寫「文物照片：…」（全站） */
+  if(/^\s*(文物照片|Artifact photo)/.test(t)){const d=e.closest('.armdet');const box=d||e.closest('.note,.ovc,.slide')||e.parentElement;
+   const has=[...box.querySelectorAll('img')].some(i=>d||!i.closest('.armdet'));if(!has){e.remove();return}}
   const m=t.match(/^([^：:]{0,8}[：:])?\s*(鄭道聰|赤崁文史工作室)/);if(m){e.textContent=(m[1]||'')+'赤崁文史工作室';return}
   if(/鄭道聰(講座簡報|先生講座簡報|講座)/.test(t))e.textContent=t.replace(/鄭道聰(先生)?講座簡報|鄭道聰講座/g,'赤崁文史工作室')};
  const run=r=>r.querySelectorAll&&r.querySelectorAll('.sy,.src,.by').forEach(fix);
