@@ -553,11 +553,10 @@ html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:c
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="hfoot">
-      <span><b style="opacity:.7">版本 12/15 10:34</b></span>
+      <span><b style="opacity:.7">版本 12/18 18:12</b></span>
       <span style="display:flex;gap:10px;flex-wrap:wrap">
         <span class="langsw" id="langSw" role="group" aria-label="語言 Language"><button data-l="zh" class="on">中文</button><button data-l="en">English</button></span>
         <button class="pill" id="aboutBtn">關於本展</button>
-        <button class="pill" id="fsBtn">全螢幕</button>
       </span>
     </div>
   </div>
@@ -592,7 +591,7 @@ html[lang=en] .tile span{white-space:normal;font-family:var(--serif);font-size:c
   <p style="text-align:center"><button class="btn" id="aboutX">關閉</button></p>
 </div></div>
 
-<script>const IV="?v=12151034",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
+<script>const IV="?v=12181812",IMT=k=>"img/t/"+k+".webp"+IV,IMM=k=>"img/m/"+k+".webp"+IV,IML=k=>"img/l/"+k+".webp"+IV;</script>
 <script>
 {
 const SVG_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
@@ -1226,7 +1225,7 @@ function html(){
    '<div class="anhit"></div><div class="anthumb" aria-hidden="true"><svg viewBox=\"0 0 24 24\"><path d=\"M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z\"/></svg></div>'+
    '<div class="anhint" aria-hidden="true">'+
    '<span class="anhtx">手指按住左右滑動，地圖、年代、說明會跟著變</span></div></div></div>'+
-   '<div class="tmz"><button data-z="-1" aria-label="縮小">−</button><button data-z="0">全圖</button><button data-z="1" aria-label="放大">＋</button><button data-z="f">全螢幕</button></div>'+
+   '<div class="tmz"><button data-z="-1" aria-label="縮小">−</button><button data-z="0">全圖</button><button data-z="1" aria-label="放大">＋</button></div>'+
    '<div class="tmnote">地名為概略定位，岸線為簡化示意，年代之間為視覺補間</div>'+
    '<div class="tmsrc" hidden><div class="tmsrcin"><button class="tmsrcx">關閉</button><h3>原圖與依據</h3>'+
    '<dl><dt>海岸線、沙洲</dt><dd>依《歷史柔波》第13頁「台江內海地理變遷圖」四張已對齊的地圖（17、18、19、20世紀），描出各期陸地範圍。1823–1871、1904–1911 兩期的岸線，是前後兩張圖之間的推估過渡；約6000年前為推估示意。延伸參考：國家海洋研究院《112年台江內海及大員海洋文化發展空間資料架構建置委託案成果報告書》圖三-5～三-8（第36–39頁）。</dd>'+
@@ -2222,7 +2221,7 @@ const tileH=(t,i)=>'<button class="tile" data-i="'+i+'"><img src="'+IMT(t.cover)
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openTopic(+b.dataset.i)});
 $('aboutBtn').onclick=()=>{sfxStop();$('about').hidden=false};
 $('aboutX').onclick=()=>$('about').hidden=true;
-$('fsBtn').onclick=()=>{try{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d).catch?.(()=>{})}catch(e){}};
+if($('fsBtn'))$('fsBtn').onclick=()=>{try{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d).catch?.(()=>{})}catch(e){}};
 $('homeBtn').onclick=goHome;
 $('quizBtn').onclick=()=>cur&&startQuiz(cur);
 
